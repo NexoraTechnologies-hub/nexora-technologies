@@ -163,6 +163,40 @@ footer {
     padding: 80px 18px;
   }
 }
+  #inquiryForm {
+  max-width: 600px;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#inquiryForm input,
+#inquiryForm select,
+#inquiryForm textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #263451;
+  border-radius: 8px;
+  background: #111a30;
+  color: white;
+  font-size: 15px;
+}
+
+#inquiryForm textarea {
+  min-height: 130px;
+}
+
+#inquiryForm button {
+  padding: 15px;
+  background: #7563f5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
 </style>
 </head>
 
@@ -289,6 +323,29 @@ designed to shape tomorrow.
   </div>
   </section>
 <section class="contact" id="contact">
+  <form id="inquiryForm">
+
+  <input type="text" placeholder="Full Name" required>
+
+  <input type="email" placeholder="Email Address" required>
+
+  <input type="tel" placeholder="WhatsApp Number" required>
+
+  <select required>
+    <option value="">Select Your Service</option>
+    <option>Website Development</option>
+    <option>Android Application</option>
+    <option>E-commerce Solutions</option>
+    <option>Custom Software</option>
+    <option>AI & Automation</option>
+    <option>Other</option>
+  </select>
+
+  <textarea placeholder="Tell us about your project" required></textarea>
+
+  <button type="submit">Send Inquiry</button>
+
+  </form>
   <h2 class="section-title">Let's Build Something Great</h2>
   <p>Have an idea? Let's discuss your next project.</p>
   <a class="btn" href="mailto:hello@nexora.com">
