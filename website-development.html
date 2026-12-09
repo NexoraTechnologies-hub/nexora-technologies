@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Studio | Nexora Technologies</title>
+<meta name="description" content="Explore website designs and live previews at Nexora Technologies.">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+background:#080d1b;
+color:#fff;
+line-height:1.6;
+}
+
+header{
+padding:22px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #202a40;
+}
+
+.logo{
+font-size:25px;
+font-weight:800;
+color:#fff;
+}
+
+.logo span{color:#8b7bff}
+
+header a{
+color:#fff;
+text-decoration:none;
+}
+
+.hero{
+padding:95px 7% 75px;
+text-align:center;
+background:radial-gradient(circle at 50% 20%,#28215a 0%,#080d1b 65%);
+}
+
+.tag{
+color:#a99cff;
+letter-spacing:3px;
+font-size:12px;
+font-weight:bold;
+}
+
+.hero h1{
+font-size:clamp(36px,6vw,65px);
+line-height:1.15;
+margin:22px 0;
+}
+
+.hero h1 span{color:#9b8aff}
+
+.hero p{
+max-width:650px;
+margin:auto;
+color:#aab3c8;
+font-size:17px;
+}
+
+.section{
+padding:65px 7%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:35px;
+}
+
+.section-title h2{font-size:32px}
+
+.section-title p{
+color:#9da8bd;
+margin-top:8px;
+}
+
+.filters{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:35px;
+}
+
+.filters button{
+background:#151e32;
+border:1px solid #303c56;
+color:#dce3f5;
+padding:11px 19px;
+border-radius:25px;
+cursor:pointer;
+}
+
+.filters button.active,
+.filters button:hover{
+background:#725cf5;
+border-color:#725cf5;
+color:#fff;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.card{
+background:#111a2d;
+border:1px solid #27334d;
+border-radius:16px;
+overflow:hidden;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:#8876ff;
+box-shadow:0 15px 40px #0006;
+}
+
+.preview{
+height:190px;
+padding:18px;
+background:linear-gradient(135deg,#25204c,#172c48);
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.browser{
+width:100%;
+height:100%;
+background:#f5f6fa;
+border-radius:8px;
+overflow:hidden;
+color:#171c2d;
+}
+
+.browser-top{
+height:22px;
+background:#dfe3ec;
+padding:5px 10px;
+font-size:9px;
+}
+
+.mock-content{
+padding:18px;
+text-align:center;
+}
+
+.mock-content h3{
+font-size:19px;
+margin:12px 0 5px;
+}
+
+.mock-content p{
+font-size:10px;
+color:#657086;
+}
+
+.mock-button{
+display:inline-block;
+background:#735df5;
+color:white;
+font-size:9px;
+padding:6px 13px;
+border-radius:4px;
+margin-top:12px;
+}
+
+.card-info{padding:20px}
+
+.card-info h3{font-size:19px}
+
+.card-info p{
+color:#9da8bd;
+font-size:14px;
+margin:7px 0 18px;
+}
+
+.actions{
+display:flex;
+gap:10px;
+}
+
+.actions button{
+flex:1;
+padding:11px 8px;
+border-radius:7px;
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+.preview-btn{
+background:#26334d;
+color:#fff;
+}
+
+.select-btn{
+background:#755ff5;
+color:#fff;
+}
+
+.actions button:hover{opacity:.85}
+
+.contact{
+text-align:center;
+padding:65px 7%;
+background:#101a2e;
+}
+
+.contact p{
+color:#aab3c8;
+margin:12px 0 22px;
+}
+
+.contact a{
+display:inline-block;
+background:#755ff5;
+color:white;
+padding:13px 25px;
+border-radius:7px;
+text-decoration:none;
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:#8994aa;
+font-size:13px;
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#000d;
+z-index:10;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.modal-box{
+background:#111a2d;
+border:1px solid #45516e;
+border-radius:14px;
+padding:25px;
+width:100%;
+max-width:650px;
+text-align:center;
+}
+
+.modal-box h2{margin-bottom:12px}
+
+.modal-box p{color:#aab3c8}
+
+.close{
+float:right;
+background:none;
+border:none;
+color:white;
+font-size:25px;
+cursor:pointer;
+}
+
+.modal-demo{
+background:#f5f6fa;
+color:#18213a;
+border-radius:10px;
+padding:45px 15px;
+margin:20px 0;
+}
+
+.modal-demo h3{font-size:27px}
+
+@media(max-width:600px){
+.hero{padding:70px 6%}
+.section{padding:45px 6%}
+.section-title h2{font-size:27px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">NEXORA<span>.</span></div>
+<a href="index.html">← Back to Home</a>
+</header>
+
+<section class="hero">
+<div class="tag">NEXORA WEBSITE STUDIO</div>
+<h1>Your Vision.<br><span>Our Digital Craft.</span></h1>
+<p>Explore modern website concepts, discover your preferred design and let Nexora build your digital presence.</p>
+</section>
+
+<section class="section">
+
+<div class="section-title">
+<h2>Explore Website Designs</h2>
+<p>Choose a category and explore our design concepts.</p>
+</div>
+
+<div class="filters">
+<button class="active" onclick="filterDesigns('all',this)">All Designs</button>
+<button onclick="filterDesigns('business',this)">Business</button>
+<button onclick="filterDesigns('ecommerce',this)">E-commerce</button>
+<button onclick="filterDesigns('portfolio',this)">Portfolio</button>
+<button onclick="filterDesigns('restaurant',this)">Restaurant</button>
+<button onclick="filterDesigns('corporate',this)">Corporate</button>
+</div>
+
+<div class="grid">
+
+<div class="card" data-category="business">
+<div class="preview"><div class="browser">
+<div class="browser-top">● ● ●</div>
+<div class="mock-content">
+<h3>Build Your Business</h3>
+<p>Professional digital solutions</p>
+<div class="mock-button">Explore More</div>
+</div></div></div>
+<div class="card-info">
+<h3>Business Website</h3>
+<p>Modern websites for growing businesses.</p>
+<div class="actions">
+<button class="preview-btn" onclick="showPreview('Business Website')">Live Preview</button>
+<button class="select-btn" onclick="chooseDesign('Business Website')">Select</button>
+</div></div></div>
+
+<div class="card" data-category="ecommerce">
+<div class="preview"><div class="browser">
+<div class="browser-top">● ● ●</div>
+<div class="mock-content">
+<h3>Online Store</h3>
+<p>Discover our latest collection</p>
+<div class="mock-button">Shop Now</div>
+</div></div></div>
+<div class="card-info">
+<h3>E-commerce Website</h3>
+<p>Online stores with product showcases.</p>
+<div class="actions">
+<button class="preview-btn" onclick="showPreview('E-commerce Website')">Live Preview</button>
+<button class="select-btn" onclick="chooseDesign('E-commerce Website')">Select</button>
+</div></div></div>
+
+<div class="card" data-category="portfolio">
+<div class="preview"><div class="browser">
+<div class="browser-top">● ● ●</div>
+<div class="mock-content">
+<h3>Creative Portfolio</h3>
+<p>Showcase your best work</p>
+<div class="mock-button">View Projects</div>
+</div></div></div>
+<div class="card-info">
+<h3>Portfolio Website</h3>
+<p>Personal brands and creative portfolios.</p>
+<div class="actions">
+<button class="preview-btn" onclick="showPreview('Portfolio Website')">Live Preview</button>
+<button class="select-btn" onclick="chooseDesign('Portfolio Website')">Select</button>
+</div></div></div>
+
+<div class="card" data-category="restaurant">
+<div class="preview"><div class="browser">
+<div class="browser-top">● ● ●</div>
+<div class="mock-content">
+<h3>Delicious Moments</h3>
+<p>Discover our special menu</p>
+<div class="mock-button">View Menu</div>
+</div></div></div>
+<div class="card-info">
+<h3>Restaurant Website</h3>
+<p>Beautiful restaurant and food websites.</p>
+<div class="actions">
+<button class="preview-btn" onclick="showPreview('Restaurant Website')">Live Preview</button>
+<button class="select-btn" onclick="chooseDesign('Restaurant Website')">Select</button>
+</div></div></div>
+
+<div class="card" data-category="corporate">
+<div class="preview"><div class="browser">
+<div class="browser-top">● ● ●</div>
+<div class="mock-content">
+<h3>Corporate Excellence</h3>
+<p>Technology and innovation</p>
+<div class="mock-button">Discover</div>
+</div></div></div>
+<div class="card-info">
+<h3>Corporate Website</h3>
+<p>Professional websites for organizations.</p>
+<div class="actions">
+<button class="preview-btn" onclick="showPreview('Corporate Website')">Live Preview</button>
+<button class="select-btn" onclick="chooseDesign('Corporate Website')">Select</button>
+</div></div></div>
+
+</div>
+</section>
+
+<section class="contact">
+<h2>Ready to Build Your Website?</h2>
+<p>Choose your preferred design and discuss your project with Nexora.</p>
+<a href="index.html#contact">Start Your Project</a>
+</section>
+
+<footer>
+© 2026 Nexora Technologies. All Rights Reserved.
+</footer>
+
+<div class="modal" id="previewModal">
+<div class="modal-box">
+<button class="close" onclick="closePreview()">×</button>
+<h2 id="previewTitle">Website Preview</h2>
+<div class="modal-demo">
+<h3 id="demoHeading">Your Website</h3>
+<p>Modern design. Powerful digital experience.</p>
+</div>
+<p>This is an initial design concept. Full interactive website demos will be added next.</p>
+</div>
+</div>
+
+<script>
+function filterDesigns(category,button){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display =
+category==='all'||card.dataset.category===category
+?'block':'none';
+});
+}
+
+function showPreview(name){
+document.getElementById('previewTitle').textContent=name;
+document.getElementById('demoHeading').textContent=name;
+document.getElementById('previewModal').style.display='flex';
+}
+
+function closePreview(){
+document.getElementById('previewModal').style.display='none';
+}
+
+function chooseDesign(name){
+window.location.href='index.html#contact';
+}
+</script>
+
+</body>
+  </html>
+  
