@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora Store | E-commerce Demo</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+background:#f5f7fb;
+color:#172033;
+}
+
+header{
+background:#101a30;
+color:white;
+padding:20px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#8c7bff}
+
+.cart{
+background:#725cf5;
+padding:11px 18px;
+border-radius:8px;
+font-weight:bold;
+}
+
+.hero{
+padding:85px 7%;
+background:linear-gradient(120deg,#171d43,#4936a5);
+color:white;
+text-align:center;
+}
+
+.hero h1{
+font-size:clamp(35px,6vw,60px);
+margin-bottom:15px;
+}
+
+.hero p{
+color:#d4d5ef;
+font-size:17px;
+}
+
+.hero a{
+display:inline-block;
+margin-top:25px;
+padding:13px 25px;
+background:white;
+color:#34277e;
+border-radius:7px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.section{padding:60px 7%}
+
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:32px}
+.heading p{color:#778096;margin-top:8px}
+
+.filters{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:30px;
+}
+
+.filters button{
+padding:10px 18px;
+border:1px solid #d8dcec;
+background:white;
+border-radius:25px;
+cursor:pointer;
+}
+
+.filters button.active{
+background:#725cf5;
+color:white;
+border-color:#725cf5;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:22px;
+}
+
+.product{
+background:white;
+border-radius:13px;
+overflow:hidden;
+box-shadow:0 5px 20px #17203312;
+transition:.3s;
+}
+
+.product:hover{transform:translateY(-5px)}
+
+.product-image{
+height:190px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:75px;
+background:linear-gradient(135deg,#e9e9ff,#dce9fa);
+}
+
+.product-info{padding:20px}
+.product-info h3{font-size:19px}
+.product-info p{color:#7b8497;margin:8px 0}
+.price{font-size:20px;font-weight:bold;color:#654ee8}
+
+.product button{
+width:100%;
+padding:12px;
+margin-top:15px;
+border:none;
+border-radius:7px;
+background:#725cf5;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.product button:hover{background:#5741d4}
+
+.cart-section{
+background:white;
+padding:35px 7%;
+margin:0 7% 50px;
+border-radius:12px;
+}
+
+.cart-section h2{margin-bottom:15px}
+.cart-item{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:12px 0;
+border-bottom:1px solid #eee;
+}
+
+.total{font-weight:bold;margin-top:18px}
+.checkout{
+margin-top:18px;
+padding:12px 22px;
+background:#17294b;
+color:white;
+border:0;
+border-radius:7px;
+cursor:pointer;
+}
+
+footer{
+background:#101a30;
+color:#aab3c8;
+padding:25px;
+text-align:center;
+}
+
+@media(max-width:600px){
+.hero{padding:65px 6%}
+.section{padding:45px 6%}
+.cart-section{margin:0 6% 35px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">NEXORA<span>.</span> STORE</div>
+<div class="cart">🛒 Cart (<span id="cartCount">0</span>)</div>
+</header>
+
+<section class="hero">
+<h1>Discover Your Next Favorite</h1>
+<p>Explore quality products with a modern shopping experience.</p>
+<a href="#products">Explore Products</a>
+</section>
+
+<section class="section" id="products">
+
+<div class="heading">
+<h2>Featured Products</h2>
+<p>Discover our selected collection.</p>
+</div>
+
+<div class="filters">
+<button class="active" onclick="filterProducts('all',this)">All</button>
+<button onclick="filterProducts('electronics',this)">Electronics</button>
+<button onclick="filterProducts('fashion',this)">Fashion</button>
+<button onclick="filterProducts('accessories',this)">Accessories</button>
+</div>
+
+<div class="products">
+
+<div class="product" data-category="electronics">
+<div class="product-image">🎧</div>
+<div class="product-info">
+<h3>Wireless Headphones</h3>
+<p>Premium sound experience.</p>
+<div class="price">$49.99</div>
+<button onclick="addToCart('Wireless Headphones',49.99)">Add to Cart</button>
+</div>
+</div>
+
+<div class="product" data-category="electronics">
+<div class="product-image">⌚</div>
+<div class="product-info">
+<h3>Smart Watch</h3>
+<p>Technology on your wrist.</p>
+<div class="price">$79.99</div>
+<button onclick="addToCart('Smart Watch',79.99)">Add to Cart</button>
+</div>
+</div>
+
+<div class="product" data-category="fashion">
+<div class="product-image">👟</div>
+<div class="product-info">
+<h3>Running Shoes</h3>
+<p>Comfort meets performance.</p>
+<div class="price">$59.99</div>
+<button onclick="addToCart('Running Shoes',59.99)">Add to Cart</button>
+</div>
+</div>
+
+<div class="product" data-category="fashion">
+<div class="product-image">👜</div>
+<div class="product-info">
+<h3>Classic Handbag</h3>
+<p>Elegant everyday style.</p>
+<div class="price">$39.99</div>
+<button onclick="addToCart('Classic Handbag',39.99)">Add to Cart</button>
+</div>
+</div>
+
+<div class="product" data-category="accessories">
+<div class="product-image">🕶️</div>
+<div class="product-info">
+<h3>Premium Sunglasses</h3>
+<p>Modern and stylish design.</p>
+<div class="price">$24.99</div>
+<button onclick="addToCart('Premium Sunglasses',24.99)">Add to Cart</button>
+</div>
+</div>
+
+<div class="product" data-category="accessories">
+<div class="product-image">🎒</div>
+<div class="product-info">
+<h3>Travel Backpack</h3>
+<p>Designed for everyday use.</p>
+<div class="price">$34.99</div>
+<button onclick="addToCart('Travel Backpack',34.99)">Add to Cart</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="cart-section" id="shoppingCart">
+<h2>Your Shopping Cart</h2>
+<div id="cartItems">Your cart is empty.</div>
+<div class="total">Total: $<span id="cartTotal">0.00</span></div>
+<button class="checkout" onclick="checkout()">Proceed to Checkout</button>
+</section>
+
+<footer>
+© 2026 Nexora Technologies. E-commerce Demo.
+</footer>
+
+<script>
+let cart=[];
+
+function addToCart(name,price){
+cart.push({name,price});
+updateCart();
+}
+
+function updateCart(){
+document.getElementById('cartCount').textContent=cart.length;
+
+let items=document.getElementById('cartItems');
+let total=0;
+
+if(cart.length===0){
+items.textContent='Your cart is empty.';
+}else{
+items.innerHTML=cart.map(item=>{
+total+=item.price;
+return `<div class="cart-item">
+<span>${item.name}</span>
+<strong>$${item.price.toFixed(2)}</strong>
+</div>`;
+}).join('');
+}
+
+document.getElementById('cartTotal').textContent=total.toFixed(2);
+}
+
+function filterProducts(category,button){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+
+document.querySelectorAll('.product').forEach(product=>{
+product.style.display=
+category==='all'||product.dataset.category===category
+?'block':'none';
+});
+}
+
+function checkout(){
+if(cart.length===0){
+alert('Your shopping cart is empty.');
+return;
+}
+
+alert('This is a demo store. Real payment and checkout integration will be added later.');
+}
+</script>
+
+</body>
+  </html>
+  
