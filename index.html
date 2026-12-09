@@ -323,15 +323,22 @@ designed to shape tomorrow.
   </div>
   </section>
 <section class="contact" id="contact">
-  <form id="inquiryForm">
 
-  <input type="text" placeholder="Full Name" required>
+<form action="https://api.web3forms.com/submit" method="POST" id="inquiryForm">
 
-  <input type="email" placeholder="Email Address" required>
+  <input type="hidden" name="access_key" value="9c69ae82-4394-4bc0-8707-85a8e1a76d96">
 
-  <input type="tel" placeholder="WhatsApp Number" required>
+  <input type="hidden" name="subject" value="New Nexora Website Inquiry">
 
-  <select required>
+  <input type="hidden" name="from_name" value="Nexora Website">
+
+  <input type="text" name="name" placeholder="Full Name" required>
+
+  <input type="email" name="email" placeholder="Email Address" required>
+
+  <input type="tel" name="phone" placeholder="WhatsApp Number" required>
+
+  <select name="service" required>
     <option value="">Select Your Service</option>
     <option>Website Development</option>
     <option>Android Application</option>
@@ -341,11 +348,12 @@ designed to shape tomorrow.
     <option>Other</option>
   </select>
 
-  <textarea placeholder="Tell us about your project" required></textarea>
+  <textarea name="message" placeholder="Tell us about your project" required></textarea>
 
   <button type="submit">Send Inquiry</button>
 
-  </form>
+</form>
+  
   <h2 class="section-title">Let's Build Something Great</h2>
   <p>Have an idea? Let's discuss your next project.</p>
   <a class="btn" href="mailto:hello@nexora.com">
