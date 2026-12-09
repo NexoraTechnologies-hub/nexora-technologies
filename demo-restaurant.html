@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olive & Ember | Restaurant Experience</title>
+<meta name="description" content="A modern restaurant website concept by Nexora Technologies.">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#101713;color:#f7f2e8;line-height:1.6}
+header{position:sticky;top:0;z-index:5;background:#101713ee;backdrop-filter:blur(12px);padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18}
+.logo{font-size:24px;font-weight:800;letter-spacing:2px;color:#d6ad70}
+nav{display:flex;gap:25px}
+nav a{color:#f7f2e8;text-decoration:none;font-size:14px}
+nav a:hover{color:#d6ad70}
+.hero{min-height:620px;padding:100px 7%;display:flex;align-items:center;background:linear-gradient(90deg,#101713 10%,#101713cc 55%,#10171355),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800') center/cover}
+.hero-content{max-width:650px}
+.tag{color:#d6ad70;letter-spacing:4px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.08;margin:22px 0}
+h1 span{color:#d6ad70}
+.hero p{color:#ddd5c8;font-size:17px;max-width:520px}
+.btn{display:inline-block;margin-top:28px;background:#c99b5c;color:#17140f;padding:14px 25px;text-decoration:none;border-radius:4px;font-weight:bold}
+.btn:hover{background:#e2bc82}
+.section{padding:85px 7%}
+.heading{text-align:center;margin-bottom:45px}
+.heading span{color:#d6ad70;letter-spacing:3px;font-size:12px}
+.heading h2{font-size:36px;margin:10px 0}
+.heading p{color:#aaa}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about img{width:100%;height:390px;object-fit:cover;border-radius:8px}
+.about h2{font-size:36px;margin:15px 0}
+.about p{color:#bcbdb4}
+.menu{background:#18211b}
+.filters{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:35px}
+.filters button{padding:10px 20px;background:transparent;border:1px solid #596353;color:white;border-radius:25px;cursor:pointer}
+.filters button.active,.filters button:hover{background:#c99b5c;color:#17140f;border-color:#c99b5c}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.food-card{background:#222d24;border-radius:9px;overflow:hidden;border:1px solid #ffffff12}
+.food-card img{width:100%;height:190px;object-fit:cover}
+.food-info{padding:19px}
+.food-info h3{font-size:19px}
+.food-info p{color:#b4b9ad;font-size:13px;margin:7px 0}
+.price{color:#d6ad70;font-weight:bold;font-size:17px}
+.experience{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.experience div{padding:30px 15px;background:#1a241d;border:1px solid #ffffff12;border-radius:8px}
+.experience h3{color:#d6ad70;font-size:25px;margin-bottom:8px}
+.experience p{color:#b4b9ad;font-size:14px}
+.reservation{text-align:center;background:linear-gradient(#101713dd,#101713dd),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover}
+.reservation p{color:#ccc;max-width:600px;margin:12px auto}
+footer{text-align:center;padding:30px;color:#aaa;background:#0b100d;font-size:13px}
+@media(max-width:650px){
+header{padding:16px 5%;flex-wrap:wrap;gap:12px}
+nav{gap:13px;flex-wrap:wrap}
+nav a{font-size:12px}
+.hero{min-height:540px;padding:75px 6%}
+.section{padding:60px 6%}
+.about{grid-template-columns:1fr}
+.about img{height:280px}
+.experience{grid-template-columns:1fr}
+.heading h2{font-size:29px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">OLIVE & EMBER</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">Our Story</a>
+<a href="#menu">Menu</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="tag">A TASTE TO REMEMBER</div>
+<h1>Good Food.<br><span>Beautiful Moments.</span></h1>
+<p>Discover thoughtfully prepared dishes, fresh ingredients and a dining experience made for sharing.</p>
+<a class="btn" href="#menu">Explore Our Menu</a>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="about">
+<img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1000" alt="Elegant restaurant dining">
+<div>
+<div class="tag">OUR STORY</div>
+<h2>Where Every Meal Becomes a Memory</h2>
+<p>We believe great food brings people together. Our restaurant concept combines welcoming hospitality, carefully selected ingredients and a passion for memorable dining.</p>
+<a href="#contact" class="btn">Discover More</a>
+</div>
+</div>
+</section>
+
+<section class="section menu" id="menu">
+<div class="heading">
+<span>FRESHLY PREPARED</span>
+<h2>Explore Our Menu</h2>
+<p>A selection of dishes from our restaurant concept.</p>
+</div>
+
+<div class="filters">
+<button class="active" onclick="filterMenu('all',this)">All</button>
+<button onclick="filterMenu('starters',this)">Starters</button>
+<button onclick="filterMenu('main',this)">Main Course</button>
+<button onclick="filterMenu('desserts',this)">Desserts</button>
+</div>
+
+<div class="menu-grid">
+<div class="food-card" data-category="starters">
+<img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Fresh salad">
+<div class="food-info"><h3>Garden Fresh Salad</h3><p>Fresh greens with a light house dressing.</p><div class="price">$9.00</div></div>
+</div>
+<div class="food-card" data-category="starters">
+<img src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=700" alt="Bruschetta">
+<div class="food-info"><h3>Classic Bruschetta</h3><p>Toasted bread with tomato and herbs.</p><div class="price">$8.00</div></div>
+</div>
+<div class="food-card" data-category="main">
+<img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=700" alt="Grilled steak">
+<div class="food-info"><h3>Grilled Signature Steak</h3><p>Grilled to perfection with seasonal sides.</p><div class="price">$24.00</div></div>
+</div>
+<div class="food-card" data-category="main">
+<img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700" alt="Pasta">
+<div class="food-info"><h3>Italian Garden Pasta</h3><p>Rich sauce, herbs and fresh ingredients.</p><div class="price">$16.00</div></div>
+</div>
+<div class="food-card" data-category="desserts">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700" alt="Chocolate cake">
+<div class="food-info"><h3>Chocolate Delight</h3><p>Rich chocolate cake for a sweet finish.</p><div class="price">$7.00</div></div>
+</div>
+<div class="food-card" data-category="desserts">
+<img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700" alt="Dessert bowl">
+<div class="food-info"><h3>Berry Cream Bowl</h3><p>Fresh berries with smooth cream.</p><div class="price">$8.00</div></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="heading">
+<span>THE EXPERIENCE</span>
+<h2>More Than Just Dining</h2>
+</div>
+<div class="experience">
+<div><h3>Fresh</h3><p>Thoughtfully selected ingredients.</p></div>
+<div><h3>Quality</h3><p>Care in every detail and every dish.</p></div>
+<div><h3>Welcome</h3><p>A comfortable place to share moments.</p></div>
+</div>
+</section>
+
+<section class="section reservation" id="contact">
+<div class="tag">COME VISIT US</div>
+<h2>Make Every Moment Delicious</h2>
+<p>Have a question or want to discuss a dining experience? Contact our team.</p>
+<a class="btn" href="https://wa.me/923379041693?text=Hello%20Nexora%2C%20I%20am%20interested%20in%20the%20restaurant%20website%20demo." target="_blank">Contact Us</a>
+</section>
+
+<footer>
+© 2026 Olive & Ember | Website Concept by Nexora Technologies
+</footer>
+
+<script>
+function filterMenu(category,button){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.querySelectorAll('.food-card').forEach(card=>{
+card.style.display=category==='all'||card.dataset.category===category?'block':'none';
+});
+}
+</script>
+</body>
+  </html>
+  
