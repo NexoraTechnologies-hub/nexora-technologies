@@ -120,15 +120,29 @@ header {
 
 /* HERO */
 
+
 .hero {
-  min-height: 590px;
+  min-height: 620px;
   display: flex;
   align-items: center;
+  position: relative;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse at 80% 30%,#142d55 0%,transparent 40%),
-    radial-gradient(ellipse at 20% 90%,#28164c 0%,transparent 40%),
-    var(--bg);
+    radial-gradient(ellipse at 80% 30%, #172c63 0%, transparent 45%),
+    radial-gradient(ellipse at 15% 85%, #35145c 0%, transparent 45%),
+    linear-gradient(135deg, #080b14, #0c1022, #080b14);
+  animation: heroGlow 8s ease-in-out infinite alternate;
 }
+
+@keyframes heroGlow {
+  from {
+    background-color: #080b14;
+  }
+  to {
+    background-color: #10132b;
+  }
+}
+  
 
 .hero-content {
   max-width: 760px;
