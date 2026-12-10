@@ -1037,6 +1037,154 @@ function closeCheckoutSuccess() {
 }
 </style>
   
+<!-- NEXORA PRODUCT DISCOVERY -->
+<section class="nexora-discovery" id="product-discovery">
+  <h2>Find What You Need</h2>
+  <p>Explore products from your favourite categories.</p>
+
+  <input
+    type="search"
+    id="nexoraSearch"
+    placeholder="Search products..."
+  >
+
+  <div class="filter-buttons">
+    <button onclick="filterProducts('all')">All</button>
+    <button onclick="filterProducts('fashion')">Fashion</button>
+    <button onclick="filterProducts('electronics')">Electronics</button>
+    <button onclick="filterProducts('home')">Home</button>
+  </div>
+
+  <div class="discovery-grid" id="discoveryGrid">
+    <div class="discovery-card" data-category="fashion">
+      <div class="discovery-icon">👕</div>
+      <h3>Fashion Collection</h3>
+      <p>Clothing and accessories</p>
+    </div>
+
+    <div class="discovery-card" data-category="electronics">
+      <div class="discovery-icon">🎧</div>
+      <h3>Wireless Headphones</h3>
+      <p>Modern audio technology</p>
+    </div>
+
+    <div class="discovery-card" data-category="electronics">
+      <div class="discovery-icon">⌚</div>
+      <h3>Smart Watch</h3>
+      <p>Technology on your wrist</p>
+    </div>
+
+    <div class="discovery-card" data-category="home">
+      <div class="discovery-icon">🛋️</div>
+      <h3>Home Collection</h3>
+      <p>Make your home beautiful</p>
+    </div>
+  </div>
+
+  <p id="noProducts" style="display:none;">
+    No matching products found.
+  </p>
+</section>
+
+<style>
+.nexora-discovery {
+  padding: 45px 20px;
+  text-align: center;
+  color: white;
+}
+
+.nexora-discovery h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.nexora-discovery input {
+  width: min(100%, 500px);
+  padding: 15px;
+  margin: 25px 0;
+  border-radius: 30px;
+  border: 1px solid #777;
+  background: #17172b;
+  color: white;
+}
+
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.filter-buttons button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(90deg,#8e24aa,#2979ff);
+  color: white;
+  cursor: pointer;
+}
+
+.discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 20px;
+}
+
+.discovery-card {
+  padding: 25px 15px;
+  background: #19192f;
+  border: 1px solid #34345a;
+  border-radius: 18px;
+  transition: .3s;
+}
+
+.discovery-card:hover {
+  transform: translateY(-7px);
+  border-color: #00e5ff;
+}
+
+.discovery-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.discovery-card h3 {
+  margin-bottom: 10px;
+}
+</style>
+
+<script>
+const nexoraSearch = document.getElementById("nexoraSearch");
+
+function filterProducts(category) {
+  const cards = document.querySelectorAll(".discovery-card");
+  let visible = 0;
+
+  cards.forEach(card => {
+    const matchesCategory =
+      category === "all" || card.dataset.category === category;
+
+    const matchesSearch =
+      card.textContent.toLowerCase().includes(
+        nexoraSearch.value.toLowerCase()
+      );
+
+    card.style.display =
+      matchesCategory && matchesSearch ? "block" : "none";
+
+    if (matchesCategory && matchesSearch) visible++;
+  });
+
+  document.getElementById("noProducts").style.display =
+    visible === 0 ? "block" : "none";
+}
+
+nexoraSearch.addEventListener("input", () => {
+  filterProducts("all");
+});
+</script>
+  
 </body>
   </html>
   
