@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Corporate Solutions | Nexora Technologies Demo</title>
+<meta name="description" content="A modern corporate website demo by Nexora Technologies.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f7f8fc;
+  color: #17233d;
+  line-height: 1.7;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: #101b35;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #8c80ff;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #a99cff;
+}
+
+.menu-toggle {
+  display: none;
+  color: white;
+  background: transparent;
+  border: 1px solid #8c80ff;
+  padding: 7px 12px;
+  border-radius: 5px;
+  font-size: 20px;
+}
+
+.hero {
+  padding: 115px 8%;
+  background: linear-gradient(120deg, #101b35, #293d70);
+  color: white;
+}
+
+.hero-content {
+  max-width: 760px;
+}
+
+.eyebrow {
+  color: #b5adff;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: #a99cff;
+}
+
+.hero p {
+  color: #d1d8e9;
+  max-width: 620px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 25px;
+  background: #7867f5;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: #6351df;
+}
+
+section {
+  padding: 80px 8%;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.section-heading p {
+  color: #69758c;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.intro h2 {
+  font-size: 34px;
+  line-height: 1.3;
+  margin-bottom: 18px;
+}
+
+.intro p {
+  color: #68758b;
+  margin-bottom: 15px;
+}
+
+.intro-panel {
+  background: #e9eaff;
+  padding: 45px;
+  border-radius: 15px;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.intro-panel h3 {
+  font-size: 27px;
+  color: #283b70;
+}
+
+.services {
+  background: white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  padding: 28px;
+  background: #f7f8fc;
+  border: 1px solid #e5e8f0;
+  border-radius: 12px;
+}
+
+.card .number {
+  color: #7867f5;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.card h3 {
+  margin: 12px 0;
+  font-size: 19px;
+}
+
+.card p {
+  color: #69758c;
+  font-size: 14px;
+}
+
+.stats {
+  background: #101b35;
+  color: white;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 25px;
+  text-align: center;
+}
+
+.stat h3 {
+  color: #a99cff;
+  font-size: 32px;
+}
+
+.stat p {
+  color: #c5cee0;
+  font-size: 14px;
+}
+
+/* Demo figures are illustrative, not company achievements. */
+
+.why {
+  background: #f0f1fa;
+}
+
+.why .card {
+  background: white;
+}
+
+.cta {
+  text-align: center;
+  background: linear-gradient(120deg, #293d70, #101b35);
+  color: white;
+}
+
+.cta p {
+  color: #d1d8e9;
+  margin: 12px auto 25px;
+  max-width: 600px;
+}
+
+footer {
+  background: #080f20;
+  color: #aeb8cb;
+  text-align: center;
+  padding: 28px 15px;
+  font-size: 13px;
+}
+
+@media(max-width: 800px) {
+  header {
+    padding: 16px 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #101b35;
+    flex-direction: column;
+    padding: 20px 6%;
+    gap: 16px;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  .hero {
+    padding: 85px 6%;
+  }
+
+  section {
+    padding: 65px 6%;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-panel {
+    min-height: 200px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NEXORA<span>.</span></div>
+
+  <button class="menu-toggle"
+    onclick="toggleMenu()"
+    aria-label="Toggle navigation"
+    aria-expanded="false">☰</button>
+
+  <nav id="navigation">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#why">Why Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">CORPORATE WEBSITE DEMO</div>
+
+    <h1>Building Better Businesses Through <span>Innovation.</span></h1>
+
+    <p>
+      A modern corporate website concept designed to help organizations
+      communicate their vision, showcase their services and connect
+      with their customers.
+    </p>
+
+    <a href="#contact" class="btn">Explore Opportunities</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="intro">
+    <div>
+      <div class="eyebrow">WHO WE ARE</div>
+      <h2>A Professional Digital Presence for Modern Companies.</h2>
+
+      <p>
+        Every successful organization needs a clear identity and
+        professional online presence.
+      </p>
+
+      <p>
+        This corporate demo demonstrates how a company can present
+        its mission, services, expertise and business values through
+        a structured website.
+      </p>
+    </div>
+
+    <div class="intro-panel">
+      <h3>Vision.<br>Strategy.<br>Growth.</h3>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-heading">
+    <div class="eyebrow">WHAT WE OFFER</div>
+    <h2>Our Business Solutions</h2>
+    <p>
+      Example service categories for a modern corporate organization.
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <span class="number">01 / STRATEGY</span>
+      <h3>Business Consulting</h3>
+      <p>Planning and strategic guidance to support business development.</p>
+    </div>
+
+    <div class="card">
+      <span class="number">02 / TECHNOLOGY</span>
+      <h3>Digital Transformation</h3>
+      <p>Modern digital systems and solutions for business operations.</p>
+    </div>
+
+    <div class="card">
+      <span class="number">03 / GROWTH</span>
+      <h3>Business Development</h3>
+      <p>Solutions designed to support organizational growth and efficiency.</p>
+    </div>
+
+    <div class="card">
+      <span class="number">04 / SUPPORT</span>
+      <h3>Customer Experience</h3>
+      <p>Digital experiences that help organizations connect with customers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="section-heading">
+    <div class="eyebrow">OUR APPROACH</div>
+    <h2>Focused on What Matters</h2>
+    <p style="color:#c5cee0">
+      Illustrative principles for a professional business.
+    </p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat">
+      <h3>01</h3>
+      <p>Clear Strategy</p>
+    </div>
+
+    <div class="stat">
+      <h3>02</h3>
+      <p>Quality Delivery</p>
+    </div>
+
+    <div class="stat">
+      <h3>03</h3>
+      <p>Modern Solutions</p>
+    </div>
+
+    <div class="stat">
+      <h3>04</h3>
+      <p>Long-Term Vision</p>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="section-heading">
+    <div class="eyebrow">OUR DIFFERENCE</div>
+    <h2>Why Choose This Approach?</h2>
+    <p>
+      A strong corporate website should build clarity, credibility
+      and trust.
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Professional Design</h3>
+      <p>A clean layout that communicates information clearly.</p>
+    </div>
+
+    <div class="card">
+      <h3>Responsive Experience</h3>
+      <p>Designed to work across mobile, tablet and desktop screens.</p>
+    </div>
+
+    <div class="card">
+      <h3>Clear Communication</h3>
+      <p>Organized content that helps visitors understand the business.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="eyebrow">LET'S CONNECT</div>
+  <h2>Ready to Build Your Corporate Website?</h2>
+  <p>
+    This is a sample corporate website created by Nexora Technologies.
+    Contact us to discuss a website for your own business.
+  </p>
+
+  <a class="btn"
+    href="https://wa.me/923379041693?text=Hello%20Nexora%2C%20I%20am%20interested%20in%20a%20corporate%20website."
+    target="_blank"
+    rel="noopener noreferrer">
+    Contact Nexora
+  </a>
+</section>
+
+<footer>
+  © 2026 Nexora Technologies. Corporate Website Demo.
+  <br>Designed as a sample website by Nexora Technologies.
+</footer>
+
+<script>
+function toggleMenu() {
+  const nav = document.getElementById("navigation");
+  const button = document.querySelector(".menu-toggle");
+
+  nav.classList.toggle("active");
+
+  button.setAttribute(
+    "aria-expanded",
+    nav.classList.contains("active")
+  );
+}
+
+document.querySelectorAll("#navigation a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navigation").classList.remove("active");
+    document.querySelector(".menu-toggle")
+      .setAttribute("aria-expanded", "false");
+  });
+});
+</script>
+
+</body>
+  </html>
+  
