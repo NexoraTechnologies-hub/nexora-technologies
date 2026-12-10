@@ -884,3 +884,37 @@ grid-template-columns: repeat(2, 1fr);
         transform: rotate(360deg);
     }
 }
+/* ===== INTRO LOGO ===== */
+
+.intro-logo {
+    position: relative;
+    z-index: 5;
+    width: 115px;
+    height: 115px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 28px;
+    background: linear-gradient(
+        135deg,
+        #00c6ff,
+        #7b2ff7,
+        #ff4ecd
+    );
+    color: white;
+    font-size: 48px;
+    font-weight: 900;
+    box-shadow: 0 0 45px #7b2ff7;
+    animation: logoPulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes logoPulse {
+    from {
+        transform: scale(0.9);
+        box-shadow: 0 0 20px #7b2ff7;
+    }
+    to {
+        transform: scale(1.08);
+        box-shadow: 0 0 65px #00c6ff;
+    }
+}
