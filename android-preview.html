@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora App Lab | Android Experience Studio</title>
+<meta name="description" content="Explore interactive Android app experiences created by Nexora Technologies.">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#090817;
+  --panel:#15132b;
+  --muted:#b9b5d0;
+  --rainbow:linear-gradient(110deg,#ff3d81,#ff9f43,#ffe45c,#43e68c,#39c9ff,#9b65ff,#ff3dcb);
+}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:white;
+  overflow-x:hidden;
+}
+header{
+  padding:20px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #ffffff18;
+  position:sticky;top:0;z-index:10;
+  background:#090817eF;
+  backdrop-filter:blur(15px);
+}
+.logo{font-size:23px;font-weight:900}
+.logo span{background:var(--rainbow);background-clip:text;color:transparent}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px}
+nav a:hover{color:#ff72d2}
+.hero{
+  text-align:center;padding:90px 20px 55px;
+  background:
+  radial-gradient(circle at 15% 20%,#a43cff35,transparent 35%),
+  radial-gradient(circle at 85% 20%,#ff3d8130,transparent 35%);
+}
+.tag{
+  display:inline-block;padding:9px 17px;border-radius:30px;
+  background:#ffffff12;border:1px solid #ffffff25;
+  color:#ff9de4;font-size:12px;letter-spacing:2px;
+}
+h1{font-size:clamp(38px,7vw,76px);margin:25px 0 15px;line-height:1.1}
+.gradient{
+  background:var(--rainbow);
+  background-size:300% 300%;
+  background-clip:text;color:transparent;
+  animation:rainbow 7s ease infinite;
+}
+@keyframes rainbow{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+.hero p{color:var(--muted);max-width:650px;margin:auto;line-height:1.8}
+.btn{
+  border:0;padding:13px 22px;border-radius:30px;
+  color:white;background:var(--rainbow);
+  background-size:250%;font-weight:bold;cursor:pointer;
+  transition:.3s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 25px #b34cff70}
+.hero .btn{margin-top:28px}
+.section{padding:55px 7%}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:32px;margin-bottom:10px}
+.section-title p{color:var(--muted)}
+.apps{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+}
+.app-card{
+  background:var(--panel);padding:23px;border-radius:20px;
+  border:1px solid #ffffff18;cursor:pointer;transition:.3s;
+}
+.app-card:hover,.app-card.active{
+  transform:translateY(-7px);
+  border-color:#d16bff;
+  box-shadow:0 10px 35px #9d45ff20;
+}
+.app-icon{font-size:38px;margin-bottom:17px}
+.app-card h3{margin-bottom:8px}
+.app-card p{font-size:13px;color:var(--muted);line-height:1.6}
+.preview-wrap{
+  display:grid;grid-template-columns:1fr 1.1fr;
+  gap:45px;align-items:center;
+}
+.info h2{font-size:38px;margin-bottom:15px}
+.info p{color:var(--muted);line-height:1.8;margin-bottom:20px}
+.features{list-style:none}
+.features li{padding:9px 0;color:#ddd}
+.features li::before{content:"✦ ";color:#ff70d1}
+.phone-area{display:flex;justify-content:center}
+.phone{
+  width:310px;min-height:590px;padding:12px;
+  border-radius:38px;background:#05050b;
+  border:3px solid #655c80;
+  box-shadow:0 0 50px #a64cff25,0 0 0 5px #ffffff08;
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-9px)}}
+.screen{
+  min-height:560px;border-radius:28px;overflow:hidden;
+  background:#f5f4fa;color:#171426;padding:19px;
+}
+.status{font-size:11px;display:flex;justify-content:space-between;margin-bottom:20px}
+.screen h3{font-size:22px;margin:10px 0}
+.screen p{font-size:12px;color:#6d687d}
+.screen button{
+  border:0;border-radius:10px;padding:11px;
+  cursor:pointer;font-weight:bold;
+}
+.food .screen{background:#fff4fa}
+.trading .screen{background:#071d19;color:white}
+.banking .screen{background:#e9faff}
+.shop .screen{background:#fff5e9}
+.screen .wide{width:100%;margin-top:12px;background:#8e45e9;color:white}
+.trading .screen .wide{background:#00bd80}
+.banking .screen .wide{background:#078fce}
+.shop .screen .wide{background:#ff812f}
+.menu-item,.transaction,.product{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px;background:white;border-radius:12px;
+  margin-top:10px;font-size:12px;gap:8px;
+}
+.trading .menu-item{background:#14352c;color:white}
+.balance{
+  padding:22px;border-radius:16px;background:#ffffff20;margin:15px 0;
+}
+.balance strong{font-size:27px;display:block;margin-top:8px}
+.chart{
+  width:100%;height:110px;margin:15px 0;
+  border-radius:12px;background:#123a30;overflow:hidden;
+}
+.chart svg{width:100%;height:100%}
+.product-icon{font-size:25px}
+.counter{display:flex;align-items:center;gap:7px}
+.counter button{padding:5px 10px;background:#eee}
+.tabs{
+  display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+  margin:25px 0;
+}
+.tab{
+  border:1px solid #ffffff30;background:#ffffff0d;
+  color:white;padding:12px 17px;border-radius:25px;cursor:pointer;
+}
+.tab.active{background:var(--rainbow);border-color:transparent}
+.demo-note{
+  text-align:center;color:#aaa;font-size:12px;padding:25px;
+}
+footer{
+  text-align:center;padding:35px 15px;border-top:1px solid #ffffff15;
+  color:#aaa;font-size:13px;
+}
+#toast{
+  position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
+  background:#242039;color:white;padding:13px 20px;
+  border-radius:30px;display:none;z-index:20;
+  box-shadow:0 0 25px #a44cff55;
+  max-width:90%;text-align:center;
+}
+@media(max-width:850px){
+  .apps{grid-template-columns:repeat(2,1fr)}
+  .preview-wrap{grid-template-columns:1fr}
+  .info{text-align:center}
+  .features{text-align:left;display:inline-block}
+}
+@media(max-width:520px){
+  header{padding:17px 5%}
+  nav a{margin-left:10px;font-size:12px}
+  .hero{padding-top:65px}
+  .section{padding:40px 5%}
+  .apps{gap:10px}
+  .app-card{padding:16px}
+  .phone{width:min(310px,100%)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NEXORA <span>TECH</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="app-showcase.html">Apps</a>
+    <a href="#experiences">Preview</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="tag">✦ NEXORA ANDROID EXPERIENCE STUDIO</div>
+  <h1>Imagine It.<br><span class="gradient">Experience It.</span></h1>
+  <p>Discover interactive mobile app concepts designed by Nexora Technologies. Explore the future of food, finance, banking and online shopping.</p>
+  <a href="#experiences"><button class="btn">Explore App Experiences ↗</button></a>
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <h2>One Studio. <span class="gradient">Four Experiences.</span></h2>
+    <p>Select an app and explore its interactive preview.</p>
+  </div>
+  <div class="apps">
+    <div class="app-card active" onclick="showApp('food')">
+      <div class="app-icon">🍔</div>
+      <h3>Food Ordering</h3>
+      <p>Explore menus, add food to cart and place a demo order.</p>
+    </div>
+    <div class="app-card" onclick="showApp('trading')">
+      <div class="app-icon">📈</div>
+      <h3>Trading Platform</h3>
+      <p>Explore markets, charts and simulated trading.</p>
+    </div>
+    <div class="app-card" onclick="showApp('banking')">
+      <div class="app-icon">🏦</div>
+      <h3>Digital Banking</h3>
+      <p>Explore balances, transfers and transaction history.</p>
+    </div>
+    <div class="app-card" onclick="showApp('shop')">
+      <div class="app-icon">🛍️</div>
+      <h3>E-Commerce</h3>
+      <p>Browse products, add to cart and simulate checkout.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experiences">
+  <div class="preview-wrap">
+    <div class="info">
+      <div class="tag">LIVE INTERACTIVE PREVIEW</div>
+      <h2 id="appTitle">Food <span class="gradient">Ordering App</span></h2>
+      <p id="appDescription">A modern food delivery experience. Browse delicious meals, add your favourites to the cart and place a demo order.</p>
+      <ul class="features" id="features">
+        <li>Interactive food menu</li>
+        <li>Add items to shopping cart</li>
+        <li>Checkout and order confirmation</li>
+        <li>Order tracking simulation</li>
+      </ul>
+      <div class="tabs">
+        <button class="tab active" onclick="showApp('food')">🍔 Food</button>
+        <button class="tab" onclick="showApp('trading')">📈 Trading</button>
+        <button class="tab" onclick="showApp('banking')">🏦 Banking</button>
+        <button class="tab" onclick="showApp('shop')">🛍️ Shop</button>
+      </div>
+    </div>
+
+    <div class="phone-area">
+      <div class="phone" id="phone">
+        <div class="screen food" id="screen">
+          <div class="status"><span>9:41</span><span>●●●  Wi-Fi  ▰</span></div>
+          <div id="appContent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="demo-note">
+  Demo environment only. No real payments, money transfers or financial trades are performed.
+</div>
+
+<footer>
+  <div class="logo">NEXORA <span class="gradient">TECHNOLOGIES</span></div>
+  <p style="margin-top:12px">Building Digital Experiences. Creating Tomorrow.</p>
+  <p style="margin-top:10px">© <span id="year"></span> Nexora Technologies. All rights reserved.</p>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+
+let currentApp="food";
+let foodCart=0;
+let shopCart=0;
+let balance=25000;
+let transactions=[];
+let tradingBalance=10000;
+let trades=0;
+
+const descriptions={
+food:{
+title:"Food Ordering App",
+description:"A modern food delivery experience. Browse delicious meals, add your favourites to the cart and place a demo order.",
+features:["Interactive food menu","Add items to shopping cart","Checkout and order confirmation","Order tracking simulation"]
+},
+trading:{
+title:"Trading Platform",
+description:"Explore a modern trading dashboard with market selection, live-style charts and simulated buy and sell actions.",
+features:["Crypto, stocks and forex markets","Interactive market dashboard","Simulated buy and sell","Demo portfolio balance"]
+},
+banking:{
+title:"Digital Banking App",
+description:"Experience a digital banking interface with a demo balance, money transfer simulation and transaction history.",
+features:["Demo account dashboard","Send and receive money simulation","Transaction history","Transfer confirmation"]
+},
+shop:{
+title:"E-Commerce App",
+description:"A modern online shopping experience. Discover products, manage your cart and simulate an order.",
+features:["Product browsing","Shopping cart","Demo checkout","Order confirmation"]
+}
+};
+
+function notify(message){
+const toast=document.getElementById("toast");
+toast.textContent=message;
+toast.style.display="block";
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>toast.style.display="none",2600);
+}
+
+function showApp(app){
+currentApp=app;
+document.querySelectorAll(".app-card").forEach((card,i)=>{
+card.classList.toggle("active",["food","trading","banking","shop"][i]===app);
+});
+document.querySelectorAll(".tab").forEach((tab,i)=>{
+tab.classList.toggle("active",["food","trading","banking","shop"][i]===app);
+});
+document.getElementById("appTitle").textContent=descriptions[app].title;
+document.getElementById("appDescription").textContent=descriptions[app].description;
+document.getElementById("features").innerHTML=descriptions[app].features.map(x=>"<li>"+x+"</li>").join("");
+const screen=document.getElementById("screen");
+screen.className="screen "+app;
+renderApp();
+}
+
+function renderApp(){
+const content=document.getElementById("appContent");
+if(currentApp==="food")renderFood(content);
+if(currentApp==="trading")renderTrading(content);
+if(currentApp==="banking")renderBanking(content);
+if(currentApp==="shop")renderShop(content);
+}
+
+function renderFood(el){
+el.innerHTML=`
+<h3>🍔 Foodie Express</h3>
+<p>What would you like today?</p>
+<div class="menu-item"><span>🍔 Classic Burger<br><b>Rs. 650</b></span><button onclick="addFood(650)">Add +</button></div>
+<div class="menu-item"><span>🍕 Cheese Pizza<br><b>Rs. 1,200</b></span><button onclick="addFood(1200)">Add +</button></div>
+<div class="menu-item"><span>🍟 French Fries<br><b>Rs. 350</b></span><button onclick="addFood(350)">Add +</button></div>
+<div class="menu-item"><span>🥤 Cold Drink<br><b>Rs. 180</b></span><button onclick="addFood(180)">Add +</button></div>
+<div style="margin-top:20px;padding:14px;background:white;border-radius:12px">
+<b>🛒 Your Cart</b>
+<p style="margin-top:8px">Items: ${foodCart}</p>
+<p id="foodTotal" style="margin-top:5px">Total: Rs. ${window.foodTotal||0}</p>
+<button class="wide" onclick="checkoutFood()">Checkout Now</button>
+<button class="wide" style="background:#222" onclick="notify('🚚 Your demo order is being prepared!')">Track Order</button>
+</div>`;
+}
+
+window.foodTotal=0;
+function addFood(price){
+foodCart++;
+window.foodTotal+=price;
+renderApp();
+notify("Added to your food cart!");
+}
+function checkoutFood(){
+if(!foodCart){notify("Please add an item first.");return;}
+notify("🎉 Demo food order confirmed!");
+foodCart=0;
+window.foodTotal=0;
+renderApp();
+}
+
+function renderTrading(el){
+el.innerHTML=`
+<h3>📈 Nexora Trade</h3>
+<p>Demo trading dashboard</p>
+<div class="balance">
+<small>Demo Portfolio Balance</small>
+<strong>$${tradingBalance.toLocaleString()}</strong>
+<small>Simulated account</small>
+</div>
+<div style="display:flex;gap:7px;flex-wrap:wrap">
+<button onclick="market('Crypto')">Crypto</button>
+<button onclick="market('Stocks')">Stocks</button>
+<button onclick="market('Forex')">Forex</button>
+</div>
+<p id="marketName" style="margin-top:15px;color:#6cebb5">BTC / USD · Demo Market</p>
+<div class="chart">
+<svg viewBox="0 0 300 110" preserveAspectRatio="none">
+<polyline points="0,85 25,70 50,80 75,45 100,60 125,30 150,48 175,20 200,42 225,15 250,35 275,10 300,18" fill="none" stroke="#00e6a0" stroke-width="3"/>
+</svg>
+</div>
+<div class="menu-item"><span>Demo Market Price</span><b>$67,450</b></div>
+<button class="wide" onclick="trade('buy')">BUY</button>
+<button class="wide" style="background:#e65367" onclick="trade('sell')">SELL</button>
+<p style="margin-top:13px">Demo trades: ${trades}</p>
+<p style="margin-top:8px">⚠️ No real trades or money involved.</p>`;
+}
+function market(name){
+document.getElementById("marketName").textContent=name+" · Demo Market";
+notify(name+" market selected");
+}
+function trade(type){
+if(type==="buy"){
+tradingBalance-=100;
+}else{
+tradingBalance+=100;
+}
+trades++;
+renderApp();
+notify("Demo "+type+" order completed!");
+}
+
+function renderBanking(el){
+el.innerHTML=`
+<h3>🏦 Nexora Bank</h3>
+<p>Welcome back, Demo User</p>
+<div class="balance" style="background:#087ebc;color:white">
+<small>Available Demo Balance</small>
+<strong>Rs. ${balance.toLocaleString()}</strong>
+</div>
+<button class="wide" onclick="transfer()">Send Money</button>
+<button class="wide" style="background:#16a5a0" onclick="receive()">Receive Money</button>
+<h3 style="font-size:16px;margin-top:22px">Recent Transactions</h3>
+${transactions.length?transactions.slice().reverse().map(t=>`<div class="transaction"><span>${t.label}</span><b>${t.amount}</b></div>`).join(""):'<p style="margin-top:15px">No transactions yet.</p>'}
+<p style="margin-top:15px">🔒 Demo banking only.</p>`;
+}
+function transfer(){
+const amount=Number(prompt("Enter demo transfer amount (Rs.):"));
+if(!amount||amount<=0){notify("Enter a valid amount.");return;}
+if(amount>balance){notify("Insufficient demo balance.");return;}
+balance-=amount;
+transactions.push({label:"Money Sent",amount:"- Rs. "+amount.toLocaleString()});
+renderApp();
+notify("Demo transfer successful!");
+}
+function receive(){
+const amount=Number(prompt("Enter demo amount to receive (Rs.):"));
+if(!amount||amount<=0){notify("Enter a valid amount.");return;}
+balance+=amount;
+transactions.push({label:"Money Received",amount:"+ Rs. "+amount.toLocaleString()});
+renderApp();
+notify("Demo money received!");
+}
+
+function renderShop(el){
+el.innerHTML=`
+<h3>🛍️ Nexora Store</h3>
+<p>Discover products you love</p>
+<div class="product"><span class="product-icon">🎧</span><span>Wireless Headphones<br><b>Rs. 3,500</b></span><button onclick="addShop(3500)">Add</button></div>
+<div class="product"><span class="product-icon">⌚</span><span>Smart Watch<br><b>Rs. 5,200</b></span><button onclick="addShop(5200)">Add</button></div>
+<div class="product"><span class="product-icon">📱</span><span>Smartphone<br><b>Rs. 45,000</b></span><button onclick="addShop(45000)">Add</button></div>
+<div class="product"><span class="product-icon">🔊</span><span>Bluetooth Speaker<br><b>Rs. 2,000</b></span><button onclick="addShop(2000)">Add</button></div>
+<div style="background:white;padding:14px;border-radius:12px;margin-top:17px">
+<b>🛒 Shopping Cart</b>
+<p style="margin-top:8px">Items: ${shopCart}</p>
+<p style="margin-top:5px">Total: Rs. ${(window.shopTotal||0).toLocaleString()}</p>
+<button class="wide" style="background:#ff812f" onclick="checkoutShop()">Place Demo Order</button>
+<button class="wide" style="background:#333" onclick="notify('📦 Your demo order is on its way!')">Track Order</button>
+</div>`;
+}
+window.shopTotal=0;
+function addShop(price){
+shopCart++;
+window.shopTotal+=price;
+renderApp();
+notify("Product added to cart!");
+}
+function checkoutShop(){
+if(!shopCart){notify("Your cart is empty.");return;}
+notify("🎉 Demo purchase confirmed!");
+shopCart=0;
+window.shopTotal=0;
+renderApp();
+}
+
+showApp("food");
+</script>
+</body>
+  </html>
+  
