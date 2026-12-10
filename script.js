@@ -18,8 +18,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let loading = 0;
     let introClosed = false;
+    let loader;
 
     function openWebsite() {
+
         if (introClosed) return;
 
         introClosed = true;
@@ -33,15 +35,22 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 900);
     }
 
-    const loader = setInterval(() => {
+    loader = setInterval(() => {
+
         loading = Math.min(loading + 1, 100);
 
-        if (progress) progress.style.width = loading + "%";
-        if (percent) percent.textContent = loading + "%";
+        if (progress) {
+            progress.style.width = loading + "%";
+        }
+
+        if (percent) {
+            percent.textContent = loading + "%";
+        }
 
         if (loading >= 100) {
             clearInterval(loader);
         }
+
     }, 40);
 
     if (butterfly) {
@@ -52,10 +61,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
-});
+
 // ===== NEXORA MENU CONTROLLER =====
 
 document.addEventListener("DOMContentLoaded", () => {
+
     const menuToggle = document.getElementById("menuToggle");
     const sideMenu = document.getElementById("sideMenu");
     const menuClose = document.getElementById("menuClose");
@@ -76,46 +86,5 @@ document.addEventListener("DOMContentLoaded", () => {
     menuToggle.addEventListener("click", openMenu);
     menuClose.addEventListener("click", closeMenu);
     menuOverlay.addEventListener("click", closeMenu);
-});
-/* NEXORA INTRO BUTTERFLY */
-
-.intro-content {
-    position: relative;
-}
-
-.intro-butterfly {
-    position: relative;
-    display: inline-block;
-    background: transparent;
-    border: none;
-    font-size: 55px;
-    opacity: 1;
-    z-index: 50;
-    cursor: pointer;
-    pointer-events: auto;
-
-    animation:
-        butterflyGlow 2s ease-in-out infinite alternate,
-        butterflyFloat 3s ease-in-out infinite;
-}
-// ===== NEXORA BUTTERFLY CLICK =====
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const butterfly = document.getElementById("introButterfly");
-    const intro = document.querySelector(".intro-screen");
-
-    if (!butterfly || !intro) return;
-
-    butterfly.addEventListener("click", () => {
-
-        intro.classList.add("intro-hide");
-
-        setTimeout(() => {
-            intro.remove();
-            sessionStorage.setItem("nexoraIntroShown", "yes");
-        }, 900);
-
-    });
 
 });
