@@ -2,7 +2,9 @@
 // ===== NEXORA INTRO CONTROLLER =====
 
 document.addEventListener("DOMContentLoaded", () => {
+
     const intro = document.querySelector(".intro-screen");
+    const butterfly = document.getElementById("introButterfly");
 
     if (!intro) return;
 
@@ -12,41 +14,44 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const progress = document.querySelector(".loader-progress");
-    const percent = document.querySelector("#loading-percent");
+    const percent = document.getElementById("loading-percent");
 
     let loading = 0;
+    let introClosed = false;
+
+    function openWebsite() {
+        if (introClosed) return;
+
+        introClosed = true;
+        clearInterval(loader);
+
+        intro.classList.add("intro-hide");
+
+        setTimeout(() => {
+            intro.remove();
+            sessionStorage.setItem("nexoraIntroShown", "yes");
+        }, 900);
+    }
 
     const loader = setInterval(() => {
-        loading++;
+        loading = Math.min(loading + 1, 100);
 
-        if (progress) {
-            progress.style.width = loading + "%";
-        }
-
-        if (percent) {
-            percent.textContent = loading + "%";
-        }
+        if (progress) progress.style.width = loading + "%";
+        if (percent) percent.textContent = loading + "%";
 
         if (loading >= 100) {
             clearInterval(loader);
         }
     }, 40);
 
-    setTimeout(() => {
-        intro.classList.add("intro-boom");
-        intro.classList.add("intro-carry");
+    if (butterfly) {
+        butterfly.addEventListener("click", openWebsite);
+    }
 
-        setTimeout(() => {
-            intro.classList.add("intro-hide");
+    setTimeout(openWebsite, 8000);
 
-            setTimeout(() => {
-                intro.remove();
-                sessionStorage.setItem("nexoraIntroShown", "yes");
-            }, 900);
+});
 
-    }, 2800);
-
-    }, 4000);
 });
 // ===== NEXORA MENU CONTROLLER =====
 
