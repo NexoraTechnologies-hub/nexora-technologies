@@ -1494,25 +1494,26 @@ grid-template-columns: repeat(2, 1fr);
         flex-shrink: 0;
     }
 }
-/* BUTTERFLY CARRIES NK */
+/* BUTTERFLY LIFTS NK */
 .intro-screen.intro-carry .intro-logo {
-    animation: nkCarry 2.5s ease-in-out forwards;
+    animation: nkLift 2.5s ease-in-out forwards;
 }
 
 .intro-screen.intro-carry .intro-butterfly {
     opacity: 1;
-    animation: butterflyCarry 2.5s ease-in-out forwards;
+    animation: butterflyLift 2.5s ease-in-out forwards;
 }
 
-@keyframes nkCarry {
-    0% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(0, -55px) scale(1.15); }
-    100% { transform: translate(0, 0) scale(1); }
+@keyframes nkLift {
+    0% { transform: translateY(0); }
+    35% { transform: translateY(-35px) scale(1.1); }
+    70% { transform: translateY(-70px) scale(1.1); }
+    100% { transform: translateY(-35px); }
 }
 
-@keyframes butterflyCarry {
+@keyframes butterflyLift {
     0% { opacity: 0; transform: translate(-50%, 20px); }
-    20% { opacity: 1; }
-    50% { transform: translate(-50%, -55px) rotate(15deg); }
-    100% { transform: translate(-50%, -15px) rotate(0deg); }
+    25% { opacity: 1; }
+    70% { transform: translate(-50%, -75px) rotate(10deg); }
+    100% { transform: translate(-50%, -45px); }
 }
