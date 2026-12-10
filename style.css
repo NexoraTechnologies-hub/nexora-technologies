@@ -1181,3 +1181,67 @@ grid-template-columns: repeat(2, 1fr);
     color: #c4c8e5;
     line-height: 1.6;
 }
+/* ===== WHY CHOOSE NEXORA ===== */
+
+.why-section {
+    background: linear-gradient(135deg, #101b35, #241044, #15264b);
+    color: #fff;
+    padding: 90px 7%;
+}
+
+.why-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.why-heading h2 {
+    font-size: 38px;
+    margin: 18px 0;
+}
+
+.why-heading h2 span {
+    background: linear-gradient(90deg, #00c6ff, #ff4ecd);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.why-heading p {
+    color: #c4c8e5;
+    line-height: 1.7;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.why-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 30px 22px;
+    transition: 0.4s ease;
+}
+
+.why-card:hover {
+    transform: translateY(-10px);
+    border-color: #00c6ff;
+    box-shadow: 0 12px 30px rgba(0,198,255,0.2);
+}
+
+.why-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.why-card h3 {
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.why-card p {
+    color: #c4c8e5;
+    line-height: 1.6;
+}
