@@ -144,10 +144,50 @@ header {
 }
   
 
+
 .hero-content {
   max-width: 760px;
   padding: 100px 0;
+  position: relative;
+  z-index: 2;
 }
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(75px);
+  pointer-events: none;
+  animation: floatGlow 7s ease-in-out infinite alternate;
+}
+
+.hero::before {
+  width: 230px;
+  height: 230px;
+  background: #00d9ff55;
+  top: 15%;
+  right: 12%;
+}
+
+.hero::after {
+  width: 200px;
+  height: 200px;
+  background: #9366ff55;
+  bottom: 5%;
+  right: 35%;
+  animation-delay: 2s;
+}
+
+@keyframes floatGlow {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-35px, 30px);
+  }
+}
+  
 
 .eyebrow {
   color: var(--cyan);
