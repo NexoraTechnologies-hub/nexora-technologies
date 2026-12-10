@@ -330,6 +330,328 @@ alert('This is a demo store. Real payment and checkout integration will be added
 }
 </script>
 
+<!-- NEXORA ANIMATED SHOPPING EXPERIENCE -->
+
+<section class="nexora-shop" id="animated-shop">
+
+  <div class="shop-heading">
+    <span class="shop-tag">NEXORA DIGITAL COMMERCE</span>
+    <h2>Discover The <span>Future Of Shopping</span></h2>
+    <p>Beautiful stores. Smart shopping. Limitless possibilities.</p>
+  </div>
+
+  <div class="shop-toolbar">
+    <h3>Featured Products</h3>
+    <div class="cart-counter">
+      🛒 Cart <span id="animated-count">0</span>
+    </div>
+  </div>
+
+  <div class="animated-products">
+
+    <div class="animated-card">
+      <div class="product-visual visual-one">
+        <span class="floating-product">🎧</span>
+        <span class="product-label">TRENDING</span>
+      </div>
+      <div class="product-info">
+        <small>TECH COLLECTION</small>
+        <h3>Premium Headphones</h3>
+        <p>Rs. 5,000</p>
+        <button onclick="animatedAdd('Premium Headphones',5000,this)">
+          Add to Cart <span>+</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="animated-card">
+      <div class="product-visual visual-two">
+        <span class="floating-product">⌚</span>
+        <span class="product-label">POPULAR</span>
+      </div>
+      <div class="product-info">
+        <small>SMART COLLECTION</small>
+        <h3>Luxury Smart Watch</h3>
+        <p>Rs. 8,500</p>
+        <button onclick="animatedAdd('Luxury Smart Watch',8500,this)">
+          Add to Cart <span>+</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="animated-card">
+      <div class="product-visual visual-three">
+        <span class="floating-product">📱</span>
+        <span class="product-label">NEW ARRIVAL</span>
+      </div>
+      <div class="product-info">
+        <small>MOBILE COLLECTION</small>
+        <h3>Smartphone Pro</h3>
+        <p>Rs. 45,000</p>
+        <button onclick="animatedAdd('Smartphone Pro',45000,this)">
+          Add to Cart <span>+</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="animated-cart">
+    <h3>🛍 Your Shopping Bag</h3>
+    <div id="animated-cart-items">Your bag is empty.</div>
+    <div class="animated-total">
+      Total: Rs. <span id="animated-total">0</span>
+    </div>
+    <button class="clear-cart" onclick="animatedClear()">
+      Clear Shopping Bag
+    </button>
+  </div>
+
+</section>
+
+<style>
+.nexora-shop {
+  padding: 85px 7%;
+  color: white;
+  background:
+    radial-gradient(circle at 10% 10%,#25205d,transparent 40%),
+    radial-gradient(circle at 90% 80%,#123f55,transparent 40%),
+    #080d19;
+  overflow: hidden;
+}
+
+.shop-heading {
+  text-align: center;
+  margin-bottom: 55px;
+  animation: shopFade 1s ease;
+}
+
+.shop-tag {
+  color: #00e5ff;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.shop-heading h2 {
+  font-size: clamp(32px,5vw,55px);
+  margin: 20px 0;
+}
+
+.shop-heading h2 span {
+  background: linear-gradient(90deg,#00e5ff,#a855f7,#ff4fa3);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.shop-heading p {
+  color: #aab6ca;
+}
+
+.shop-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 15px;
+}
+
+.cart-counter {
+  background: #192b47;
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: 1px solid #435b83;
+}
+
+#animated-count {
+  color: #00e5ff;
+  font-weight: bold;
+}
+
+.animated-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 25px;
+}
+
+.animated-card {
+  background: rgba(24,35,59,.9);
+  border: 1px solid #354766;
+  border-radius: 22px;
+  overflow: hidden;
+  transition: .4s ease;
+  animation: shopFade 1s ease both;
+}
+
+.animated-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  border-color: #00e5ff;
+  box-shadow: 0 15px 40px rgba(0,229,255,.16);
+}
+
+.product-visual {
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.visual-one {
+  background: linear-gradient(135deg,#174d76,#6535a8);
+}
+
+.visual-two {
+  background: linear-gradient(135deg,#a13b76,#362d83);
+}
+
+.visual-three {
+  background: linear-gradient(135deg,#087f88,#3150a2);
+}
+
+.floating-product {
+  font-size: 75px;
+  animation: floatProduct 3s ease-in-out infinite;
+  filter: drop-shadow(0 10px 12px #0008);
+}
+
+.product-label {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: rgba(0,0,0,.35);
+  border: 1px solid #ffffff55;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.product-info {
+  padding: 22px;
+}
+
+.product-info small {
+  color: #00e5ff;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.product-info h3 {
+  margin: 12px 0;
+}
+
+.product-info p {
+  color: #a98cff;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.product-info button {
+  width: 100%;
+  border: none;
+  padding: 13px;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#00bfff,#8755ff,#ff4fa3);
+  background-size: 200%;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.product-info button:hover {
+  background-position: right;
+  transform: scale(1.04);
+}
+
+.animated-cart {
+  margin-top: 45px;
+  padding: 28px;
+  background: #14233b;
+  border: 1px solid #354766;
+  border-radius: 20px;
+  line-height: 2;
+}
+
+.animated-total {
+  color: #00e5ff;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.clear-cart {
+  padding: 10px 18px;
+  background: #a83254;
+  border: 0;
+  border-radius: 20px;
+  color: white;
+  cursor: pointer;
+}
+
+@keyframes floatProduct {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+@keyframes shopFade {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:600px) {
+  .nexora-shop { padding: 60px 5%; }
+  .shop-toolbar { align-items: flex-start; }
+}
+</style>
+
+<script>
+let animatedCart = [];
+
+function animatedAdd(name,price,button) {
+  let item = animatedCart.find(p => p.name === name);
+
+  if(item) {
+    item.quantity++;
+  } else {
+    animatedCart.push({name,price,quantity:1});
+  }
+
+  button.innerHTML = "Added ✓";
+  setTimeout(() => {
+    button.innerHTML = 'Add to Cart <span>+</span>';
+  },900);
+
+  updateAnimatedCart();
+}
+
+function updateAnimatedCart() {
+  let count = 0;
+  let total = 0;
+
+  animatedCart.forEach(item => {
+    count += item.quantity;
+    total += item.price * item.quantity;
+  });
+
+  document.getElementById("animated-count").textContent = count;
+  document.getElementById("animated-total").textContent =
+    total.toLocaleString();
+
+  document.getElementById("animated-cart-items").innerHTML =
+    animatedCart.length
+      ? animatedCart.map(item =>
+        `<div>${item.name} × ${item.quantity} — Rs. ${(item.price * item.quantity).toLocaleString()}</div>`
+      ).join("")
+      : "Your bag is empty.";
+}
+
+function animatedClear() {
+  animatedCart = [];
+  updateAnimatedCart();
+}
+</script>
+  
 </body>
   </html>
   
