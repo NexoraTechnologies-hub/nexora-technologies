@@ -2,470 +2,890 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nexora Technologies | Web, App & Software Development</title>
-<meta name="description" content="Nexora Technologies delivers professional website development, mobile apps, custom software, e-commerce and AI automation solutions for businesses in Pakistan and worldwide.">
-<meta name="google-site-verification" content="RPacpNmEMYXaaYnyfmr_UyW1UsNPnQTNOq-2TRLt7Wg" />
-<style>
-  
-.whatsapp-btn {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  background: #25D366;
-  color: white;
-  padding: 14px 20px;
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: bold;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-  z-index: 9999;
-}
-.whatsapp-btn:hover {
-  background: #1ebe5d;
-}
-  
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-body {
-  background: #080d1b;
-  color: white;
-  line-height: 1.6;
-}
+  <title>Nexora Technologies | Digital Solutions & Technology</title>
 
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 22px 8%;
-  background: #0b1224;
-  border-bottom: 1px solid #202b45;
-}
+  <meta name="description" content="Nexora Technologies provides website development, mobile applications, e-commerce, custom software and AI automation solutions for businesses in Pakistan and worldwide.">
 
-.logo img {
-  height: 55px;
-  width: auto;
-  object-fit: contain;
-  display: block;
-}
+  <meta name="google-site-verification" content="RPacpNmEMYXaaYnyfmr_UyW1UsNPnQTNOq-2TRLt7Wg">
 
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 22px;
-  font-size: 14px;
-}
+  <meta name="theme-color" content="#080d1b">
 
-.hero {
-  text-align: center;
-  padding: 110px 20px 100px;
-  background: radial-gradient(circle at top, #20245b, #080d1b 65%);
-}
+  <meta property="og:title" content="Nexora Technologies">
+  <meta property="og:description" content="Innovative technology and digital solutions built for your business.">
+  <meta property="og:type" content="website">
 
-.hero h1 {
-  font-size: clamp(38px, 7vw, 65px);
-  line-height: 1.15;
-  margin-bottom: 20px;
-}
+  <style>
+    :root {
+      --background: #080d1b;
+      --surface: #111a30;
+      --surface-light: #0d1529;
+      --primary: #7563f5;
+      --accent: #a99cff;
+      --secondary: #25c9d8;
+      --text: #ffffff;
+      --muted: #b7c1d5;
+      --border: #263451;
+    }
 
-.hero h1 span {
-  color: #9585ff;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-.hero p {
-  color: #bdc5d8;
-  max-width: 650px;
-  margin: 0 auto 30px;
-}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
 
-.btn {
-  display: inline-block;
-  background: #7563f5;
-  color: white;
-  padding: 13px 27px;
-  border-radius: 7px;
-  text-decoration: none;
-  font-weight: bold;
-}
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
 
-section {
-  padding: 75px 8%;
-  text-align: center;
-}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-.section-title {
-  font-size: 34px;
-  margin-bottom: 15px;
-}
+    button, input, textarea, select {
+      font: inherit;
+    }
 
-.subtitle {
-  color: #aab4ca;
-  margin-bottom: 40px;
-}
+    .container {
+      width: 90%;
+      max-width: 1150px;
+      margin: auto;
+    }
 
-.services {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
-}
+    .gradient-text {
+      background: linear-gradient(90deg, #a99cff, #25c9d8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
 
-.service {
-  background: #111a30;
-  border: 1px solid #263451;
-  padding: 30px 20px;
-  border-radius: 12px;
-  text-align: left;
-}
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 13px 27px;
+      border-radius: 7px;
+      font-weight: bold;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.25s;
+    }
 
-.service h3 {
-  color: #a99cff;
-  margin-bottom: 12px;
-}
+    .btn:hover {
+      background: #5e4bdc;
+      transform: translateY(-2px);
+    }
 
-.service p {
-  color: #b7c1d5;
-  font-size: 14px;
-}
+    .btn-outline {
+      background: transparent;
+      border-color: var(--primary);
+    }
 
-.about {
-  background: #0d1529;
-}
+    .section {
+      padding: 80px 0;
+    }
 
-.contact p {
-  color: #b7c1d5;
-  margin-bottom: 25px;
-}
+    .section-heading {
+      text-align: center;
+      margin-bottom: 42px;
+    }
 
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #929db4;
-  background: #060a14;
-  border-top: 1px solid #202b45;
-}
+    .section-title {
+      font-size: clamp(28px, 4vw, 38px);
+      margin-bottom: 12px;
+    }
 
-/* Mobile Navigation */
-.menu-toggle {
-  display: none;
-  background: transparent;
-  color: white;
-  border: 1px solid #7563f5;
-  padding: 8px 13px;
-  border-radius: 6px;
-  font-size: 22px;
-  cursor: pointer;
-}
+    .subtitle {
+      color: var(--muted);
+      max-width: 680px;
+      margin: auto;
+    }
 
-@media (max-width: 850px) {
-  header {
-    position: relative;
-    flex-direction: row;
-    justify-content: space-between;
-    padding: 15px 5%;
-  }
+    /* HEADER */
 
-  .menu-toggle {
-    display: block;
-  }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(11, 18, 36, 0.97);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
 
-  nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background: #0b1224;
-    padding: 20px;
-    flex-direction: column;
-    z-index: 999;
-  }
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
 
-  nav.active {
-    display: flex;
-  }
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
 
-  nav a {
-    margin: 10px 0;
-    font-size: 15px;
-  }
+    .logo span {
+      color: var(--secondary);
+    }
 
-  .hero {
-    padding: 80px 18px;
-  }
-}
-  /* Inquiry Form */
-  #inquiryForm {
-  max-width: 600px;
-  margin: 30px auto;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
 
-#inquiryForm input,
-#inquiryForm select,
-#inquiryForm textarea {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #263451;
-  border-radius: 8px;
-  background: #111a30;
-  color: white;
-  font-size: 15px;
-}
+    nav a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: 0.2s;
+    }
 
-#inquiryForm textarea {
-  min-height: 130px;
-}
+    nav a:hover {
+      color: white;
+    }
 
-#inquiryForm button {
-  padding: 15px;
-  background: #7563f5;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-</style>
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: white;
+      border: 1px solid var(--primary);
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      text-align: center;
+      padding: 115px 20px 105px;
+      background:
+        radial-gradient(circle at top, #20245b, transparent 65%),
+        var(--background);
+    }
+
+    .hero-content {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .hero-label {
+      display: inline-block;
+      color: var(--secondary);
+      border: 1px solid rgba(37, 201, 216, 0.35);
+      border-radius: 30px;
+      padding: 7px 16px;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 65px);
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 30px;
+      font-size: 17px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* CARDS */
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px 23px;
+      border-radius: 12px;
+      transition: 0.25s;
+    }
+
+    .service:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
+
+    .service-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .service h3 {
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+
+    .service p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card-link {
+      display: inline-block;
+      color: var(--secondary);
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    /* DIVISIONS */
+
+    .divisions {
+      background: var(--surface-light);
+    }
+
+    .division-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .division-card {
+      background: linear-gradient(145deg, #182548, #111a30);
+      border: 1px solid var(--border);
+      padding: 35px;
+      border-radius: 14px;
+    }
+
+    .division-card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .division-card p {
+      color: var(--muted);
+    }
+
+    /* PROJECTS */
+
+    .projects {
+      background: var(--surface-light);
+    }
+
+    .project-tag {
+      color: var(--secondary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    /* WHY US */
+
+    /* ABOUT */
+
+    .about-content {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 25px;
+      text-align: left;
+    }
+
+    .principle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      color: var(--muted);
+    }
+
+    /* LEADERSHIP */
+
+    .leadership-card {
+      max-width: 480px;
+      margin: auto;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 35px;
+    }
+
+    .avatar {
+      width: 85px;
+      height: 85px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .leadership-card p {
+      color: var(--muted);
+    }
+
+    /* CLIENT PORTAL */
+
+    .portal {
+      background: linear-gradient(120deg, #171d43, #10263b);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .portal-content {
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .portal-content p {
+      color: var(--muted);
+      margin: 15px 0 22px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact-info {
+      margin-bottom: 30px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin: 8px 0;
+    }
+
+    #inquiryForm {
+      max-width: 650px;
+      margin: 30px auto 0;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    #inquiryForm label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    #inquiryForm input,
+    #inquiryForm select,
+    #inquiryForm textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #0a1327;
+      color: white;
+      outline: none;
+    }
+
+    #inquiryForm input:focus,
+    #inquiryForm select:focus,
+    #inquiryForm textarea:focus {
+      border-color: var(--primary);
+    }
+
+    #inquiryForm textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    #inquiryForm select option {
+      background: #111a30;
+      color: white;
+    }
+
+    #inquiryForm button {
+      width: 100%;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #060a14;
+      border-top: 1px solid var(--border);
+      padding: 45px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .footer-grid p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    .footer-grid h3 {
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin: 8px 0;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .copyright {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      text-align: center;
+      color: #929db4;
+      font-size: 13px;
+    }
+
+    /* WHATSAPP */
+
+    .whatsapp-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      background: #25D366;
+      color: white;
+      padding: 13px 19px;
+      border-radius: 50px;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: 0.2s;
+    }
+
+    .whatsapp-btn:hover {
+      background: #1ebe5d;
+      transform: translateY(-3px);
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 900px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        min-height: 70px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 20px 5%;
+        background: #0b1224;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 17px;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      nav a {
+        font-size: 15px;
+      }
+
+      .hero {
+        padding: 85px 18px;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .cards-grid,
+      .division-grid,
+      .principles,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #inquiryForm {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">
-    <img src="file_00000000f0648211939cedd33484a370.png" alt="Nexora Logo">
-  </div>
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
 
-  <button class="menu-toggle"
-          onclick="toggleMenu()"
-          aria-label="Toggle navigation"
-          aria-expanded="false">
-    ☰
-  </button>
+      <a href="index.html" class="logo" aria-label="Nexora Technologies Home">
+        NEXORA<span>.</span>
+      </a>
 
-  <nav id="mainNav">
-    <a href="#home">Home</a>
-    <a href="#services">Services</a>
-    <a href="#projects">Projects</a>
-    <a href="app-showcase.html">App Showcase</a>
-    <a href="#why-us">Why Choose Us</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <a href="#leadership">Leadership</a>
-  </nav>
-</header>
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="mainNav">
+        ☰
+      </button>
 
-<section class="hero" id="home">
-  <h1>Innovative Technology.<br>
-<span>Built for Your Business.</span></h1>
-  <p>
-Nexora Technologies builds modern websites, mobile applications and custom software to help businesses grow, operate smarter and succeed in the digital world.
-  </p>
-<a href="https://wa.me/923379041693?text=Hello%20Nexora%2C%20I%20want%20to%20start%20a%20project." class="btn" target="_blank" rel="noopener noreferrer">Start Your Project</a>
-</section>
+      <nav id="mainNav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#divisions">Divisions</a>
+        <a href="#projects">Projects</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#about">About</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#contact">Contact</a>
+        <a href="app-showcase.html">App Showcase</a>
+      </nav>
 
-<section id="services">
-  <h2 class="section-title">Our Digital Solutions</h2>
-  <p class="subtitle">Technology solutions for modern businesses.</p>
-
-  <div class="services">
-    <a href="website-development.html" class="service" style="display:block;text-decoration:none;color:inherit;">
-      <h3>Website Development</h3>
-      <p>Professional, responsive and modern business websites.</p>
-    </a>
-
-<a href="app-development.html" class="service"
-   style="display:block;text-decoration:none;color:inherit;">
-  <h3>Android Applications</h3>
-  <p>Mobile applications designed around your business needs.</p>
-  <p style="color:#a99cff;margin-top:15px;">Explore App Development →</p>
-</a>
-
-    <div class="service">
-      <h3>E-commerce Solutions</h3>
-      <p>Online stores that help businesses sell their products.</p>
     </div>
+  </header>
 
-    <div class="service">
-      <h3>Custom Software</h3>
-      <p>Digital systems and dashboards for business operations.</p>
-    </div>
-    <div class="service">
-  <h3>AI & Automation</h3>
-  <p>Smart AI-powered tools and automation solutions to improve business productivity.</p>
-    </div>
-  </div>
-</section>
+  <main>
 
-<section id="projects">
-  <h2 class="section-title">Our Projects & Demos</h2>
-  <p class="subtitle">Explore sample websites designed by Nexora Technologies.</p>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content">
 
-  <div class="services">
+        <span class="hero-label">
+          TECHNOLOGY • INNOVATION • DIGITAL GROWTH
+        </span>
 
-    <a href="corporate-demo.html" class="service"
-       style="display:block;text-decoration:none;color:inherit;">
-      <h3>Corporate Website</h3>
-      <p>Professional website design for modern companies and organizations.</p>
-      <p style="color:#a99cff;margin-top:15px;">View Demo →</p>
-    </a>
+        <h1>
+          Innovative Technology.<br>
+          <span class="gradient-text">Built for Your Business.</span>
+        </h1>
 
-    <div class="service">
-      <h3>Business Websites</h3>
-      <p>Modern websites designed for growing businesses.</p>
-    </div>
+        <p>
+          Nexora Technologies builds modern websites, mobile
+          applications and custom software to help businesses
+          grow, operate smarter and succeed in the digital world.
+        </p>
 
-    <div class="service">
-      <h3>Mobile Apps</h3>
-      <p>Smart mobile applications for everyday needs.</p>
-    </div>
+        <div class="hero-actions">
+          <a
+            href="https://wa.me/923379041693?text=Hello%20Nexora%2C%20I%20want%20to%20start%20a%20project."
+            class="btn"
+            target="_blank"
+            rel="noopener noreferrer">
+            Start Your Project
+          </a>
 
-    <div class="service">
-      <h3>Business Automation</h3>
-      <p>Digital tools that simplify business operations.</p>
-    </div>
+          <a href="#services" class="btn btn-outline">
+            Explore Services
+          </a>
+        </div>
 
-  </div>
-</section>
-  
-  <section id="why-us">
-  <h2 class="section-title">Why Choose Nexora?</h2>
-  <p class="subtitle">Technology, trust and innovation for your business.</p>
+      </div>
+    </section>
 
-  <div class="services">
-    <div class="service">
-      <h3>Modern Technology</h3>
-      <p>We use modern tools to build smart digital solutions.</p>
-    </div>
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="container">
 
-    <div class="service">
-      <h3>Affordable Solutions</h3>
-      <p>Quality digital services designed for businesses of all sizes.</p>
-    </div>
+        <div class="section-heading">
+          <h2 class="section-title">
+            Our <span class="gradient-text">Digital Solutions</span>
+          </h2>
 
-    <div class="service">
-      <h3>Customer Focus</h3>
-      <p>We focus on understanding your needs and delivering value.</p>
-    </div>
+          <p class="subtitle">
+            Technology solutions for modern businesses.
+          </p>
+        </div>
 
-    <div class="service">
-      <h3>Future Ready</h3>
-      <p>We create scalable solutions that grow with your business.</p>
-    </div>
-  </div>
-  </section>
-<section class="about" id="about">
-  <h2 class="section-title">About Nexora</h2>
-  <p class="subtitle">
-    We believe great technology should be accessible to every business.
-    Our mission is to deliver quality digital solutions at affordable prices.
-  </p>
-</section>
-  <section id="leadership">
-  <h2 class="section-title">Our Leadership</h2>
-  <div class="services">
-    <div class="service">
-      <h3>Saqib Khan</h3>
-      <p>Chief Executive Officer (CEO)</p>
-      <p>Leading Nexora with vision, innovation and commitment.</p>
-    </div>
-  </div>
-  </section>
-<section class="contact" id="contact">
+        <div class="cards-grid">
 
-<form action="https://api.web3forms.com/submit" method="POST" id="inquiryForm">
+          <a href="website-development.html" class="service">
+            <div class="service-icon">🌐</div>
+            <h3>Website Development</h3>
+            <p>
+              Professional, responsive and modern business websites
+              designed to strengthen your online presence.
+            </p>
+            <span class="card-link">Explore Service →</span>
+          </a>
 
-  <input type="hidden" name="access_key" value="9c69ae82-4394-4bc0-8707-85a8e1a76d96">
+          <a href="app-development.html" class="service">
+            <div class="service-icon">📱</div>
+            <h3>Android Applications</h3>
+            <p>
+              Mobile applications designed around your business
+              requirements and customer needs.
+            </p>
+            <span class="card-link">Explore Service →</span>
+          </a>
 
-  <input type="hidden" name="subject" value="New Nexora Website Inquiry">
+          <a href="#contact" class="service">
+            <div class="service-icon">🛒</div>
+            <h3>E-Commerce Solutions</h3>
+            <p>
+              Online stores and shopping experiences that help
+              businesses sell products digitally.
+            </p>
+            <span class="card-link">Discuss Your Project →</span>
+          </a>
 
-  <input type="hidden" name="from_name" value="Nexora Website">
+          <a href="#contact" class="service">
+            <div class="service-icon">💻</div>
+            <h3>Custom Software</h3>
+            <p>
+              Digital systems, dashboards and software concepts
+              designed around business operations.
+            </p>
+            <span class="card-link">Discuss Your Project →</span>
+          </a>
 
-  <input type="text" name="name" placeholder="Full Name" required>
+          <a href="#contact" class="service">
+            <div class="service-icon">🤖</div>
+            <h3>AI & Automation</h3>
+            <p>
+              AI-powered tools and automation solutions to help
+              improve productivity and workflows.
+            </p>
+            <span class="card-link">Discuss Your Project →</span>
+          </a>
 
-  <input type="email" name="email" placeholder="Email Address" required>
+          <a href="#contact" class="service">
+            <div class="service-icon">🔐</div>
+            <h3>Technology Solutions</h3>
+            <p>
+              Technology planning and security-conscious
+              digital solution design for businesses.
+            </p>
+            <span class="card-link">Discuss Your Project →</span>
+          </a>
 
-  <input type="tel" name="phone" placeholder="WhatsApp Number" required>
+        </div>
+      </div>
+    </section>
 
-  <select name="service" required>
-    <option value="">Select Your Service</option>
-    <option>Website Development</option>
-    <option>Android Application</option>
-    <option>E-commerce Solutions</option>
-    <option>Custom Software</option>
-    <option>AI & Automation</option>
-    <option>Other</option>
-  </select>
+    <!-- BUSINESS DIVISIONS -->
+    <section class="section divisions" id="divisions">
+      <div class="container">
 
-  <textarea name="message" placeholder="Tell us about your project" required></textarea>
+        <div class="section-heading">
+          <h2 class="section-title">
+            Our Business <span class="gradient-text">Divisions</span>
+          </h2>
 
-  <button type="submit">Send Inquiry</button>
+          <p class="subtitle">
+            Two connected divisions working towards one
+            technology-driven vision.
+          </p>
+        </div>
 
-</form>
-  
-  <h2 class="section-title">Let's Build Something Great</h2>
-  <p>Have an idea? Let's discuss your next project.</p>
-  <a class="btn" href="mailto:hello@nexora.com">
-    Contact Nexora
-  </a>
-</section>
+        <div class="division-grid">
 
-<footer>
-  © 2026 Nexora. All rights reserved.
-<br>
-<a href="privacy-policy.html" style="color:#a99cff; text-decoration:none;">
-  Privacy Policy
-</a>
-  
-  <br>
-<a href="terms-and-conditions.html" style="color:#a99cff; text-decoration:none;">
-  Terms & Conditions
-</a>
-</footer>
+          <div class="division-card">
+            <div class="service-icon">⚙️</div>
+            <h3>Digital Solutions</h3>
+            <p>
+              We provide digital services including websites,
+              mobile applications, custom software, e-commerce
+              and AI automation for businesses.
+            </p>
+          </div>
 
-<a class="whatsapp-btn"
-   href="https://wa.me/923379041693?text=Hello%20Nexora%2C%20I%20am%20interested%20in%20your%20services."
-   target="_blank"
-   rel="noopener noreferrer">
-   Chat with Nexora
-</a>
-  <script>
-function toggleMenu() {
-  const nav = document.getElementById("mainNav");
-  const button = document.querySelector(".menu-toggle");
+          <div class="division-card">
+            <div class="service-icon">🚀</div>
+            <h3>Technology Products</h3>
+            <p>
+              We focus on developing our own digital products,
+              platforms and technology concepts designed
+              to solve real-world problems.
+            </p>
+          </div>
 
-  nav.classList.toggle("active");
+        </div>
+      </div>
+    </section>
 
-  button.setAttribute(
-    "aria-expanded",
-    nav.classList.contains("active")
-  );
-}
+    <!-- PROJECTS -->
+    <section class="section projects" id="projects">
+      <div class="container">
 
-document.querySelectorAll("#mainNav a").forEach(link => {
-  link.addEventListener("click", () => {
-    document.getElementById("mainNav").classList.remove("active");
-    document.querySelector(".menu-toggle")
-      .setAttribute("aria-expanded", "false");
-  });
-});
-  </script>
-    <script>
-if ('scrollRestoration' in history) {
-  history.scrollRestoration = 'manual';
-}
+        <div class="section-heading">
+          <h2 class="section-title">
+            Our <span class="gradient-text">Projects & Demos</span>
+          </h2>
 
-window.addEventListener('load', function () {
-  window.scrollTo(0, 0);
-});
-  </script>
-</body>
-</html>
+          <p class="subtitle">
+            Explore sample websites and application concepts
+            developed under Nexora Technologies.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+
+          <a href="corporate-demo.html" class="service">
+            <span class="project-tag">Website Project</span>
+            <h3>Corporate Website</h3>
+            <p>
+              A professional website concept for modern
+              companies and organizations.
+            </p>
+            <span class="card-link">View Demo →</span>
+          </a>
+
+          <a href="app-showcase.html" class="service">
+            <span class="project-tag">Application Project</span>
+            <h3>App Showcase</h3>
+            <p>
+              Explore interactive mobile application concepts
+              and product presentations.
+            </p>
+            <span class="card-link">View Showcase →</span>
+          </a>
+
+          <a href="website-development.html" class="service">
+            <span class="project-tag">Digital Solutions</span>
+            <h3>Business Websites</h3>
+            <p>
+              Website concepts designed for growing
+              businesses and professional brands.
+            </p>
+            <span class="card-link">Explore Websites →</span>
+          </a>
+
+          <a href="app-development.html" class="service">
+            <span class="project-tag">Mobile Technology</span>
+            <h3>Mobile Applications</h3>
+            <p>
+              Mobile application development concepts
+              for everyday business needs.
+            </p>
+            <span class="card-link">Explore Applications →</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section" id="why-us">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2 class="section-title">
+            Why Choose <span class="gradient-text">Nexora?</span>
+          </h2>
+
+          <p class="subtitle">
+            Technology, trust and innovation for your business.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+
+          <div class="service">
+            <div class="service-icon">💡</div>
+            <h3>Modern Technology</h3>
+            <p>
+              We focus on modern tools and practical
+              digital solutions.
+            </p>
+          </div>
+
+          <div class="service">
+            <div class="service-icon">💰</div>
+            <h3>Affordable Solutions</h3>
+            <p>
+              Digital services designed with businesses
+              of different sizes in mind.
+            </p>
+          </div>
+
+          <div class="service">
+            <div class="service-icon">🤝</div>
+            <h3>Customer 
