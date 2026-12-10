@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>App Development | Nexora Technologies</title>
+<meta name="description" content="Nexora Technologies develops modern Android, iOS and cross-platform mobile applications for businesses.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080d1b;
+  color: #fff;
+  line-height: 1.7;
+}
+
+header {
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #202a40;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.logo span {
+  color: #8b7bff;
+}
+
+header a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 7%;
+  background: radial-gradient(circle at top, #29215b, #080d1b 70%);
+}
+
+.tag {
+  color: #a99cff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 6vw, 62px);
+  line-height: 1.2;
+  margin: 22px 0;
+}
+
+.hero h1 span {
+  color: #9b8aff;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: auto;
+  color: #b1bad0;
+  font-size: 17px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 27px;
+  background: #755ff5;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: #624bdc;
+}
+
+.section {
+  padding: 75px 7%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title h2 {
+  font-size: 32px;
+}
+
+.section-title p {
+  color: #aab3c8;
+  margin-top: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: #111a2d;
+  border: 1px solid #293650;
+  padding: 28px;
+  border-radius: 14px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #8876ff;
+}
+
+.card .icon {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.card p {
+  color: #aab3c8;
+  font-size: 14px;
+}
+
+.process {
+  background: #101a2e;
+}
+
+.process-item {
+  background: #17233a;
+  border-left: 3px solid #8b7bff;
+  padding: 22px;
+  border-radius: 8px;
+}
+
+.process-item h3 {
+  margin-bottom: 7px;
+}
+
+.process-item p {
+  color: #aab3c8;
+  font-size: 14px;
+}
+
+.technology {
+  text-align: center;
+}
+
+.tech-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 28px;
+}
+
+.tech-list span {
+  background: #17233a;
+  border: 1px solid #34415d;
+  padding: 11px 20px;
+  border-radius: 25px;
+  color: #dce3f5;
+}
+
+.cta {
+  text-align: center;
+  padding: 75px 7%;
+  background: linear-gradient(135deg, #25204c, #111a2d);
+}
+
+.cta p {
+  color: #c0c8d9;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8994aa;
+  font-size: 13px;
+  border-top: 1px solid #202a40;
+}
+
+@media(max-width:600px) {
+  .hero {
+    padding: 75px 6%;
+  }
+
+  .section {
+    padding: 50px 6%;
+  }
+
+  .section-title h2 {
+    font-size: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NEXORA<span>.</span></div>
+  <a href="index.html">← Back to Home</a>
+</header>
+
+<section class="hero">
+  <div class="tag">NEXORA TECHNOLOGIES</div>
+
+  <h1>Building Apps.<br>
+  <span>Connecting Futures.</span></h1>
+
+  <p>
+    We design and develop modern mobile applications
+    that help businesses connect with customers,
+    improve operations and grow digitally.
+  </p>
+
+  <a href="index.html#contact" class="btn">
+    Start Your App Project →
+  </a>
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <h2>Our App Development Services</h2>
+    <p>Mobile technology designed around your business goals.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">📱</div>
+      <h3>Android Development</h3>
+      <p>
+        Modern Android applications designed
+        for performance, usability and scalability.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🍎</div>
+      <h3>iOS Development</h3>
+      <p>
+        User-friendly iPhone and iPad applications
+        built around your business requirements.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h3>Cross-Platform Apps</h3>
+      <p>
+        Applications designed to serve multiple
+        mobile platforms through shared development.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>UI/UX Design</h3>
+      <p>
+        Attractive interfaces and smooth user
+        experiences that make applications easier to use.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🔐</div>
+      <h3>App Security</h3>
+      <p>
+        Secure authentication, protected data
+        and appropriate application security practices.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">⚙️</div>
+      <h3>Maintenance & Support</h3>
+      <p>
+        Updates, improvements and technical
+        support to keep applications running smoothly.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section process">
+  <div class="section-title">
+    <h2>Our Development Process</h2>
+    <p>A structured approach from concept to launch.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="process-item">
+      <h3>01. Discovery</h3>
+      <p>
+        We understand your business, audience
+        and application requirements.
+      </p>
+    </div>
+
+    <div class="process-item">
+      <h3>02. Design</h3>
+      <p>
+        We plan the application structure
+        and create its user interface.
+      </p>
+    </div>
+
+    <div class="process-item">
+      <h3>03. Development</h3>
+      <p>
+        We build the application and
+        connect its required features.
+      </p>
+    </div>
+
+    <div class="process-item">
+      <h3>04. Testing</h3>
+      <p>
+        We test functionality, usability,
+        performance and security.
+      </p>
+    </div>
+
+    <div class="process-item">
+      <h3>05. Launch</h3>
+      <p>
+        We prepare the application for
+        deployment and release.
+      </p>
+    </div>
+
+    <div class="process-item">
+      <h3>06. Support</h3>
+      <p>
+        We help maintain and improve
+        the application after launch.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section technology">
+  <div class="section-title">
+    <h2>Technologies We Work With</h2>
+    <p>Modern development technologies for digital products.</p>
+  </div>
+
+  <div class="tech-list">
+    <span>Flutter</span>
+    <span>Dart</span>
+    <span>Kotlin</span>
+    <span>Swift</span>
+    <span>Firebase</span>
+    <span>REST APIs</span>
+    <span>Cloud Services</span>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Have an App Idea?</h2>
+  <p>
+    Let's turn your business idea into
+    a powerful mobile application.
+  </p>
+
+  <a href="index.html#contact" class="btn">
+    Discuss Your Project →
+  </a>
+</section>
+
+<footer>
+  © 2026 Nexora Technologies. All Rights Reserved.
+</footer>
+
+</body>
+  </html>
+  
