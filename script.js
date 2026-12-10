@@ -93,3 +93,24 @@ document.addEventListener("DOMContentLoaded", () => {
         butterflyGlow 2s ease-in-out infinite alternate,
         butterflyFloat 3s ease-in-out infinite;
 }
+// ===== NEXORA BUTTERFLY CLICK =====
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const butterfly = document.getElementById("introButterfly");
+    const intro = document.querySelector(".intro-screen");
+
+    if (!butterfly || !intro) return;
+
+    butterfly.addEventListener("click", () => {
+
+        intro.classList.add("intro-hide");
+
+        setTimeout(() => {
+            intro.remove();
+            sessionStorage.setItem("nexoraIntroShown", "yes");
+        }, 900);
+
+    });
+
+});
