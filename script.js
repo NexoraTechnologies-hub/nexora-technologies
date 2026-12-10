@@ -71,27 +71,3 @@ menuOverlay.addEventListener("click", closeMenu);
 document.querySelectorAll(".side-menu-links a").forEach(link => {
     link.addEventListener("click", closeMenu);
 });
-// ===== NEXORA MENU CONTROLLER =====
-
-const menuToggle = document.getElementById("menuToggle");
-const sideMenu = document.getElementById("sideMenu");
-const menuClose = document.getElementById("menuClose");
-const menuOverlay = document.getElementById("menuOverlay");
-
-function openMenu() {
-    sideMenu.classList.add("active");
-    menuOverlay.classList.add("active");
-}
-
-function closeMenu() {
-    sideMenu.classList.remove("active");
-    menuOverlay.classList.remove("active");
-}
-
-menuToggle.addEventListener("click", openMenu);
-menuClose.addEventListener("click", closeMenu);
-menuOverlay.addEventListener("click", closeMenu);
-
-document.querySelectorAll(".side-menu-links a").forEach(link => {
-    link.addEventListener("click", closeMenu);
-});
