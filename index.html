@@ -18,6 +18,61 @@
   <meta property="og:type" content="website">
 
   <style>
+    
+/* NEXORA - ANIMATED RAINBOW RIVER */
+
+body {
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #e8fbff,
+    #f5edff,
+    #fff0f7,
+    #fff8e8,
+    #eafff8
+  );
+  background-size: 400% 400%;
+  animation: nexoraRainbow 18s ease infinite;
+}
+
+@keyframes nexoraRainbow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Colourful flowing light effect */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(0, 210, 255, 0.13) 42%,
+    rgba(160, 100, 255, 0.15) 48%,
+    rgba(255, 100, 190, 0.13) 54%,
+    rgba(255, 180, 80, 0.12) 60%,
+    transparent 68%
+  );
+  background-size: 200% 200%;
+  animation: nexoraFlow 12s ease-in-out infinite alternate;
+}
+
+@keyframes nexoraFlow {
+  0% {
+    transform: translateX(-8%) translateY(-3%) rotate(-8deg);
+    background-position: 0% 50%;
+  }
+  100% {
+    transform: translateX(8%) translateY(3%) rotate(8deg);
+    background-position: 100% 50%;
+  }
+}
+    </style>
     :root {
       --background: #080d1b;
       --surface: #111a30;
