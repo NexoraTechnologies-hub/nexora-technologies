@@ -1185,6 +1185,190 @@ nexoraSearch.addEventListener("input", () => {
 });
 </script>
   
+<!-- NEXORA PRODUCT QUICK VIEW -->
+<section class="quick-view-section">
+  <h2>Featured Products</h2>
+
+  <div class="quick-view-grid">
+    <div class="quick-product">
+      <div class="quick-icon">🎧</div>
+      <h3>Wireless Headphones</h3>
+      <p>Rs. 5,000</p>
+      <button onclick="openProduct('Wireless Headphones',
+      'Rs. 5,000','Premium sound quality with wireless comfort.')">
+        View Details
+      </button>
+    </div>
+
+    <div class="quick-product">
+      <div class="quick-icon">⌚</div>
+      <h3>Luxury Smart Watch</h3>
+      <p>Rs. 8,500</p>
+      <button onclick="openProduct('Luxury Smart Watch',
+      'Rs. 8,500','Modern smartwatch with a stylish design.')">
+        View Details
+      </button>
+    </div>
+
+    <div class="quick-product">
+      <div class="quick-icon">📱</div>
+      <h3>Smartphone Pro</h3>
+      <p>Rs. 45,000</p>
+      <button onclick="openProduct('Smartphone Pro',
+      'Rs. 45,000','A powerful smartphone for everyday use.')">
+        View Details
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="product-modal" id="productModal">
+  <div class="product-modal-content">
+    <button class="modal-close" onclick="closeProduct()">×</button>
+    <div class="modal-product-icon" id="modalIcon">🛍️</div>
+    <h2 id="modalTitle">Product Name</h2>
+    <h3 id="modalPrice">Price</h3>
+    <p id="modalDescription">Product description</p>
+    <button class="modal-action" onclick="closeProduct()">
+      Continue Shopping
+    </button>
+  </div>
+</div>
+
+<style>
+.quick-view-section {
+  padding: 45px 20px;
+  text-align: center;
+  color: white;
+}
+
+.quick-view-section h2 {
+  margin-bottom: 30px;
+}
+
+.quick-view-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 20px;
+}
+
+.quick-product {
+  background: #19192f;
+  border: 1px solid #37375b;
+  padding: 25px;
+  border-radius: 18px;
+  transition: .3s;
+}
+
+.quick-product:hover {
+  transform: translateY(-7px);
+  border-color: #00e5ff;
+}
+
+.quick-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.quick-product p {
+  color: #00e5ff;
+  margin: 12px 0;
+}
+
+.quick-product button,
+.modal-action {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(90deg,#ff1744,#8e24aa,#2979ff);
+  color: white;
+  cursor: pointer;
+}
+
+.product-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(0,0,0,.85);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.product-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 35px 25px;
+  text-align: center;
+  color: white;
+  background: #19192f;
+  border: 1px solid #8e24aa;
+  border-radius: 22px;
+  animation: modalAppear .3s ease;
+}
+
+.modal-close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.modal-product-icon {
+  font-size: 65px;
+  margin: 15px;
+}
+
+.product-modal-content h3 {
+  color: #00e5ff;
+  margin: 15px;
+}
+
+.product-modal-content p {
+  color: #ccc;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+@keyframes modalAppear {
+  from {opacity: 0; transform: scale(.85);}
+  to {opacity: 1; transform: scale(1);}
+}
+</style>
+
+<script>
+function openProduct(name, price, description) {
+  document.getElementById("modalTitle").textContent = name;
+  document.getElementById("modalPrice").textContent = price;
+  document.getElementById("modalDescription").textContent = description;
+
+  const icons = {
+    "Wireless Headphones": "🎧",
+    "Luxury Smart Watch": "⌚",
+    "Smartphone Pro": "📱"
+  };
+
+  document.getElementById("modalIcon").textContent =
+    icons[name] || "🛍️";
+
+  document.getElementById("productModal").style.display = "flex";
+}
+
+function closeProduct() {
+  document.getElementById("productModal").style.display = "none";
+}
+
+document.getElementById("productModal").addEventListener("click", function(e) {
+  if (e.target === this) closeProduct();
+});
+</script>
+  
 </body>
   </html>
   
