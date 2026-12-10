@@ -72,18 +72,24 @@ document.addEventListener("DOMContentLoaded", () => {
     menuClose.addEventListener("click", closeMenu);
     menuOverlay.addEventListener("click", closeMenu);
 });
-/* INTRO BUTTERFLY */
+/* NEXORA INTRO BUTTERFLY */
+
 .intro-content {
     position: relative;
 }
 
 .intro-butterfly {
-    position: absolute;
-    top: 25%;
-    left: 50%;
-    font-size: 32px;
-    opacity: 0;
-    z-index: 20;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
+    position: relative;
+    display: inline-block;
+    background: transparent;
+    border: none;
+    font-size: 55px;
+    opacity: 1;
+    z-index: 50;
+    cursor: pointer;
+    pointer-events: auto;
+
+    animation:
+        butterflyGlow 2s ease-in-out infinite alternate,
+        butterflyFloat 3s ease-in-out infinite;
 }
