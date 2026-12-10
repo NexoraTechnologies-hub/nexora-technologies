@@ -382,10 +382,20 @@ section {
 }
   
 
+
 .service-icon {
-  font-size: 32px;
-  margin-bottom: 15px;
+  display: inline-block;
+  font-size: 36px;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 0 8px rgba(0,217,255,.35));
+  transition: transform .4s ease, filter .4s ease;
 }
+
+.service-card:hover .service-icon {
+  transform: translateY(-7px) scale(1.15);
+  filter: drop-shadow(0 0 15px rgba(0,217,255,.8));
+}
+  
 
 .service-card h3 {
   font-size: 19px;
