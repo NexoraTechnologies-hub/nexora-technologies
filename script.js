@@ -5,9 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!intro) return;
 
-    const alreadyShown = sessionStorage.getItem("nexoraIntroShown");
-
-    if (alreadyShown) {
+    if (sessionStorage.getItem("nexoraIntroShown")) {
         intro.remove();
         return;
     }
@@ -15,11 +13,16 @@ document.addEventListener("DOMContentLoaded", () => {
     sessionStorage.setItem("nexoraIntroShown", "yes");
 
     setTimeout(() => {
-        intro.classList.add("intro-hide");
+        intro.classList.add("intro-boom");
 
         setTimeout(() => {
-            intro.remove();
-        }, 900);
+            intro.classList.add("intro-hide");
+
+            setTimeout(() => {
+                intro.remove();
+            }, 900);
+
+        }, 800);
 
     }, 4000);
 });
