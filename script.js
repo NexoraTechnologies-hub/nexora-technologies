@@ -49,25 +49,25 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 // ===== NEXORA MENU CONTROLLER =====
 
-const menuToggle = document.getElementById("menuToggle");
-const sideMenu = document.getElementById("sideMenu");
-const menuClose = document.getElementById("menuClose");
-const menuOverlay = document.getElementById("menuOverlay");
+document.addEventListener("DOMContentLoaded", () => {
+    const menuToggle = document.getElementById("menuToggle");
+    const sideMenu = document.getElementById("sideMenu");
+    const menuClose = document.getElementById("menuClose");
+    const menuOverlay = document.getElementById("menuOverlay");
 
-function openMenu() {
-    sideMenu.classList.add("active");
-    menuOverlay.classList.add("active");
-}
+    if (!menuToggle || !sideMenu || !menuClose || !menuOverlay) return;
 
-function closeMenu() {
-    sideMenu.classList.remove("active");
-    menuOverlay.classList.remove("active");
-}
+    function openMenu() {
+        sideMenu.classList.add("active");
+        menuOverlay.classList.add("active");
+    }
 
-menuToggle.addEventListener("click", openMenu);
-menuClose.addEventListener("click", closeMenu);
-menuOverlay.addEventListener("click", closeMenu);
+    function closeMenu() {
+        sideMenu.classList.remove("active");
+        menuOverlay.classList.remove("active");
+    }
 
-document.querySelectorAll(".side-menu-links a").forEach(link => {
-    link.addEventListener("click", closeMenu);
+    menuToggle.addEventListener("click", openMenu);
+    menuClose.addEventListener("click", closeMenu);
+    menuOverlay.addEventListener("click", closeMenu);
 });
