@@ -930,6 +930,113 @@ function closeCheckoutSuccess() {
 }
 </script>
   
+<!-- NEXORA FAMILY SHOPPING EXPERIENCE -->
+<section class="family-shopping">
+  <div class="family-text">
+    <span class="family-tag">WELCOME TO NEXORA STORE</span>
+    <h2>Shopping Is Better Together.</h2>
+    <p>
+      Discover everyday essentials, fashion, electronics
+      and everything your family needs.
+    </p>
+    <a href="#services" class="family-button">
+      Start Shopping →
+    </a>
+  </div>
+
+  <div class="family-animation">
+    <img
+      src="nexora-family-shopping.gif"
+      alt="A family shopping together in a supermarket"
+    >
+  </div>
+</section>
+
+<style>
+.family-shopping {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  margin: 60px 20px;
+  padding: 35px;
+  background: linear-gradient(135deg,#10152d,#20204b,#321c55);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 25px;
+  color: white;
+  overflow: hidden;
+}
+
+.family-text {
+  flex: 1;
+}
+
+.family-tag {
+  color: #00e5ff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.family-text h2 {
+  font-size: 36px;
+  margin: 18px 0;
+}
+
+.family-text p {
+  color: #d0d0e0;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.family-button {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 30px;
+  background: linear-gradient(90deg,#ff1744,#a000ff,#2979ff);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.family-button:hover {
+  transform: translateY(-5px);
+}
+
+.family-animation {
+  flex: 1.2;
+  animation: familyFloat 4s ease-in-out infinite;
+}
+
+.family-animation img {
+  width: 100%;
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.4);
+}
+
+@keyframes familyFloat {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-10px);}
+}
+
+@media(max-width:700px) {
+  .family-shopping {
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .family-text h2 {
+    font-size: 27px;
+  }
+
+  .family-animation {
+    width: 100%;
+  }
+}
+</style>
+  
 </body>
   </html>
   
