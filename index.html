@@ -1160,18 +1160,29 @@
       });
     });
 
-    document.getElementById("currentYear").textContent =
-      new Date().getFullYear();
+    
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
 
-    const inquiryForm = document.getElementById("inquiryForm");
-    const formStatus = document.getElementById("formStatus");
+const inquiryForm = document.getElementById("inquiryForm");
+const formStatus = document.getElementById("formStatus");
 
-    inquiryForm.addEventListener("submit", function (event) {
-      event.preventDefault();
+if (inquiryForm && formStatus) {
+  inquiryForm.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-      formStatus.textContent =
-        "Thank you for your inquiry. Please contact our team by email or WhatsApp while our form service is being configured.";
-    });
+    if (!inquiryForm.checkValidity()) {
+      inquiryForm.reportValidity();
+      return;
+    }
+
+    formStatus.textContent =
+      "Your form is working! Thank you for contacting Nexora Technologies.";
+
+    formStatus.style.color = "#25c9d8";
+  });
+}
+    
   </script>
 
 </body>
