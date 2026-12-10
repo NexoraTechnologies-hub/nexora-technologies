@@ -517,6 +517,100 @@ function previewApp(appName) {
   });
 }
 
+function previewApp(appName) {
+  const screen = document.getElementById("phoneScreen");
+
+  if (appName === "Business App") {
+    screen.innerHTML = `
+      <div class="phone-top">
+        <span>9:41</span>
+        <span>● ● ●</span>
+      </div>
+
+      <h2 class="app-heading">Business Dashboard</h2>
+      <p class="app-subtitle">Welcome back, Admin 👋</p>
+
+      <div style="background:#25234b;padding:16px;border-radius:14px;margin:15px 0;">
+        <small>Total Revenue</small>
+        <h1 style="color:#65e6bd;margin:8px 0;">$24,850</h1>
+        <small>+12.8% this month</small>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div style="background:#25234b;padding:13px;border-radius:12px;">
+          <small>Customers</small>
+          <h2>1,240</h2>
+        </div>
+        <div style="background:#25234b;padding:13px;border-radius:12px;">
+          <small>Orders</small>
+          <h2>356</h2>
+        </div>
+      </div>
+
+      <h3 style="margin:18px 0 10px;">Recent Activity</h3>
+
+      <div style="background:#25234b;padding:12px;border-radius:10px;margin-bottom:8px;">
+        <strong>New Order Received</strong>
+        <p style="font-size:12px;color:#bbb;">Order #1025 · $250</p>
+      </div>
+
+      <div style="background:#25234b;padding:12px;border-radius:10px;margin-bottom:8px;">
+        <strong>New Customer</strong>
+        <p style="font-size:12px;color:#bbb;">Customer registration completed</p>
+      </div>
+
+      <div style="background:#25234b;padding:12px;border-radius:10px;">
+        <strong>Payment Received</strong>
+        <p style="font-size:12px;color:#bbb;">Payment of $480 completed</p>
+      </div>
+
+      <div class="app-action">
+        <button onclick="showMessage('Business dashboard opened!')">Home</button>
+        <button onclick="showMessage('Customer management selected!')">Customers</button>
+        <button onclick="showMessage('Orders management selected!')">Orders</button>
+        <button onclick="showMessage('Business settings selected!')">Settings</button>
+      </div>
+
+      <p class="phone-message" id="phoneMessage">
+        Demo figures only — not real business data.
+      </p>
+
+      <button onclick="resetPreview()" style="margin-top:18px;width:100%;padding:12px;background:#765cf5;color:white;border:0;border-radius:9px;cursor:pointer;">
+        Back to Main Preview
+      </button>
+    `;
+  } else {
+    screen.innerHTML = `
+      <div class="phone-top">
+        <span>9:41</span>
+        <span>● ● ●</span>
+      </div>
+      <h2 class="app-heading">${appName}</h2>
+      <p class="app-subtitle">Interactive concept preview</p>
+      <div class="app-balance">
+        <small>Welcome to</small>
+        <h2>${appName}</h2>
+      </div>
+      <div class="app-action">
+        <button onclick="showMessage('Home screen opened!')">Home</button>
+        <button onclick="showMessage('Your profile is selected!')">Profile</button>
+        <button onclick="showMessage('Features opened!')">Features</button>
+        <button onclick="showMessage('Settings opened!')">Settings</button>
+      </div>
+      <p class="phone-message" id="phoneMessage">
+        Demonstration interface, not a released app.
+      </p>
+      <button onclick="resetPreview()" style="margin-top:18px;width:100%;padding:12px;background:#765cf5;color:white;border:0;border-radius:9px;cursor:pointer;">
+        Back to Main Preview
+      </button>
+    `;
+  }
+
+  document.querySelector(".hero").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
 function resetPreview() {
   location.reload();
 }
