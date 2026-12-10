@@ -1382,6 +1382,105 @@ footer {
   }
 }
 </style>
+ 
+<section id="services" style="padding:70px 7%;">
+
+  <div style="text-align:center;margin-bottom:40px;">
+    <h2 style="font-size:36px;">Explore Our <span style="color:#00d9ff;">Store Experience</span></h2>
+    <p style="color:#aab6ca;margin-top:12px;">
+      Smart shopping experiences for modern businesses.
+    </p>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-image">👟</div>
+      <h3>Fashion Store</h3>
+      <p>Modern clothing and footwear shopping.</p>
+      <button onclick="showDemo('Fashion Store')">Explore Store →</button>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">📱</div>
+      <h3>Electronics Store</h3>
+      <p>Smartphones, gadgets and accessories.</p>
+      <button onclick="showDemo('Electronics Store')">Explore Store →</button>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">⌚</div>
+      <h3>Luxury Products</h3>
+      <p>Premium products with elegant presentation.</p>
+      <button onclick="showDemo('Luxury Products')">Explore Store →</button>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">🛋️</div>
+      <h3>Home & Living</h3>
+      <p>Furniture and lifestyle shopping experiences.</p>
+      <button onclick="showDemo('Home & Living')">Explore Store →</button>
+    </div>
+
+  </div>
+
+  <div id="demo-message" style="text-align:center;margin-top:30px;color:#00d9ff;font-weight:bold;"></div>
+
+</section>
+
+<style>
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+}
+
+.product-card {
+  background:linear-gradient(145deg,#14233b,#101827);
+  border:1px solid #293c59;
+  border-radius:20px;
+  padding:28px 20px;
+  text-align:center;
+  transition:.3s;
+}
+
+.product-card:hover {
+  transform:translateY(-8px);
+  border-color:#00d9ff;
+}
+
+.product-image {
+  font-size:65px;
+  padding:20px;
+}
+
+.product-card h3 {
+  margin-bottom:12px;
+}
+
+.product-card p {
+  color:#aab6ca;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+.product-card button {
+  background:linear-gradient(90deg,#00bfff,#8755ff);
+  color:white;
+  border:none;
+  padding:12px 20px;
+  border-radius:25px;
+  cursor:pointer;
+  font-weight:bold;
+}
+</style>
+
+<script>
+function showDemo(name) {
+  document.getElementById("demo-message").textContent =
+    name + " preview selected! More shopping features coming soon.";
+}
+</script>
   
 </body>
 </html>
