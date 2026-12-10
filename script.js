@@ -34,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     setTimeout(() => {
         intro.classList.add("intro-boom");
+        intro.classList.add("intro-carry");
 
         setTimeout(() => {
             intro.classList.add("intro-hide");
@@ -43,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 sessionStorage.setItem("nexoraIntroShown", "yes");
             }, 900);
 
-        }, 800);
+    }, 2800);
 
     }, 4000);
 });
