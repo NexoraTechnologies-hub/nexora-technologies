@@ -358,18 +358,29 @@ section {
   gap: 20px;
 }
 
+
 .service-card {
-  background: var(--surface);
-  padding: 27px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  transition: .3s;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(24,34,56,.95),
+    rgba(12,17,32,.95)
+  );
+  padding: 30px;
+  border: 1px solid rgba(0,217,255,.18);
+  border-radius: 20px;
+  transition: transform .4s ease, border-color .4s ease, box-shadow .4s ease;
+  backdrop-filter: blur(12px);
 }
 
 .service-card:hover {
-  border-color: var(--purple);
-  transform: translateY(-6px);
+  border-color: var(--cyan);
+  transform: translateY(-9px);
+  box-shadow: 0 12px 35px rgba(0,217,255,.13),
+              0 0 20px rgba(147,102,255,.12);
 }
+  
 
 .service-icon {
   font-size: 32px;
