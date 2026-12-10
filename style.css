@@ -1021,3 +1021,28 @@ grid-template-columns: repeat(2, 1fr);
         opacity: 0;
     }
 }
+/* ===== NEXORA ENERGY PARTICLES ===== */
+
+.intro-screen {
+    isolation: isolate;
+}
+
+.intro-screen .intro-ring {
+    filter: drop-shadow(0 0 12px #00c6ff);
+}
+
+.intro-logo {
+    animation:
+        logoPulse 1.5s ease-in-out infinite alternate,
+        logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -12px;
+    }
+}
