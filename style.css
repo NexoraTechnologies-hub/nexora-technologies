@@ -32,3 +32,64 @@ section {
     top: 0;
     z-index: 1000;
 }
+/* ===== NEXORA NAVIGATION ===== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: auto;
+    padding: 18px 7%;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #eeeeee;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-mark {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #00c6ff, #7b2ff7, #ff4ecd);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.logo h2 {
+    font-size: 21px;
+    color: #172033;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #30394b;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #7b2ff7;
+}
+
+.nav-btn {
+    padding: 13px 22px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #00c6ff, #7b2ff7, #ff4ecd);
+    color: white !important;
+}
