@@ -1333,5 +1333,55 @@ footer {
   }
 </script>
 
+<!-- NEXORA FLOATING TELEGRAM BUTTON -->
+<a href="https://t.me/NexoraHubX"
+   class="nexora-telegram"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contact Nexora on Telegram">
+
+   <span class="telegram-icon">➤</span>
+   <span class="telegram-label">Chat with us</span>
+
+</a>
+
+<style>
+.nexora-telegram {
+  position: fixed;
+  right: 20px;
+  bottom: 25px;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #29b6f6, #0077b5);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 5px 20px rgba(0,136,204,.35);
+  transition: .3s ease;
+}
+
+.nexora-telegram:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,136,204,.5);
+}
+
+.telegram-icon {
+  font-size: 22px;
+}
+
+@media (max-width: 600px) {
+  .nexora-telegram {
+    right: 14px;
+    bottom: 18px;
+    padding: 13px 17px;
+  }
+}
+</style>
+  
 </body>
 </html>
