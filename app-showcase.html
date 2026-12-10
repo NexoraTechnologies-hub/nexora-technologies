@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Showcase | Nexora Technologies</title>
+<meta name="description" content="Explore interactive mobile application previews by Nexora Technologies.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #070b18;
+  color: white;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, #34216a55, transparent 35%),
+    radial-gradient(circle at 85% 70%, #164b7950, transparent 35%);
+  pointer-events: none;
+  z-index: -2;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: #0b1224dd;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #293453;
+  position: relative;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #a99cff;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 70px;
+  padding: 90px 8%;
+  flex-wrap: wrap;
+}
+
+.hero-content {
+  max-width: 520px;
+  animation: slideIn 1s ease both;
+}
+
+.eyebrow {
+  color: #a99cff;
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+h1 span {
+  color: #a99cff;
+}
+
+.hero-content p {
+  color: #b8c3d9;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.primary-btn {
+  display: inline-block;
+  padding: 14px 25px;
+  border-radius: 8px;
+  background: linear-gradient(120deg, #765cf5, #4d9cff);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px #7966ff88;
+}
+
+/* Floating phone */
+
+.phone {
+  width: 280px;
+  min-height: 550px;
+  background: #111827;
+  border: 7px solid #56617a;
+  border-radius: 40px;
+  padding: 17px;
+  box-shadow: 0 0 45px #705bff55;
+  animation: float 4s ease-in-out infinite;
+  position: relative;
+}
+
+.phone::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85px;
+  height: 17px;
+  background: #050914;
+  border-radius: 20px;
+}
+
+.phone-screen {
+  background: linear-gradient(160deg, #1b2850, #101629);
+  border-radius: 25px;
+  min-height: 510px;
+  padding: 38px 15px 15px;
+  overflow: hidden;
+}
+
+.phone-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #c5cce0;
+  margin-bottom: 25px;
+}
+
+.app-heading {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.app-subtitle {
+  font-size: 12px;
+  color: #aebbd5;
+  margin-bottom: 25px;
+}
+
+.app-balance {
+  background: linear-gradient(120deg, #745cf5, #3189dc);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.app-balance small { color: #e0e6ff; }
+.app-balance h2 { margin-top: 8px; font-size: 25px; }
+
+.app-action {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.app-action button {
+  background: #253453;
+  border: 1px solid #46577b;
+  border-radius: 12px;
+  padding: 15px 5px;
+  color: white;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.app-action button:hover {
+  background: #705cf1;
+  transform: scale(1.04);
+}
+
+.phone-message {
+  color: #b9c5dc;
+  font-size: 11px;
+  margin-top: 22px;
+  text-align: center;
+}
+
+section {
+  padding: 85px 8%;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  color: #aebbd0;
+  margin-bottom: 45px;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.app-card {
+  background: #111a30;
+  border: 1px solid #2a3859;
+  border-radius: 18px;
+  padding: 30px 20px;
+  text-align: left;
+  transition: .35s;
+}
+
+.app-card:hover {
+  transform: translateY(-10px);
+  border-color: #9585ff;
+  box-shadow: 0 10px 35px #6654e533;
+}
+
+.app-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #765cf5, #328fdc);
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.app-card h3 {
+  color: #b5a9ff;
+  margin-bottom: 12px;
+}
+
+.app-card p {
+  color: #b7c1d5;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.app-card button {
+  background: transparent;
+  color: #a99cff;
+  border: 1px solid #7968ed;
+  padding: 10px 17px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.app-card button:hover {
+  background: #7968ed;
+  color: white;
+}
+
+.features {
+  background: #0d1529;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.feature {
+  padding: 25px;
+  background: #111a30;
+  border: 1px solid #293754;
+  border-radius: 14px;
+}
+
+.feature h3 {
+  color: #a99cff;
+  margin-bottom: 12px;
+}
+
+.feature p {
+  color: #b7c1d5;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.cta {
+  padding: 90px 20px;
+  background: radial-gradient(circle, #27235a, #070b18 75%);
+}
+
+.cta p {
+  color: #bac4d9;
+  margin: 20px 0 30px;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #929db4;
+  background: #050914;
+  border-top: 1px solid #202b45;
+}
+
+/* Scroll animations */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(1deg); }
+  50% { transform: translateY(-18px) rotate(-1deg); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-35px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media(max-width: 650px) {
+  header { padding: 18px 5%; }
+  .hero { padding: 65px 5%; gap: 50px; }
+  .phone { width: 270px; }
+  section { padding: 65px 5%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NEXORA</div>
+  <a href="index.html">← Back to Home</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">NEXORA APPLICATION STUDIO</div>
+    <h1>Experience the <span>Future of Apps.</span></h1>
+    <p>
+      Discover modern mobile application concepts designed
+      to make everyday experiences smarter, simpler and better.
+      Explore our interactive previews.
+    </p>
+    <a href="#apps" class="primary-btn">Explore Applications →</a>
+  </div>
+
+  <div class="phone">
+    <div class="phone-screen" id="phoneScreen">
+      <div class="phone-top">
+        <span>9:41</span>
+        <span>● ● ●</span>
+      </div>
+      <h2 class="app-heading">Hello, Welcome!</h2>
+      <p class="app-subtitle">Your digital experience starts here.</p>
+      <div class="app-balance">
+        <small>Sample Dashboard</small>
+        <h2>Welcome</h2>
+      </div>
+      <div class="app-action">
+        <button onclick="showMessage('Dashboard opened!')">Dashboard</button>
+        <button onclick="showMessage('Profile opened!')">Profile</button>
+        <button onclick="showMessage('Services opened!')">Services</button>
+        <button onclick="showMessage('Settings opened!')">Settings</button>
+      </div>
+      <p class="phone-message" id="phoneMessage">
+        Interactive Nexora App Preview
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="apps" class="reveal">
+  <h2 class="section-title">Explore Our App Concepts</h2>
+  <p class="section-subtitle">
+    Select an application to experience its sample preview.
+  </p>
+
+  <div class="apps">
+
+    <div class="app-card">
+      <div class="app-icon">🏢</div>
+      <h3>Business App</h3>
+      <p>Manage business services, customers and daily operations.</p>
+      <button onclick="previewApp('Business App')">Preview App →</button>
+    </div>
+
+    <div class="app-card">
+      <div class="app-icon">🛒</div>
+      <h3>E-commerce App</h3>
+      <p>Explore a modern shopping application concept.</p>
+      <button onclick="previewApp('E-commerce App')">Preview App →</button>
+    </div>
+
+    <div class="app-card">
+      <div class="app-icon">💼</div>
+      <h3>Finance App</h3>
+      <p>Explore a sample finance dashboard and interface.</p>
+      <button onclick="previewApp('Finance App')">Preview App →</button>
+    </div>
+
+    <div class="app-card">
+      <div class="app-icon">🤖</div>
+      <h3>AI Assistant</h3>
+      <p>Discover an AI-powered assistant interface concept.</p>
+      <button onclick="previewApp('AI Assistant')">Preview App →</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="features reveal">
+  <h2 class="section-title">Built for Modern Experiences</h2>
+  <p class="section-subtitle">Our approach to application development.</p>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <h3>Modern UI/UX</h3>
+      <p>Clean and user-friendly application interfaces.</p>
+    </div>
+    <div class="feature">
+      <h3>Performance</h3>
+      <p>Fast and responsive digital experiences.</p>
+    </div>
+    <div class="feature">
+      <h3>Security</h3>
+      <p>Security-conscious development practices.</p>
+    </div>
+    <div class="feature">
+      <h3>Scalability</h3>
+      <p>Applications designed to grow with your business.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta reveal">
+  <h2 class="section-title">Have an App Idea?</h2>
+  <p>Let's turn your idea into a digital experience.</p>
+  <a href="index.html#contact" class="primary-btn">Start Your Project →</a>
+</section>
+
+</main>
+
+<footer>
+  © 2026 Nexora Technologies. All Rights Reserved.
+</footer>
+
+<script>
+function showMessage(message) {
+  document.getElementById("phoneMessage").textContent = message;
+}
+
+function previewApp(appName) {
+  const screen = document.getElementById("phoneScreen");
+
+  screen.innerHTML = `
+    <div class="phone-top">
+      <span>9:41</span>
+      <span>● ● ●</span>
+    </div>
+    <h2 class="app-heading">${appName}</h2>
+    <p class="app-subtitle">Interactive concept preview</p>
+    <div class="app-balance">
+      <small>Welcome to</small>
+      <h2>${appName}</h2>
+    </div>
+    <div class="app-action">
+      <button onclick="showMessage('Home screen opened!')">Home</button>
+      <button onclick="showMessage('Your profile is selected!')">Profile</button>
+      <button onclick="showMessage('Features opened!')">Features</button>
+      <button onclick="showMessage('Settings opened!')">Settings</button>
+    </div>
+    <p class="phone-message" id="phoneMessage">
+      This is a demonstration interface, not a released app.
+    </p>
+    <button onclick="resetPreview()" style="
+      margin-top:18px;width:100%;padding:12px;
+      background:#765cf5;color:white;border:0;
+      border-radius:9px;cursor:pointer;">
+      Back to Main Preview
+    </button>
+  `;
+
+  document.querySelector(".hero").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function resetPreview() {
+  location.reload();
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+  </html>
+  
