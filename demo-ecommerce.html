@@ -3,176 +3,300 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nexora Store | E-commerce Demo</title>
+
+<title>Nexora Store | Digital Marketplace</title>
+
+<meta name="description" content="Shop technology, electronics, fashion and lifestyle products at Nexora Store.">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
-font-family:Arial,sans-serif;
-background:#f5f7fb;
-color:#172033;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-header{
-background:#101a30;
-color:white;
-padding:20px 7%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:15px;
+body {
+  font-family: Arial, sans-serif;
+  background: #080b14;
+  color: white;
+  overflow-x: hidden;
 }
 
-.logo{font-size:25px;font-weight:bold}
-.logo span{color:#8c7bff}
-
-.cart{
-background:#725cf5;
-padding:11px 18px;
-border-radius:8px;
-font-weight:bold;
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  background: rgba(10,14,27,.95);
+  border-bottom: 1px solid #20283b;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-.hero{
-padding:85px 7%;
-background:linear-gradient(120deg,#171d43,#4936a5);
-color:white;
-text-align:center;
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #00e5ff;
 }
 
-.hero h1{
-font-size:clamp(35px,6vw,60px);
-margin-bottom:15px;
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
 }
 
-.hero p{
-color:#d4d5ef;
-font-size:17px;
+nav a:hover {
+  color: #00e5ff;
 }
 
-.hero a{
-display:inline-block;
-margin-top:25px;
-padding:13px 25px;
-background:white;
-color:#34277e;
-border-radius:7px;
-text-decoration:none;
-font-weight:bold;
+.cart-button {
+  background: linear-gradient(90deg,#00c6ff,#8b5cf6);
+  padding: 11px 18px;
+  border: none;
+  border-radius: 25px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-.section{padding:60px 7%}
-
-.heading{text-align:center;margin-bottom:30px}
-.heading h2{font-size:32px}
-.heading p{color:#778096;margin-top:8px}
-
-.filters{
-display:flex;
-justify-content:center;
-gap:10px;
-flex-wrap:wrap;
-margin-bottom:30px;
+.hero {
+  padding: 90px 8%;
+  text-align: center;
+  background:
+  radial-gradient(circle at 20% 20%,#172b56,transparent 40%),
+  radial-gradient(circle at 80% 80%,#35164e,transparent 40%),
+  #080b14;
 }
 
-.filters button{
-padding:10px 18px;
-border:1px solid #d8dcec;
-background:white;
-border-radius:25px;
-cursor:pointer;
+.hero h1 {
+  font-size: clamp(38px,7vw,70px);
+  margin-bottom: 20px;
 }
 
-.filters button.active{
-background:#725cf5;
-color:white;
-border-color:#725cf5;
+.hero h1 span {
+  background: linear-gradient(90deg,#00e5ff,#a855f7,#ff4ecd);
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
-.products{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:22px;
+.hero p {
+  color: #aab4cc;
+  font-size: 17px;
+  line-height: 1.8;
 }
 
-.product{
-background:white;
-border-radius:13px;
-overflow:hidden;
-box-shadow:0 5px 20px #17203312;
-transition:.3s;
+.hero button {
+  margin-top: 30px;
+  padding: 15px 30px;
+  background: #00d9ff;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-.product:hover{transform:translateY(-5px)}
-
-.product-image{
-height:190px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:75px;
-background:linear-gradient(135deg,#e9e9ff,#dce9fa);
+.section {
+  padding: 65px 7%;
 }
 
-.product-info{padding:20px}
-.product-info h3{font-size:19px}
-.product-info p{color:#7b8497;margin:8px 0}
-.price{font-size:20px;font-weight:bold;color:#654ee8}
-
-.product button{
-width:100%;
-padding:12px;
-margin-top:15px;
-border:none;
-border-radius:7px;
-background:#725cf5;
-color:white;
-font-weight:bold;
-cursor:pointer;
+.section-title {
+  text-align: center;
+  font-size: 34px;
+  margin-bottom: 35px;
 }
 
-.product button:hover{background:#5741d4}
-
-.cart-section{
-background:white;
-padding:35px 7%;
-margin:0 7% 50px;
-border-radius:12px;
+.categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 35px;
 }
 
-.cart-section h2{margin-bottom:15px}
-.cart-item{
-display:flex;
-justify-content:space-between;
-gap:10px;
-padding:12px 0;
-border-bottom:1px solid #eee;
+.categories button {
+  padding: 12px 20px;
+  border: 1px solid #303b55;
+  background: #111827;
+  color: white;
+  border-radius: 25px;
+  cursor: pointer;
 }
 
-.total{font-weight:bold;margin-top:18px}
-.checkout{
-margin-top:18px;
-padding:12px 22px;
-background:#17294b;
-color:white;
-border:0;
-border-radius:7px;
-cursor:pointer;
+.categories button.active,
+.categories button:hover {
+  background: #00bfe9;
+  color: #07111c;
 }
 
-footer{
-background:#101a30;
-color:#aab3c8;
-padding:25px;
-text-align:center;
+.search-box {
+  display: block;
+  width: min(500px,100%);
+  margin: 0 auto 35px;
+  padding: 15px;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  background: #111827;
+  color: white;
+  outline: none;
 }
 
-@media(max-width:600px){
-.hero{padding:65px 6%}
-.section{padding:45px 6%}
-.cart-section{margin:0 6% 35px}
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+
+.product {
+  background: #111827;
+  border: 1px solid #26334b;
+  border-radius: 18px;
+  padding: 18px;
+  transition: .35s;
+}
+
+.product:hover {
+  transform: translateY(-8px);
+  border-color: #00d9ff;
+  box-shadow: 0 10px 35px #00d9ff20;
+}
+
+.product-image {
+  height: 170px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#1d3154,#291c4c);
+  font-size: 75px;
+  margin-bottom: 17px;
+}
+
+.product h3 {
+  margin-bottom: 10px;
+}
+
+.product p {
+  color: #9caac2;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.price {
+  color: #00e5ff;
+  font-size: 23px;
+  font-weight: bold;
+  margin: 16px 0;
+}
+
+.add-button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg,#00c6ff,#8b5cf6);
+  border: none;
+  border-radius: 9px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.cart-panel {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(400px,100%);
+  height: 100vh;
+  background: #111827;
+  border-left: 1px solid #34415b;
+  padding: 25px;
+  z-index: 200;
+  overflow-y: auto;
+}
+
+.cart-panel.open {
+  display: block;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.close-cart {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.cart-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #303b55;
+}
+
+.cart-item button {
+  margin-top: 8px;
+  background: #ef4444;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.cart-total {
+  margin: 25px 0;
+  font-size: 23px;
+  color: #00e5ff;
+}
+
+.checkout-button {
+  width: 100%;
+  padding: 14px;
+  background: #00c6ff;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.empty {
+  color: #9ca3af;
+  padding: 20px 0;
+}
+
+footer {
+  padding: 40px 7%;
+  background: #05070d;
+  border-top: 1px solid #20283b;
+  text-align: center;
+  color: #8994aa;
+}
+
+footer strong {
+  color: #00e5ff;
+}
+
+@media(max-width:700px) {
+  header {
+    padding: 17px 5%;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .hero {
+    padding: 75px 6%;
+  }
+
+  .section {
+    padding: 45px 5%;
+  }
 }
 </style>
 </head>
@@ -180,1195 +304,235 @@ text-align:center;
 <body>
 
 <header>
-<div class="logo">NEXORA<span>.</span> STORE</div>
-<div class="cart">🛒 Cart (<span id="cartCount">0</span>)</div>
+  <div class="logo">NEXORA</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#products">Shop</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button class="cart-button" onclick="toggleCart()">
+    Cart (<span id="cartCount">0</span>)
+  </button>
 </header>
 
 <section class="hero">
-<h1>Discover Your Next Favorite</h1>
-<p>Explore quality products with a modern shopping experience.</p>
-<a href="#products">Explore Products</a>
+  <h1>Discover The <span>Future</span></h1>
+  <p>
+    Explore technology, lifestyle and digital products.
+    Experience shopping with Nexora.
+  </p>
+  <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+    Explore Store →
+  </button>
 </section>
 
 <section class="section" id="products">
 
-<div class="heading">
-<h2>Featured Products</h2>
-<p>Discover our selected collection.</p>
-</div>
-
-<div class="filters">
-<button class="active" onclick="filterProducts('all',this)">All</button>
-<button onclick="filterProducts('electronics',this)">Electronics</button>
-<button onclick="filterProducts('fashion',this)">Fashion</button>
-<button onclick="filterProducts('accessories',this)">Accessories</button>
-</div>
-
-<div class="products">
-
-<div class="product" data-category="electronics">
-<div class="product-image">🎧</div>
-<div class="product-info">
-<h3>Wireless Headphones</h3>
-<p>Premium sound experience.</p>
-<div class="price">$49.99</div>
-<button onclick="addToCart('Wireless Headphones',49.99)">Add to Cart</button>
-</div>
-</div>
-
-<div class="product" data-category="electronics">
-<div class="product-image">⌚</div>
-<div class="product-info">
-<h3>Smart Watch</h3>
-<p>Technology on your wrist.</p>
-<div class="price">$79.99</div>
-<button onclick="addToCart('Smart Watch',79.99)">Add to Cart</button>
-</div>
-</div>
-
-<div class="product" data-category="fashion">
-<div class="product-image">👟</div>
-<div class="product-info">
-<h3>Running Shoes</h3>
-<p>Comfort meets performance.</p>
-<div class="price">$59.99</div>
-<button onclick="addToCart('Running Shoes',59.99)">Add to Cart</button>
-</div>
-</div>
-
-<div class="product" data-category="fashion">
-<div class="product-image">👜</div>
-<div class="product-info">
-<h3>Classic Handbag</h3>
-<p>Elegant everyday style.</p>
-<div class="price">$39.99</div>
-<button onclick="addToCart('Classic Handbag',39.99)">Add to Cart</button>
-</div>
-</div>
-
-<div class="product" data-category="accessories">
-<div class="product-image">🕶️</div>
-<div class="product-info">
-<h3>Premium Sunglasses</h3>
-<p>Modern and stylish design.</p>
-<div class="price">$24.99</div>
-<button onclick="addToCart('Premium Sunglasses',24.99)">Add to Cart</button>
-</div>
-</div>
-
-<div class="product" data-category="accessories">
-<div class="product-image">🎒</div>
-<div class="product-info">
-<h3>Travel Backpack</h3>
-<p>Designed for everyday use.</p>
-<div class="price">$34.99</div>
-<button onclick="addToCart('Travel Backpack',34.99)">Add to Cart</button>
-</div>
-</div>
-
-</div>
-</section>
-
-<section class="cart-section" id="shoppingCart">
-<h2>Your Shopping Cart</h2>
-<div id="cartItems">Your cart is empty.</div>
-<div class="total">Total: $<span id="cartTotal">0.00</span></div>
-<button class="checkout" onclick="checkout()">Proceed to Checkout</button>
-</section>
-
-<footer>
-© 2026 Nexora Technologies. E-commerce Demo.
-</footer>
-
-<script>
-let cart=[];
-
-function addToCart(name,price){
-cart.push({name,price});
-updateCart();
-}
-
-function updateCart(){
-document.getElementById('cartCount').textContent=cart.length;
-
-let items=document.getElementById('cartItems');
-let total=0;
-
-if(cart.length===0){
-items.textContent='Your cart is empty.';
-}else{
-items.innerHTML=cart.map(item=>{
-total+=item.price;
-return `<div class="cart-item">
-<span>${item.name}</span>
-<strong>$${item.price.toFixed(2)}</strong>
-</div>`;
-}).join('');
-}
-
-document.getElementById('cartTotal').textContent=total.toFixed(2);
-}
-
-function filterProducts(category,button){
-document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-
-document.querySelectorAll('.product').forEach(product=>{
-product.style.display=
-category==='all'||product.dataset.category===category
-?'block':'none';
-});
-}
-
-function checkout(){
-if(cart.length===0){
-alert('Your shopping cart is empty.');
-return;
-}
-
-alert('This is a demo store. Real payment and checkout integration will be added later.');
-}
-</script>
-
-<!-- NEXORA ANIMATED SHOPPING EXPERIENCE -->
-
-<section class="nexora-shop" id="animated-shop">
-
-  <div class="shop-heading">
-    <span class="shop-tag">NEXORA DIGITAL COMMERCE</span>
-    <h2>Discover The <span>Future Of Shopping</span></h2>
-    <p>Beautiful stores. Smart shopping. Limitless possibilities.</p>
-  </div>
-
-  <div class="shop-toolbar">
-    <h3>Featured Products</h3>
-    <div class="cart-counter">
-      🛒 Cart <span id="animated-count">0</span>
-    </div>
-  </div>
-
-  <div class="animated-products">
-
-    <div class="animated-card">
-      <div class="product-visual visual-one">
-        <span class="floating-product">🎧</span>
-        <span class="product-label">TRENDING</span>
-      </div>
-      <div class="product-info">
-        <small>TECH COLLECTION</small>
-        <h3>Premium Headphones</h3>
-        <p>Rs. 5,000</p>
-        <button onclick="animatedAdd('Premium Headphones',5000,this)">
-          Add to Cart <span>+</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="animated-card">
-      <div class="product-visual visual-two">
-        <span class="floating-product">⌚</span>
-        <span class="product-label">POPULAR</span>
-      </div>
-      <div class="product-info">
-        <small>SMART COLLECTION</small>
-        <h3>Luxury Smart Watch</h3>
-        <p>Rs. 8,500</p>
-        <button onclick="animatedAdd('Luxury Smart Watch',8500,this)">
-          Add to Cart <span>+</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="animated-card">
-      <div class="product-visual visual-three">
-        <span class="floating-product">📱</span>
-        <span class="product-label">NEW ARRIVAL</span>
-      </div>
-      <div class="product-info">
-        <small>MOBILE COLLECTION</small>
-        <h3>Smartphone Pro</h3>
-        <p>Rs. 45,000</p>
-        <button onclick="animatedAdd('Smartphone Pro',45000,this)">
-          Add to Cart <span>+</span>
-        </button>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="animated-cart">
-    <h3>🛍 Your Shopping Bag</h3>
-    <div id="animated-cart-items">Your bag is empty.</div>
-    <div class="animated-total">
-      Total: Rs. <span id="animated-total">0</span>
-    </div>
-    <button class="clear-cart" onclick="animatedClear()">
-      Clear Shopping Bag
-    </button>
-  </div>
-
-</section>
-
-<style>
-.nexora-shop {
-  padding: 85px 7%;
-  color: white;
-  background:
-    radial-gradient(circle at 10% 10%,#25205d,transparent 40%),
-    radial-gradient(circle at 90% 80%,#123f55,transparent 40%),
-    #080d19;
-  overflow: hidden;
-}
-
-.shop-heading {
-  text-align: center;
-  margin-bottom: 55px;
-  animation: shopFade 1s ease;
-}
-
-.shop-tag {
-  color: #00e5ff;
-  letter-spacing: 4px;
-  font-size: 12px;
-}
-
-.shop-heading h2 {
-  font-size: clamp(32px,5vw,55px);
-  margin: 20px 0;
-}
-
-.shop-heading h2 span {
-  background: linear-gradient(90deg,#00e5ff,#a855f7,#ff4fa3);
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.shop-heading p {
-  color: #aab6ca;
-}
-
-.shop-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 25px;
-  gap: 15px;
-}
-
-.cart-counter {
-  background: #192b47;
-  padding: 12px 20px;
-  border-radius: 30px;
-  border: 1px solid #435b83;
-}
-
-#animated-count {
-  color: #00e5ff;
-  font-weight: bold;
-}
-
-.animated-products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 25px;
-}
-
-.animated-card {
-  background: rgba(24,35,59,.9);
-  border: 1px solid #354766;
-  border-radius: 22px;
-  overflow: hidden;
-  transition: .4s ease;
-  animation: shopFade 1s ease both;
-}
-
-.animated-card:hover {
-  transform: translateY(-12px) scale(1.02);
-  border-color: #00e5ff;
-  box-shadow: 0 15px 40px rgba(0,229,255,.16);
-}
-
-.product-visual {
-  height: 190px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.visual-one {
-  background: linear-gradient(135deg,#174d76,#6535a8);
-}
-
-.visual-two {
-  background: linear-gradient(135deg,#a13b76,#362d83);
-}
-
-.visual-three {
-  background: linear-gradient(135deg,#087f88,#3150a2);
-}
-
-.floating-product {
-  font-size: 75px;
-  animation: floatProduct 3s ease-in-out infinite;
-  filter: drop-shadow(0 10px 12px #0008);
-}
-
-.product-label {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  background: rgba(0,0,0,.35);
-  border: 1px solid #ffffff55;
-  padding: 7px 12px;
-  border-radius: 20px;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-.product-info {
-  padding: 22px;
-}
-
-.product-info small {
-  color: #00e5ff;
-  letter-spacing: 2px;
-  font-size: 10px;
-}
-
-.product-info h3 {
-  margin: 12px 0;
-}
-
-.product-info p {
-  color: #a98cff;
-  font-weight: bold;
-  margin-bottom: 18px;
-}
-
-.product-info button {
-  width: 100%;
-  border: none;
-  padding: 13px;
-  border-radius: 12px;
-  background: linear-gradient(90deg,#00bfff,#8755ff,#ff4fa3);
-  background-size: 200%;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.product-info button:hover {
-  background-position: right;
-  transform: scale(1.04);
-}
-
-.animated-cart {
-  margin-top: 45px;
-  padding: 28px;
-  background: #14233b;
-  border: 1px solid #354766;
-  border-radius: 20px;
-  line-height: 2;
-}
-
-.animated-total {
-  color: #00e5ff;
-  font-weight: bold;
-  margin-top: 15px;
-}
-
-.clear-cart {
-  padding: 10px 18px;
-  background: #a83254;
-  border: 0;
-  border-radius: 20px;
-  color: white;
-  cursor: pointer;
-}
-
-@keyframes floatProduct {
-  0%,100% { transform: translateY(0) rotate(-5deg); }
-  50% { transform: translateY(-15px) rotate(5deg); }
-}
-
-@keyframes shopFade {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media(max-width:600px) {
-  .nexora-shop { padding: 60px 5%; }
-  .shop-toolbar { align-items: flex-start; }
-}
-</style>
-
-<script>
-let animatedCart = [];
-
-function animatedAdd(name,price,button) {
-  let item = animatedCart.find(p => p.name === name);
-
-  if(item) {
-    item.quantity++;
-  } else {
-    animatedCart.push({name,price,quantity:1});
-  }
-
-  button.innerHTML = "Added ✓";
-  setTimeout(() => {
-    button.innerHTML = 'Add to Cart <span>+</span>';
-  },900);
-
-  updateAnimatedCart();
-}
-
-function updateAnimatedCart() {
-  let count = 0;
-  let total = 0;
-
-  animatedCart.forEach(item => {
-    count += item.quantity;
-    total += item.price * item.quantity;
-  });
-
-  document.getElementById("animated-count").textContent = count;
-  document.getElementById("animated-total").textContent =
-    total.toLocaleString();
-
-  document.getElementById("animated-cart-items").innerHTML =
-    animatedCart.length
-      ? animatedCart.map(item =>
-        `<div>${item.name} × ${item.quantity} — Rs. ${(item.price * item.quantity).toLocaleString()}</div>`
-      ).join("")
-      : "Your bag is empty.";
-}
-
-function animatedClear() {
-  animatedCart = [];
-  updateAnimatedCart();
-}
-</script>
- 
-<!-- NEXORA CHECKOUT EXPERIENCE -->
-
-<section class="nexora-checkout" id="checkout">
-
-  <div class="checkout-heading">
-    <span>SECURE SHOPPING EXPERIENCE</span>
-    <h2>Complete Your <b>Order</b></h2>
-    <p>A modern and smooth checkout experience.</p>
-  </div>
-
-  <div class="checkout-container">
-
-    <form id="nexoraCheckout">
-
-      <div class="checkout-panel">
-        <h3>01. Customer Details</h3>
-
-        <input type="text" placeholder="Full Name" required>
-        <input type="email" placeholder="Email Address" required>
-        <input type="tel" placeholder="Phone Number" required>
-        <textarea placeholder="Delivery Address" required></textarea>
-      </div>
-
-      <div class="checkout-panel">
-        <h3>02. Payment Method</h3>
-
-        <label class="payment-option">
-          <input type="radio" name="payment" value="Cash on Delivery" checked>
-          Cash on Delivery
-        </label>
-
-        <label class="payment-option">
-          <input type="radio" name="payment" value="Bank Transfer">
-          Bank Transfer
-        </label>
-
-        <label class="payment-option">
-          <input type="radio" name="payment" value="Digital Wallet">
-          Digital Wallet
-        </label>
-      </div>
-
-      <div class="checkout-panel">
-        <h3>03. Order Summary</h3>
-
-        <div class="order-row">
-          <span>Shopping Items</span>
-          <strong id="checkout-count">0</strong>
-        </div>
-
-        <div class="order-row">
-          <span>Subtotal</span>
-          <strong>Rs. <span id="checkout-total">0</span></strong>
-        </div>
-
-        <div class="order-row">
-          <span>Delivery</span>
-          <strong>Free</strong>
-        </div>
-
-        <button type="submit" class="checkout-button">
-          Place Demo Order →
-        </button>
-
-        <p class="checkout-note">
-          Demonstration only. No real payment or order will be processed.
-        </p>
-
-      </div>
-
-    </form>
-
-    <div id="checkout-success" class="checkout-success">
-      <div class="success-icon">✓</div>
-      <h3>Order Preview Complete!</h3>
-      <p>Your checkout demonstration was successful.</p>
-      <button type="button" onclick="closeCheckoutSuccess()">
-        Continue Shopping
-      </button>
-    </div>
-
-  </div>
-</section>
-
-<style>
-.nexora-checkout {
-  padding: 80px 7%;
-  background: linear-gradient(135deg,#10152a,#171b39,#102d42);
-  color: white;
-}
-
-.checkout-heading {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.checkout-heading span {
-  color: #00e5ff;
-  letter-spacing: 3px;
-  font-size: 12px;
-}
-
-.checkout-heading h2 {
-  font-size: clamp(30px,5vw,48px);
-  margin: 15px 0;
-}
-
-.checkout-heading b {
-  color: #00d9ff;
-}
-
-.checkout-heading p,
-.checkout-note {
-  color: #aab6ca;
-}
-
-.checkout-container {
-  max-width: 850px;
-  margin: auto;
-}
-
-#nexoraCheckout {
-  display: grid;
-  gap: 22px;
-}
-
-.checkout-panel {
-  padding: 25px;
-  background: #182541;
-  border: 1px solid #354766;
-  border-radius: 18px;
-  transition: .3s;
-}
-
-.checkout-panel:hover {
-  border-color: #00d9ff;
-  transform: translateY(-3px);
-}
-
-.checkout-panel h3 {
-  margin-bottom: 20px;
-  color: #00e5ff;
-}
-
-.checkout-panel input:not([type="radio"]),
-.checkout-panel textarea {
-  width: 100%;
-  padding: 15px;
-  margin-bottom: 14px;
-  border: 1px solid #40516e;
-  background: #0e1930;
-  color: white;
-  border-radius: 10px;
-  outline: none;
-}
-
-.checkout-panel textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-
-.payment-option {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  background: #223252;
-  border-radius: 10px;
-  margin: 10px 0;
-  cursor: pointer;
-}
-
-.payment-option input {
-  accent-color: #00d9ff;
-}
-
-.order-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 12px 0;
-  border-bottom: 1px solid #354766;
-}
-
-.checkout-button,
-.checkout-success button {
-  width: 100%;
-  padding: 16px;
-  margin-top: 22px;
-  background: linear-gradient(90deg,#00c6ff,#8755ff,#ff4fa3);
-  color: white;
-  border: none;
-  border-radius: 12px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.checkout-button:hover {
-  transform: scale(1.02);
-  box-shadow: 0 0 25px #00c6ff66;
-}
-
-.checkout-note {
-  font-size: 12px;
-  margin-top: 15px;
-  line-height: 1.6;
-}
-
-.checkout-success {
-  display: none;
-  text-align: center;
-  padding: 40px 20px;
-  background: #182541;
-  border-radius: 20px;
-  animation: checkoutAppear .5s ease;
-}
-
-.success-icon {
-  margin: auto auto 20px;
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  background: #00b894;
-  display: grid;
-  place-items: center;
-  font-size: 35px;
-}
-
-.checkout-success p {
-  color: #aab6ca;
-  margin: 12px 0;
-}
-
-@keyframes checkoutAppear {
-  from {opacity:0;transform:translateY(20px);}
-  to {opacity:1;transform:translateY(0);}
-}
-</style>
-
-<script>
-const checkoutForm = document.getElementById("nexoraCheckout");
-
-checkoutForm.addEventListener("submit",function(event) {
-  event.preventDefault();
-
-  if(typeof animatedCart !== "undefined") {
-    const count = animatedCart.reduce(
-      (sum,item) => sum + item.quantity,0
-    );
-
-    const total = animatedCart.reduce(
-      (sum,item) => sum + item.price * item.quantity,0
-    );
-
-    if(count === 0) {
-      alert("Please add a product to your shopping cart first.");
-      return;
-    }
-
-    document.getElementById("checkout-count").textContent = count;
-    document.getElementById("checkout-total").textContent =
-      total.toLocaleString();
-  } else {
-    alert("Shopping cart is not available.");
-    return;
-  }
-
-  checkoutForm.style.display = "none";
-  document.getElementById("checkout-success").style.display = "block";
-});
-
-function closeCheckoutSuccess() {
-  document.getElementById("checkout-success").style.display = "none";
-  checkoutForm.reset();
-  checkoutForm.style.display = "grid";
-}
-</script>
-  
-<!-- NEXORA FAMILY SHOPPING EXPERIENCE -->
-<section class="family-shopping">
-  <div class="family-text">
-    <span class="family-tag">WELCOME TO NEXORA STORE</span>
-    <h2>Shopping Is Better Together.</h2>
-    <p>
-      Discover everyday essentials, fashion, electronics
-      and everything your family needs.
-    </p>
-    <a href="#services" class="family-button">
-      Start Shopping →
-    </a>
-  </div>
-
-  <div class="family-animation">
-    <img
-      src="nexora-family-shopping.gif"
-      alt="A family shopping together in a supermarket"
-    >
-  </div>
-</section>
-
-<style>
-.family-shopping {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 35px;
-  margin: 60px 20px;
-  padding: 35px;
-  background: linear-gradient(135deg,#10152d,#20204b,#321c55);
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 25px;
-  color: white;
-  overflow: hidden;
-}
-
-.family-text {
-  flex: 1;
-}
-
-.family-tag {
-  color: #00e5ff;
-  font-size: 12px;
-  letter-spacing: 2px;
-  font-weight: bold;
-}
-
-.family-text h2 {
-  font-size: 36px;
-  margin: 18px 0;
-}
-
-.family-text p {
-  color: #d0d0e0;
-  line-height: 1.7;
-  margin-bottom: 25px;
-}
-
-.family-button {
-  display: inline-block;
-  padding: 13px 24px;
-  border-radius: 30px;
-  background: linear-gradient(90deg,#ff1744,#a000ff,#2979ff);
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  transition: .3s;
-}
-
-.family-button:hover {
-  transform: translateY(-5px);
-}
-
-.family-animation {
-  flex: 1.2;
-  animation: familyFloat 4s ease-in-out infinite;
-}
-
-.family-animation img {
-  width: 100%;
-  display: block;
-  border-radius: 18px;
-  box-shadow: 0 15px 40px rgba(0,0,0,.4);
-}
-
-@keyframes familyFloat {
-  0%,100% {transform: translateY(0);}
-  50% {transform: translateY(-10px);}
-}
-
-@media(max-width:700px) {
-  .family-shopping {
-    flex-direction: column;
-    padding: 22px;
-  }
-
-  .family-text h2 {
-    font-size: 27px;
-  }
-
-  .family-animation {
-    width: 100%;
-  }
-}
-</style>
-  
-<!-- NEXORA PRODUCT DISCOVERY -->
-<section class="nexora-discovery" id="product-discovery">
-  <h2>Find What You Need</h2>
-  <p>Explore products from your favourite categories.</p>
+  <h2 class="section-title">Explore Products</h2>
 
   <input
+    class="search-box"
+    id="search"
     type="search"
-    id="nexoraSearch"
     placeholder="Search products..."
+    oninput="renderProducts()"
   >
 
-  <div class="filter-buttons">
-    <button onclick="filterProducts('all')">All</button>
-    <button onclick="filterProducts('fashion')">Fashion</button>
-    <button onclick="filterProducts('electronics')">Electronics</button>
-    <button onclick="filterProducts('home')">Home</button>
+  <div class="categories">
+    <button class="active" onclick="setCategory('All',this)">All</button>
+    <button onclick="setCategory('Electronics',this)">Electronics</button>
+    <button onclick="setCategory('Fashion',this)">Fashion</button>
+    <button onclick="setCategory('Lifestyle',this)">Lifestyle</button>
+    <button onclick="setCategory('Gaming',this)">Gaming</button>
   </div>
 
-  <div class="discovery-grid" id="discoveryGrid">
-    <div class="discovery-card" data-category="fashion">
-      <div class="discovery-icon">👕</div>
-      <h3>Fashion Collection</h3>
-      <p>Clothing and accessories</p>
-    </div>
+  <div class="products" id="productGrid"></div>
 
-    <div class="discovery-card" data-category="electronics">
-      <div class="discovery-icon">🎧</div>
-      <h3>Wireless Headphones</h3>
-      <p>Modern audio technology</p>
-    </div>
+</section>
 
-    <div class="discovery-card" data-category="electronics">
-      <div class="discovery-icon">⌚</div>
-      <h3>Smart Watch</h3>
-      <p>Technology on your wrist</p>
-    </div>
-
-    <div class="discovery-card" data-category="home">
-      <div class="discovery-icon">🛋️</div>
-      <h3>Home Collection</h3>
-      <p>Make your home beautiful</p>
-    </div>
-  </div>
-
-  <p id="noProducts" style="display:none;">
-    No matching products found.
+<section class="section" id="about">
+  <h2 class="section-title">About Nexora</h2>
+  <p style="text-align:center;color:#aab4cc;line-height:1.9">
+    Nexora is building a modern digital marketplace
+    connecting customers with products and technology.
   </p>
 </section>
 
-<style>
-.nexora-discovery {
-  padding: 45px 20px;
-  text-align: center;
-  color: white;
-}
-
-.nexora-discovery h2 {
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-.nexora-discovery input {
-  width: min(100%, 500px);
-  padding: 15px;
-  margin: 25px 0;
-  border-radius: 30px;
-  border: 1px solid #777;
-  background: #17172b;
-  color: white;
-}
-
-.filter-buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 30px;
-}
-
-.filter-buttons button {
-  padding: 11px 20px;
-  border: none;
-  border-radius: 25px;
-  background: linear-gradient(90deg,#8e24aa,#2979ff);
-  color: white;
-  cursor: pointer;
-}
-
-.discovery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
-  gap: 20px;
-}
-
-.discovery-card {
-  padding: 25px 15px;
-  background: #19192f;
-  border: 1px solid #34345a;
-  border-radius: 18px;
-  transition: .3s;
-}
-
-.discovery-card:hover {
-  transform: translateY(-7px);
-  border-color: #00e5ff;
-}
-
-.discovery-icon {
-  font-size: 45px;
-  margin-bottom: 15px;
-}
-
-.discovery-card h3 {
-  margin-bottom: 10px;
-}
-</style>
-
-<script>
-const nexoraSearch = document.getElementById("nexoraSearch");
-
-function filterProducts(category) {
-  const cards = document.querySelectorAll(".discovery-card");
-  let visible = 0;
-
-  cards.forEach(card => {
-    const matchesCategory =
-      category === "all" || card.dataset.category === category;
-
-    const matchesSearch =
-      card.textContent.toLowerCase().includes(
-        nexoraSearch.value.toLowerCase()
-      );
-
-    card.style.display =
-      matchesCategory && matchesSearch ? "block" : "none";
-
-    if (matchesCategory && matchesSearch) visible++;
-  });
-
-  document.getElementById("noProducts").style.display =
-    visible === 0 ? "block" : "none";
-}
-
-nexoraSearch.addEventListener("input", () => {
-  filterProducts("all");
-});
-</script>
-  
-<!-- NEXORA PRODUCT QUICK VIEW -->
-<section class="quick-view-section">
-  <h2>Featured Products</h2>
-
-  <div class="quick-view-grid">
-    <div class="quick-product">
-      <div class="quick-icon">🎧</div>
-      <h3>Wireless Headphones</h3>
-      <p>Rs. 5,000</p>
-      <button onclick="openProduct('Wireless Headphones',
-      'Rs. 5,000','Premium sound quality with wireless comfort.')">
-        View Details
-      </button>
-    </div>
-
-    <div class="quick-product">
-      <div class="quick-icon">⌚</div>
-      <h3>Luxury Smart Watch</h3>
-      <p>Rs. 8,500</p>
-      <button onclick="openProduct('Luxury Smart Watch',
-      'Rs. 8,500','Modern smartwatch with a stylish design.')">
-        View Details
-      </button>
-    </div>
-
-    <div class="quick-product">
-      <div class="quick-icon">📱</div>
-      <h3>Smartphone Pro</h3>
-      <p>Rs. 45,000</p>
-      <button onclick="openProduct('Smartphone Pro',
-      'Rs. 45,000','A powerful smartphone for everyday use.')">
-        View Details
-      </button>
-    </div>
-  </div>
+<section class="section" id="contact">
+  <h2 class="section-title">Contact Nexora</h2>
+  <p style="text-align:center;color:#aab4cc">
+    Interested in working with us? Get in touch through our website.
+  </p>
 </section>
 
-<div class="product-modal" id="productModal">
-  <div class="product-modal-content">
-    <button class="modal-close" onclick="closeProduct()">×</button>
-    <div class="modal-product-icon" id="modalIcon">🛍️</div>
-    <h2 id="modalTitle">Product Name</h2>
-    <h3 id="modalPrice">Price</h3>
-    <p id="modalDescription">Product description</p>
-    <button class="modal-action" onclick="closeProduct()">
-      Continue Shopping
-    </button>
+<div class="cart-panel" id="cartPanel">
+
+  <div class="cart-header">
+    <h2>Your Shopping Cart</h2>
+    <button class="close-cart" onclick="toggleCart()">×</button>
   </div>
+
+  <div id="cartItems"></div>
+
+  <div class="cart-total">
+    Total: <span id="cartTotal">$0.00</span>
+  </div>
+
+  <button class="checkout-button" onclick="checkout()">
+    Proceed to Checkout
+  </button>
+
 </div>
 
-<style>
-.quick-view-section {
-  padding: 45px 20px;
-  text-align: center;
-  color: white;
-}
-
-.quick-view-section h2 {
-  margin-bottom: 30px;
-}
-
-.quick-view-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
-  gap: 20px;
-}
-
-.quick-product {
-  background: #19192f;
-  border: 1px solid #37375b;
-  padding: 25px;
-  border-radius: 18px;
-  transition: .3s;
-}
-
-.quick-product:hover {
-  transform: translateY(-7px);
-  border-color: #00e5ff;
-}
-
-.quick-icon {
-  font-size: 48px;
-  margin-bottom: 15px;
-}
-
-.quick-product p {
-  color: #00e5ff;
-  margin: 12px 0;
-}
-
-.quick-product button,
-.modal-action {
-  padding: 11px 20px;
-  border: none;
-  border-radius: 25px;
-  background: linear-gradient(90deg,#ff1744,#8e24aa,#2979ff);
-  color: white;
-  cursor: pointer;
-}
-
-.product-modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100000;
-  background: rgba(0,0,0,.85);
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.product-modal-content {
-  position: relative;
-  width: 100%;
-  max-width: 420px;
-  padding: 35px 25px;
-  text-align: center;
-  color: white;
-  background: #19192f;
-  border: 1px solid #8e24aa;
-  border-radius: 22px;
-  animation: modalAppear .3s ease;
-}
-
-.modal-close {
-  position: absolute;
-  right: 15px;
-  top: 10px;
-  background: none;
-  color: white;
-  border: none;
-  font-size: 30px;
-  cursor: pointer;
-}
-
-.modal-product-icon {
-  font-size: 65px;
-  margin: 15px;
-}
-
-.product-modal-content h3 {
-  color: #00e5ff;
-  margin: 15px;
-}
-
-.product-modal-content p {
-  color: #ccc;
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-@keyframes modalAppear {
-  from {opacity: 0; transform: scale(.85);}
-  to {opacity: 1; transform: scale(1);}
-}
-</style>
+<footer>
+  <strong>NEXORA TECHNOLOGIES</strong>
+  <p>Innovation. Technology. Future.</p>
+  <p>© <span id="year"></span> Nexora Technologies. All rights reserved.</p>
+  <p>All displayed prices are in USD ($).</p>
+</footer>
 
 <script>
-function openProduct(name, price, description) {
-  document.getElementById("modalTitle").textContent = name;
-  document.getElementById("modalPrice").textContent = price;
-  document.getElementById("modalDescription").textContent = description;
 
-  const icons = {
-    "Wireless Headphones": "🎧",
-    "Luxury Smart Watch": "⌚",
-    "Smartphone Pro": "📱"
-  };
+const products = [
+  {id:1,name:"Wireless Headphones",category:"Electronics",price:18.99,icon:"🎧",description:"Premium wireless audio experience."},
+  {id:2,name:"Smart Watch",category:"Electronics",price:32.99,icon:"⌚",description:"Smart lifestyle and fitness tracking."},
+  {id:3,name:"Smartphone",category:"Electronics",price:169.99,icon:"📱",description:"Modern mobile technology."},
+  {id:4,name:"Gaming Controller",category:"Gaming",price:39.99,icon:"🎮",description:"Upgrade your gaming experience."},
+  {id:5,name:"Running Shoes",category:"Fashion",price:49.99,icon:"👟",description:"Comfortable everyday footwear."},
+  {id:6,name:"Luxury Backpack",category:"Fashion",price:34.99,icon:"🎒",description:"Modern style and storage."},
+  {id:7,name:"Desk Lamp",category:"Lifestyle",price:22.99,icon:"💡",description:"Modern lighting for your workspace."},
+  {id:8,name:"Coffee Maker",category:"Lifestyle",price:59.99,icon:"☕",description:"Enjoy your favorite coffee."}
+];
 
-  document.getElementById("modalIcon").textContent =
-    icons[name] || "🛍️";
+let cart = [];
+let currentCategory = "All";
 
-  document.getElementById("productModal").style.display = "flex";
+function formatUSD(amount) {
+  return new Intl.NumberFormat("en-US", {
+    style:"currency",
+    currency:"USD"
+  }).format(amount);
 }
 
-function closeProduct() {
-  document.getElementById("productModal").style.display = "none";
+function renderProducts() {
+
+  const grid = document.getElementById("productGrid");
+  const search = document.getElementById("search").value.toLowerCase();
+
+  const filtered = products.filter(product => {
+    const matchesCategory =
+      currentCategory === "All" ||
+      product.category === currentCategory;
+
+    const matchesSearch =
+      product.name.toLowerCase().includes(search);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  grid.innerHTML = filtered.map(product => `
+    <div class="product">
+      <div class="product-image">${product.icon}</div>
+      <h3>${product.name}</h3>
+      <p>${product.description}</p>
+      <div class="price">${formatUSD(product.price)}</div>
+      <button class="add-button" onclick="addToCart(${product.id})">
+        Add to Cart +
+      </button>
+    </div>
+  `).join("") || "<p>No products found.</p>";
 }
 
-document.getElementById("productModal").addEventListener("click", function(e) {
-  if (e.target === this) closeProduct();
-});
+function setCategory(category,button) {
+
+  currentCategory = category;
+
+  document.querySelectorAll(".categories button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+
+  renderProducts();
+}
+
+function addToCart(id) {
+
+  const existing = cart.find(item => item.id === id);
+
+  if(existing) {
+    existing.quantity++;
+  } else {
+    cart.push({id,quantity:1});
+  }
+
+  updateCart();
+}
+
+function removeFromCart(id) {
+
+  cart = cart.filter(item => item.id !== id);
+
+  updateCart();
+}
+
+function updateCart() {
+
+  const container = document.getElementById("cartItems");
+
+  const count = cart.reduce(
+    (sum,item) => sum + item.quantity,0
+  );
+
+  const total = cart.reduce((sum,item) => {
+    const product = products.find(p => p.id === item.id);
+    return sum + product.price * item.quantity;
+  },0);
+
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartTotal").textContent = formatUSD(total);
+
+  if(cart.length === 0) {
+    container.innerHTML = '<p class="empty">Your cart is empty.</p>';
+  } else {
+    container.innerHTML = cart.map(item => {
+      const product = products.find(p => p.id === item.id);
+
+      return `
+        <div class="cart-item">
+          <strong>${product.icon} ${product.name}</strong>
+          <p>Quantity: ${item.quantity}</p>
+          <p>${formatUSD(product.price * item.quantity)}</p>
+          <button onclick="removeFromCart(${item.id})">Remove</button>
+        </div>
+      `;
+    }).join("");
+  }
+}
+
+function toggleCart() {
+  document.getElementById("cartPanel").classList.toggle("open");
+}
+
+function checkout() {
+
+  if(cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  alert("Checkout interface coming soon! No payment has been processed.");
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+renderProducts();
+updateCart();
+
 </script>
-  
+
 </body>
-  </html>
-  
+</html>
