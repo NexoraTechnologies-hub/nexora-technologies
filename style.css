@@ -1309,3 +1309,77 @@ grid-template-columns: repeat(2, 1fr);
     color: #c4c8e5;
     line-height: 1.6;
 }
+/* ===== HOW WE WORK DESIGN ===== */
+
+.process-section {
+    background: linear-gradient(135deg, #11152f, #20103d, #102746);
+    color: #fff;
+    padding: 90px 7%;
+}
+
+.process-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.process-heading h2 {
+    font-size: 38px;
+    margin: 18px 0;
+}
+
+.process-heading h2 span {
+    background: linear-gradient(90deg, #00c6ff, #ff4ecd);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.process-heading p {
+    color: #c4c8e5;
+    line-height: 1.7;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.process-card {
+    position: relative;
+    padding: 32px 24px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: 0.4s ease;
+    overflow: hidden;
+}
+
+.process-card:hover {
+    transform: translateY(-10px);
+    border-color: #00c6ff;
+    box-shadow: 0 12px 30px rgba(0,198,255,0.2);
+}
+
+.process-number {
+    color: #00c6ff;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.process-icon {
+    font-size: 40px;
+    margin: 22px 0;
+}
+
+.process-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.process-card p {
+    color: #c4c8e5;
+    line-height: 1.6;
+    }
+    
