@@ -93,3 +93,32 @@ section {
     background: linear-gradient(90deg, #00c6ff, #7b2ff7, #ff4ecd);
     color: white !important;
 }
+/* ===== MOBILE RESPONSIVE NAVIGATION ===== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+        padding: 18px 5%;
+    }
+
+    .logo h2 {
+        font-size: 19px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .nav-btn {
+        padding: 10px 16px;
+    }
+}
