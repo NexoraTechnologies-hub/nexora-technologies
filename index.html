@@ -4,23 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Nexora Technologies | Innovation Never Stops</title>
+<title>Nexora Technologies | Digital Innovation</title>
 
-<meta name="description" content="Nexora Technologies delivers modern websites, Android applications, e-commerce, custom software and AI automation worldwide.">
-
-<meta name="theme-color" content="#f5fbff">
+<meta name="description" content="Nexora Technologies delivers digital solutions, software, mobile applications, AI and innovative technology products.">
 
 <style>
 :root {
-  --primary: #6958e8;
-  --cyan: #00bcd4;
-  --pink: #ee68b5;
-  --purple: #9864ee;
-  --orange: #ffad67;
-  --text: #19243b;
-  --muted: #66738a;
-  --surface: rgba(255,255,255,.84);
-  --border: rgba(111,130,180,.17);
+  --bg: #080b14;
+  --surface: #111827;
+  --surface2: #182238;
+  --text: #f8fafc;
+  --muted: #a3afc5;
+  --cyan: #00d9ff;
+  --purple: #9366ff;
+  --border: #26334b;
 }
 
 * {
@@ -31,78 +28,14 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
   color: var(--text);
-  background: #f8fbff;
-  line-height: 1.7;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
   overflow-x: hidden;
-  isolation: isolate;
-}
-
-/* ANIMATED RAINBOW RIVER */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: -45%;
-  z-index: -2;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    #e4faff,
-    #f0eaff,
-    #ffe9f4,
-    #fff1df,
-    #e4fff7,
-    #e4faff
-  );
-  background-size: 300% 300%;
-  animation: rainbowRiver 18s ease-in-out infinite;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: .55;
-  background:
-    radial-gradient(circle at 15% 25%, rgba(0,195,225,.19), transparent 27%),
-    radial-gradient(circle at 85% 30%, rgba(179,105,245,.18), transparent 28%),
-    radial-gradient(circle at 55% 85%, rgba(255,125,185,.16), transparent 30%);
-  background-size: 150% 150%;
-  animation: colorFlow 12s ease-in-out infinite alternate;
-}
-
-@keyframes rainbowRiver {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes colorFlow {
-  0% { background-position: 0% 0%; }
-  100% { background-position: 100% 100%; }
-}
-
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes shine {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
-}
-
-@keyframes drift {
-  0% { transform: translateX(-12%) rotate(-4deg); }
-  100% { transform: translateX(12%) rotate(4deg); }
 }
 
 a {
@@ -110,81 +43,13 @@ a {
   text-decoration: none;
 }
 
-button, input, textarea, select {
+button {
   font: inherit;
 }
 
 .container {
-  width: 90%;
-  max-width: 1150px;
+  width: min(1150px, 90%);
   margin: auto;
-}
-
-.gradient-text {
-  background: linear-gradient(
-    90deg,
-    #08aeca,
-    #8261ec,
-    #ed65b1,
-    #f39a51,
-    #08aeca
-  );
-  background-size: 250% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shine 7s linear infinite;
-}
-
-.section {
-  padding: 85px 0;
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.section-title {
-  font-size: clamp(28px,4vw,40px);
-  line-height: 1.2;
-  margin-bottom: 12px;
-}
-
-.subtitle {
-  max-width: 700px;
-  margin: auto;
-  color: var(--muted);
-}
-
-.btn {
-  display: inline-block;
-  padding: 13px 27px;
-  border-radius: 30px;
-  font-weight: bold;
-  color: white;
-  background: linear-gradient(110deg,#6958e8,#16b9d2,#ed68b4);
-  background-size: 200% auto;
-  transition: .3s;
-  border: 0;
-  cursor: pointer;
-}
-
-.btn:hover {
-  transform: translateY(-4px);
-  background-position: right center;
-  box-shadow: 0 10px 25px rgba(105,88,232,.2);
-}
-
-.btn-outline {
-  color: var(--primary);
-  background: white;
-  border: 1px solid #d9d2ff;
-}
-
-.btn-outline:hover {
-  color: white;
-  background: var(--primary);
 }
 
 /* HEADER */
@@ -193,207 +58,175 @@ header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(255,255,255,.84);
-  backdrop-filter: blur(16px);
+  background: rgba(8,11,20,.96);
+  backdrop-filter: blur(15px);
   border-bottom: 1px solid var(--border);
 }
 
 .navbar {
-  min-height: 75px;
+  min-height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
 }
 
 .logo {
-  font-size: 27px;
+  font-size: 25px;
   font-weight: 900;
-  letter-spacing: 1px;
-  color: #24324d;
+  letter-spacing: 2px;
+  color: var(--cyan);
 }
 
 .logo span {
-  color: #13b9d1;
+  display: block;
+  font-size: 9px;
+  color: white;
+  letter-spacing: 4px;
+  text-align: center;
 }
 
-nav {
+.nav-links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 25px;
 }
 
-nav a {
-  color: #58647b;
+.nav-links a {
   font-size: 13px;
-  font-weight: 600;
-  transition: .2s;
+  color: #d5dbea;
+  transition: .3s;
 }
 
-nav a:hover {
-  color: var(--primary);
+.nav-links a:hover {
+  color: var(--cyan);
+}
+
+.nav-cta {
+  background: linear-gradient(90deg,var(--cyan),var(--purple));
+  padding: 10px 17px;
+  border-radius: 25px;
+  color: #07111c !important;
+  font-weight: bold;
 }
 
 .menu-toggle {
   display: none;
-  background: white;
-  color: var(--primary);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 7px 13px;
-  font-size: 22px;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
 }
 
 /* HERO */
 
 .hero {
-  position: relative;
-  text-align: center;
-  padding: 125px 20px 115px;
-  overflow: hidden;
-  background: linear-gradient(
-    135deg,
-    rgba(255,255,255,.5),
-    rgba(236,247,255,.36),
-    rgba(255,255,255,.3)
-  );
-}
-
-.hero::before,
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  border-radius: 50%;
-  filter: blur(55px);
-  opacity: .28;
-  pointer-events: none;
-}
-
-.hero::before {
-  background: #64d8ef;
-  top: 0;
-  left: -140px;
-  animation: float 8s infinite;
-}
-
-.hero::after {
-  background: #e9a3e9;
-  bottom: -160px;
-  right: -100px;
-  animation: float 9s infinite reverse;
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 80% 30%,#142d55 0%,transparent 40%),
+    radial-gradient(ellipse at 20% 90%,#28164c 0%,transparent 40%),
+    var(--bg);
 }
 
 .hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 900px;
-  margin: auto;
+  max-width: 760px;
+  padding: 100px 0;
 }
 
-.hero-label {
-  display: inline-block;
-  padding: 8px 19px;
-  border: 1px solid rgba(105,88,232,.2);
-  background: rgba(255,255,255,.65);
-  color: #6958c9;
-  border-radius: 30px;
+.eyebrow {
+  color: var(--cyan);
+  letter-spacing: 3px;
   font-size: 12px;
   font-weight: bold;
-  letter-spacing: 1px;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
 }
 
 .hero h1 {
-  font-size: clamp(38px,7vw,68px);
+  font-size: clamp(42px,7vw,76px);
   line-height: 1.12;
-  margin-bottom: 23px;
+  margin-bottom: 24px;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#00e5ff,#9270ff,#f15bda);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
 .hero p {
-  max-width: 700px;
-  margin: 0 auto 32px;
   color: var(--muted);
   font-size: 17px;
+  max-width: 600px;
 }
 
 .hero-actions {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 15px;
+  margin-top: 32px;
 }
 
-/* FLOATING RIVER LABEL */
-
-.river-label {
-  margin: 55px auto 0;
-  max-width: 650px;
-  padding: 14px;
-  border-radius: 18px;
-  background: rgba(255,255,255,.65);
-  border: 1px solid rgba(255,255,255,.9);
-  box-shadow: 0 12px 35px rgba(90,120,170,.08);
-  color: #66738a;
-  font-size: 13px;
-  animation: float 6s ease-in-out infinite;
+.btn {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: .3s;
 }
 
-/* CARDS */
-
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 23px;
+.btn-primary {
+  background: linear-gradient(90deg,var(--cyan),var(--purple));
+  color: #07111c;
 }
 
-.service {
-  display: block;
-  padding: 29px 24px;
-  border-radius: 18px;
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  box-shadow: 0 8px 28px rgba(85,110,160,.06);
-  transition: .35s;
+.btn-outline {
+  border: 1px solid var(--cyan);
+  color: white;
 }
 
-.service:hover {
-  transform: translateY(-9px);
-  border-color: rgba(130,97,236,.4);
-  box-shadow: 0 18px 38px rgba(105,88,232,.12);
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #00d9ff25;
 }
 
-.service-icon {
-  font-size: 35px;
+/* SECTION COMMON */
+
+section {
+  scroll-margin-top: 85px;
+}
+
+.section {
+  padding: 85px 0;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px,5vw,43px);
   margin-bottom: 13px;
 }
 
-.service h3 {
-  color: #6958c9;
-  font-size: 20px;
-  margin-bottom: 10px;
-}
-
-.service p {
+.section-heading p {
   color: var(--muted);
-  font-size: 14px;
 }
 
-.card-link {
-  display: inline-block;
-  margin-top: 17px;
-  color: #09a9c4;
+.eyebrow-center {
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: 3px;
   font-weight: bold;
-  font-size: 14px;
+  margin-bottom: 12px;
 }
 
 /* DIVISIONS */
-
-.divisions {
-  background: rgba(255,255,255,.46);
-}
 
 .division-grid {
   display: grid;
@@ -402,16 +235,21 @@ nav a:hover {
 }
 
 .division-card {
-  padding: 38px;
-  border-radius: 20px;
-  background: rgba(255,255,255,.78);
+  padding: 35px;
+  background: var(--surface);
   border: 1px solid var(--border);
-  box-shadow: 0 12px 30px rgba(80,100,150,.06);
+  border-radius: 20px;
   transition: .3s;
 }
 
 .division-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-7px);
+  border-color: var(--cyan);
+}
+
+.division-icon {
+  font-size: 40px;
+  margin-bottom: 20px;
 }
 
 .division-card h3 {
@@ -421,62 +259,146 @@ nav a:hover {
 
 .division-card p {
   color: var(--muted);
+  margin-bottom: 20px;
 }
 
-/* PROJECTS */
-
-.projects {
-  background: rgba(237,247,255,.45);
+.division-card ul {
+  list-style: none;
+  color: #d5dbea;
+  font-size: 14px;
 }
 
-.project-tag {
-  display: inline-block;
-  color: #0caabd;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
+.division-card li {
+  margin: 9px 0;
 }
 
-/* WHY US */
+.division-card li::before {
+  content: "✓ ";
+  color: var(--cyan);
+}
 
-.why-grid {
+/* SERVICES */
+
+.services-grid {
   display: grid;
   grid-template-columns: repeat(3,1fr);
   gap: 20px;
 }
 
-.why-card {
-  text-align: center;
-  padding: 25px;
-  background: rgba(255,255,255,.72);
+.service-card {
+  background: var(--surface);
+  padding: 27px;
   border: 1px solid var(--border);
-  border-radius: 15px;
+  border-radius: 16px;
+  transition: .3s;
 }
 
-.why-card .service-icon {
+.service-card:hover {
+  border-color: var(--purple);
+  transform: translateY(-6px);
+}
+
+.service-icon {
   font-size: 32px;
+  margin-bottom: 15px;
 }
 
-.why-card h3 {
-  margin-bottom: 8px;
-  color: #6958c9;
+.service-card h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
 }
 
-.why-card p {
+.service-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.text-link {
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* PRODUCTS */
+
+.products-section {
+  background: #0c1120;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 18px;
+  text-align: center;
+  transition: .3s;
+}
+
+.product-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--cyan);
+}
+
+.product-icon {
+  font-size: 48px;
+  margin-bottom: 18px;
+}
+
+.product-card h3 {
+  margin-bottom: 10px;
+}
+
+.product-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* PORTFOLIO */
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+}
+
+.portfolio-card {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(135deg,#162d4c,#21183c);
+  transition: .3s;
+}
+
+.portfolio-card:hover {
+  transform: scale(1.02);
+  border-color: var(--cyan);
+}
+
+.portfolio-card p {
   color: var(--muted);
   font-size: 14px;
 }
 
 /* ABOUT */
 
-.about {
-  background: rgba(255,255,255,.55);
+.about-section {
+  background: #0c1120;
 }
 
 .about-content {
-  max-width: 850px;
+  max-width: 800px;
   margin: auto;
   text-align: center;
 }
@@ -486,245 +408,183 @@ nav a:hover {
   margin-bottom: 18px;
 }
 
-.principles {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 13px;
-  margin-top: 28px;
-}
+/* CTA */
 
-.principle {
-  padding: 16px;
-  border-radius: 12px;
-  background: white;
-  border: 1px solid var(--border);
-  color: #58647b;
-}
-
-/* LEADERSHIP */
-
-.leadership-card {
-  max-width: 500px;
-  margin: auto;
-  padding: 38px;
+.cta {
+  padding: 75px 0;
   text-align: center;
-  border-radius: 20px;
-  background: rgba(255,255,255,.8);
-  border: 1px solid var(--border);
-  box-shadow: 0 12px 30px rgba(80,100,150,.07);
-}
-
-.avatar {
-  width: 85px;
-  height: 85px;
-  display: grid;
-  place-items: center;
-  margin: 0 auto 18px;
-  border-radius: 50%;
-  color: white;
-  background: linear-gradient(135deg,#6958e8,#20c5d3,#ed68b4);
-  font-size: 28px;
-  font-weight: bold;
-}
-
-.leadership-card p {
-  color: var(--muted);
-}
-
-/* CLIENT PORTAL */
-
-.portal {
-  text-align: center;
-  background: linear-gradient(
-    115deg,
-    rgba(111,194,240,.22),
-    rgba(194,155,246,.2),
-    rgba(246,174,205,.2)
-  );
+  background: linear-gradient(120deg,#102a49,#24183e);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
 
-.portal-content {
-  max-width: 750px;
-  margin: auto;
+.cta h2 {
+  font-size: clamp(30px,5vw,43px);
+  margin-bottom: 15px;
 }
 
-.portal-content p {
+.cta p {
   color: var(--muted);
-  margin: 15px 0 25px;
+  margin-bottom: 25px;
 }
 
 /* CONTACT */
 
-.contact {
-  text-align: center;
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 25px;
 }
 
-.contact-info {
-  margin-bottom: 30px;
-}
-
-.contact-info p {
-  color: var(--muted);
-  margin: 10px 0;
-}
-
-.contact-info a {
-  color: #6958c9;
-  font-weight: bold;
-}
-
-#inquiryForm {
-  max-width: 650px;
-  margin: 30px auto 0;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  text-align: left;
-  background: rgba(255,255,255,.88);
+.contact-box {
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 17px;
-  box-shadow: 0 12px 35px rgba(80,100,150,.08);
+  border-radius: 16px;
+  padding: 30px;
 }
 
-#inquiryForm label {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-#inquiryForm input,
-#inquiryForm select,
-#inquiryForm textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #dce3f0;
-  border-radius: 9px;
-  background: white;
-  color: var(--text);
-  outline: none;
-}
-
-#inquiryForm input:focus,
-#inquiryForm select:focus,
-#inquiryForm textarea:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(105,88,232,.08);
-}
-
-#inquiryForm textarea {
-  min-height: 125px;
-  resize: vertical;
-}
-
-.form-note {
+.contact-box p {
   color: var(--muted);
-  font-size: 12px;
-  text-align: center;
+  margin-top: 10px;
 }
 
 /* FOOTER */
 
 footer {
-  background: rgba(255,255,255,.92);
+  background: #05070d;
   border-top: 1px solid var(--border);
-  padding: 50px 0 20px;
+  padding: 55px 0 20px;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 30px;
-  margin-bottom: 35px;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 35px;
+  margin-bottom: 40px;
 }
 
-.footer-grid h3 {
-  margin-bottom: 13px;
-}
-
-.footer-grid p {
+.footer-brand p {
   color: var(--muted);
-  font-size: 14px;
+  max-width: 350px;
+  margin-top: 15px;
 }
 
-.footer-links {
-  list-style: none;
+.footer-column h4 {
+  margin-bottom: 15px;
+  color: var(--cyan);
 }
 
-.footer-links li {
-  margin: 8px 0;
-}
-
-.footer-links a {
+.footer-column a {
+  display: block;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
+  margin: 10px 0;
 }
 
-.footer-links a:hover {
-  color: var(--primary);
+.footer-column a:hover {
+  color: white;
 }
 
-.copyright {
+.footer-bottom {
   border-top: 1px solid var(--border);
   padding-top: 20px;
   text-align: center;
-  color: #8994a7;
-  font-size: 13px;
+  color: #77839a;
+  font-size: 12px;
 }
 
-/* MOBILE */
+/* ANIMATION */
 
-@media(max-width:950px) {
-  nav { gap: 11px; }
-  nav a { font-size: 12px; }
+.reveal {
+  animation: fadeUp .8s ease both;
 }
 
-@media(max-width:760px) {
-  .menu-toggle {
-    display: block;
-    cursor: pointer;
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .nav-links {
+    gap: 13px;
   }
 
-  nav {
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:700px) {
+  .navbar {
+    min-height: 68px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
     display: none;
     position: absolute;
-    top: 100%;
+    top: 68px;
     left: 0;
     width: 100%;
     padding: 22px 5%;
-    background: rgba(255,255,255,.98);
-    backdrop-filter: blur(15px);
+    background: #0c1120;
     border-bottom: 1px solid var(--border);
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
   }
 
-  nav.active { display: flex; }
-  nav a { font-size: 15px; }
+  .nav-links.active {
+    display: flex;
+  }
 
-  .hero { padding: 90px 18px; }
+  .nav-links a {
+    font-size: 15px;
+    padding: 7px 0;
+  }
 
-  .section { padding: 65px 0; }
-
-  .cards-grid,
   .division-grid,
-  .why-grid,
-  .principles,
+  .services-grid,
+  .products-grid,
+  .portfolio-grid,
+  .contact-grid,
   .footer-grid {
     grid-template-columns: 1fr;
   }
 
-  #inquiryForm { padding: 20px; }
+  .hero {
+    min-height: 520px;
+  }
+
+  .hero-content {
+    padding: 75px 0;
+  }
+
+  .section {
+    padding: 65px 0;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
 }
@@ -738,749 +598,474 @@ footer {
 <header>
   <div class="container navbar">
 
-    <a href="#home" class="logo">
-      NEXORA<span>.</span>
+    <a href="index.html" class="logo">
+      NEXORA
+      <span>TECHNOLOGIES</span>
     </a>
 
     <button class="menu-toggle" id="menuToggle"
       aria-label="Open navigation"
-      aria-expanded="false"
-      aria-controls="mainNav">
+      aria-expanded="false">
       ☰
     </button>
 
-    <nav id="mainNav">
-      <a href="#home">Home</a>
-      <a href="#services">Services</a>
+    <nav class="nav-links" id="mainNav">
+      <a href="index.html">Home</a>
       <a href="#divisions">Divisions</a>
-      <a href="#projects">Projects</a>
-      <a href="#why-us">Why Us</a>
+      <a href="#services">Services</a>
+      <a href="#products">Products</a>
+      <a href="#portfolio">Portfolio</a>
       <a href="#about">About</a>
-      <a href="#leadership">Leadership</a>
-      <a href="#contact">Contact</a>
-      <a href="app-showcase.html">App Showcase</a>
+      <a href="#contact" class="nav-cta">Contact Us</a>
     </nav>
 
   </div>
 </header>
 
-<main>
-
 <!-- HERO -->
 
-<section class="hero" id="home">
-  <div class="hero-content">
+<main>
 
-    <span class="hero-label">
-      TECHNOLOGY • INNOVATION • DIGITAL GROWTH
-    </span>
+<section class="hero">
+  <div class="container">
+    <div class="hero-content reveal">
 
-    <h1>
-      Technology Flows.<br>
-      <span class="gradient-text">Innovation Never Stops.</span>
-    </h1>
+      <div class="eyebrow">
+        INNOVATION • TECHNOLOGY • FUTURE
+      </div>
 
-    <p>
-      Like a river, technology never stops flowing.
-      Nexora Technologies creates modern websites,
-      mobile applications and digital solutions
-      to move businesses forward.
-    </p>
+      <h1>
+        Building The <span class="gradient">Digital Future.</span>
+      </h1>
 
-    <div class="hero-actions">
-      <a href="#contact" class="btn">Start Your Project</a>
-      <a href="#services" class="btn btn-outline">Explore Services</a>
+      <p>
+        We create innovative digital solutions and technology
+        products that help businesses and individuals move forward.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-primary">
+          Explore Solutions →
+        </a>
+
+        <a href="#portfolio" class="btn btn-outline">
+          View Our Work
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DIVISIONS -->
+
+<section class="section" id="divisions">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow-center">OUR COMPANY STRUCTURE</div>
+      <h2>Two Divisions. <span class="gradient">One Vision.</span></h2>
+      <p>
+        Nexora Technologies operates through two connected
+        business divisions.
+      </p>
     </div>
 
-    <div class="river-label">
-      🌊 Endless Innovation &nbsp; • &nbsp;
-      🌈 Creative Technology &nbsp; • &nbsp;
-      🚀 Moving Forward
-    </div>
+    <div class="division-grid">
 
+      <div class="division-card">
+        <div class="division-icon">💻</div>
+
+        <h3>Digital Solutions</h3>
+
+        <p>
+          Technology services designed to help businesses
+          build, grow and operate digitally.
+        </p>
+
+        <ul>
+          <li>Website Development</li>
+          <li>Android & iOS Development</li>
+          <li>Custom Software</li>
+          <li>AI Solutions</li>
+          <li>Business Automation</li>
+        </ul>
+
+        <br>
+        <a href="services.html" class="text-link">
+          Explore Digital Solutions →
+        </a>
+      </div>
+
+      <div class="division-card">
+        <div class="division-icon">🚀</div>
+
+        <h3>Technology Products</h3>
+
+        <p>
+          Digital platforms and applications designed
+          to serve customers and modern markets.
+        </p>
+
+        <ul>
+          <li>E-commerce Platform</li>
+          <li>Trading Platform</li>
+          <li>Finance Applications</li>
+          <li>Mobile Applications</li>
+          <li>Future Digital Products</li>
+        </ul>
+
+        <br>
+        <a href="app-showcase.html" class="text-link">
+          Explore Our Products →
+        </a>
+      </div>
+
+    </div>
   </div>
 </section>
 
 <!-- SERVICES -->
 
 <section class="section" id="services">
-<div class="container">
+  <div class="container">
 
-  <div class="section-heading">
-    <h2 class="section-title">
-      Our <span class="gradient-text">Digital Solutions</span>
-    </h2>
-    <p class="subtitle">
-      Technology solutions designed for modern businesses
-      and a connected digital world.
-    </p>
-  </div>
-
-  <div class="cards-grid">
-
-    <a href="website-development.html" class="service">
-      <div class="service-icon">🌐</div>
-      <h3>Website Development</h3>
-      <p>Professional, responsive and modern websites for businesses and brands.</p>
-      <span class="card-link">Explore Service →</span>
-    </a>
-
-    <a href="android-preview.html" class="service">
-      <div class="service-icon">📱</div>
-      <h3>Android Applications</h3>
-      <p>Mobile application concepts and solutions built around customer needs.</p>
-      <span class="card-link">Explore Service →</span>
-    </a>
-
-    <a href="#contact" class="service">
-      <div class="service-icon">🛒</div>
-      <h3>E-Commerce Solutions</h3>
-      <p>Online stores and digital shopping experiences for modern businesses.</p>
-      <span class="card-link">Discuss Your Project →</span>
-    </a>
-
-    <a href="#contact" class="service">
-      <div class="service-icon">💻</div>
-      <h3>Custom Software</h3>
-      <p>Business systems, dashboards and software designed for specific workflows.</p>
-      <span class="card-link">Discuss Your Project →</span>
-    </a>
-
-    <a href="#contact" class="service">
-      <div class="service-icon">🤖</div>
-      <h3>AI & Automation</h3>
-      <p>Smart automation and AI-powered digital tools to improve productivity.</p>
-      <span class="card-link">Discuss Your Project →</span>
-    </a>
-
-    <a href="#contact" class="service">
-      <div class="service-icon">🔐</div>
-      <h3>Technology Solutions</h3>
-      <p>Technology planning and security-conscious digital solutions for businesses.</p>
-      <span class="card-link">Discuss Your Project →</span>
-    </a>
-
-  </div>
-</div>
-</section>
-
-<!-- DIVISIONS -->
-
-<section class="section divisions" id="divisions">
-<div class="container">
-
-  <div class="section-heading">
-    <h2 class="section-title">
-      Our Business <span class="gradient-text">Divisions</span>
-    </h2>
-    <p class="subtitle">
-      Two connected divisions working towards one
-      technology-driven vision.
-    </p>
-  </div>
-
-  <div class="division-grid">
-
-    <div class="division-card">
-      <div class="service-icon">⚙️</div>
-      <h3>Digital Solutions</h3>
+    <div class="section-heading">
+      <div class="eyebrow-center">WHAT WE DO</div>
+      <h2>Our <span class="gradient">Digital Services</span></h2>
       <p>
-        We provide websites, mobile applications,
-        custom software, e-commerce and AI automation
-        services for businesses.
+        Professional technology services for modern businesses.
       </p>
     </div>
 
-    <div class="division-card">
-      <div class="service-icon">🚀</div>
-      <h3>Technology Products</h3>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Website Development</h3>
+        <p>Modern, responsive and professional business websites.</p>
+        <a href="website-development.html" class="text-link">
+          Explore Service →
+        </a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>App Development</h3>
+        <p>Android and iOS application development.</p>
+        <a href="app-development.html" class="text-link">
+          Explore Service →
+        </a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>Custom Software</h3>
+        <p>Software solutions designed around business needs.</p>
+        <a href="services.html" class="text-link">
+          Explore Service →
+        </a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <h3>Artificial Intelligence</h3>
+        <p>Intelligent automation and AI-powered solutions.</p>
+        <a href="services.html" class="text-link">
+          Explore Service →
+        </a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🔐</div>
+        <h3>Technology Security</h3>
+        <p>Security-conscious development and digital protection.</p>
+        <a href="services.html" class="text-link">
+          Explore Service →
+        </a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Business Automation</h3>
+        <p>Digital workflows that improve business efficiency.</p>
+        <a href="services.html" class="text-link">
+          Explore Service →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="section products-section" id="products">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow-center">OUR DIGITAL ECOSYSTEM</div>
+      <h2>Technology <span class="gradient">Products</span></h2>
       <p>
-        We focus on developing our own digital products,
-        platforms and technology concepts designed
-        to solve real-world problems.
+        Explore the platforms and applications
+        within the Nexora ecosystem.
       </p>
     </div>
 
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-icon">🛍️</div>
+        <h3>Nexora E-commerce</h3>
+        <p>A modern digital shopping experience.</p>
+        <a href="demo-ecommerce.html" class="btn btn-outline">
+          Explore Store
+        </a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-icon">📈</div>
+        <h3>Nexora Trading</h3>
+        <p>Explore our trading platform concept.</p>
+        <a href="app-showcase.html" class="btn btn-outline">
+          View Preview
+        </a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-icon">💳</div>
+        <h3>Nexora Finance</h3>
+        <p>Explore digital financial application concepts.</p>
+        <a href="app-showcase.html" class="btn btn-outline">
+          View Preview
+        </a>
+      </div>
+
+    </div>
   </div>
-</div>
 </section>
 
-<!-- PROJECTS -->
+<!-- PORTFOLIO -->
 
-<section class="section projects" id="projects">
-<div class="container">
+<section class="section" id="portfolio">
+  <div class="container">
 
-  <div class="section-heading">
-    <h2 class="section-title">
-      Our <span class="gradient-text">Projects & Demos</span>
-    </h2>
-    <p class="subtitle">
-      Explore website designs and interactive application
-      concepts from Nexora Technologies.
-    </p>
+    <div class="section-heading">
+      <div class="eyebrow-center">OUR WORK</div>
+      <h2>Projects & <span class="gradient">Showcases</span></h2>
+      <p>
+        Discover our development concepts and digital projects.
+      </p>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <a href="corporate-demo.html" class="portfolio-card">
+        <h3>Corporate Website</h3>
+        <p>Professional business website experience.</p>
+        <br>
+        <span class="text-link">View Project →</span>
+      </a>
+
+      <a href="android-preview.html" class="portfolio-card">
+        <h3>Android Application</h3>
+        <p>Interactive mobile application preview.</p>
+        <br>
+        <span class="text-link">View Project →</span>
+      </a>
+
+      <a href="demo-business.html" class="portfolio-card">
+        <h3>Business Website</h3>
+        <p>Modern business website demonstration.</p>
+        <br>
+        <span class="text-link">View Project →</span>
+      </a>
+
+      <a href="app-showcase.html" class="portfolio-card">
+        <h3>App Showcase</h3>
+        <p>Explore our mobile product concepts.</p>
+        <br>
+        <span class="text-link">View Showcase →</span>
+      </a>
+
+    </div>
   </div>
-
-  <div class="cards-grid">
-
-    <a href="corporate-demo.html" class="service">
-      <span class="project-tag">Website Project</span>
-      <h3>Corporate Website</h3>
-      <p>A professional website concept for modern companies and organizations.</p>
-      <span class="card-link">View Demo →</span>
-    </a>
-
-    <a href="app-showcase.html" class="service">
-      <span class="project-tag">Application Project</span>
-      <h3>App Showcase</h3>
-      <p>Explore interactive mobile application concepts and product presentations.</p>
-      <span class="card-link">View Showcase →</span>
-    </a>
-
-    <a href="website-development.html" class="service">
-      <span class="project-tag">Digital Solutions</span>
-      <h3>Business Websites</h3>
-      <p>Website concepts for growing businesses and professional brands.</p>
-      <span class="card-link">Explore Websites →</span>
-    </a>
-
-    <a href="app-development.html" class="service">
-      <span class="project-tag">Mobile Technology</span>
-      <h3>Mobile Applications</h3>
-      <p>Mobile application concepts for everyday business needs.</p>
-      <span class="card-link">Explore Applications →</span>
-    </a>
-
-  </div>
-</div>
-</section>
-
-<!-- WHY US -->
-
-<section class="section" id="why-us">
-<div class="container">
-
-  <div class="section-heading">
-    <h2 class="section-title">
-      Why Choose <span class="gradient-text">Nexora?</span>
-    </h2>
-    <p class="subtitle">
-      Our approach combines creativity, technology and
-      a commitment to building useful digital solutions.
-    </p>
-  </div>
-
-  <div class="why-grid">
-
-    <div class="why-card">
-      <div class="service-icon">💡</div>
-      <h3>Innovation</h3>
-      <p>Fresh ideas and modern technology for changing business needs.</p>
-    </div>
-
-    <div class="why-card">
-      <div class="service-icon">🎯</div>
-      <h3>Customer Focus</h3>
-      <p>Solutions designed around real requirements and user experiences.</p>
-    </div>
-
-    <div class="why-card">
-      <div class="service-icon">🔒</div>
-      <h3>Security Conscious</h3>
-      <p>Security-minded design and responsible technology practices.</p>
-    </div>
-
-    <div class="why-card">
-      <div class="service-icon">📈</div>
-      <h3>Business Growth</h3>
-      <p>Digital experiences that support business development and growth.</p>
-    </div>
-
-    <div class="why-card">
-      <div class="service-icon">🌍</div>
-      <h3>Worldwide Vision</h3>
-      <p>Digital solutions intended for businesses and customers worldwide.</p>
-    </div>
-
-    <div class="why-card">
-      <div class="service-icon">⚡</div>
-      <h3>Continuous Progress</h3>
-      <p>Learning, improving and moving forward with technology.</p>
-    </div>
-
-  </div>
-</div>
 </section>
 
 <!-- ABOUT -->
 
-<section class="section about" id="about">
-<div class="container">
-
-  <div class="section-heading">
-    <h2 class="section-title"
-            <h2 class="section-title">About Nexora Technologies</h2>
-      <p>
-        Building digital experiences that connect ideas, technology and
-        opportunities around the world.
-      </p>
-    </div>
+<section class="section about-section" id="about">
+  <div class="container">
 
     <div class="about-content">
-      <div class="about-card">
-        <h3>Who We Are</h3>
-        <p>
-          Nexora Technologies is a technology-focused company dedicated
-          to creating modern digital solutions and developing innovative
-          technology products for individuals and businesses worldwide.
-        </p>
-      </div>
+      <div class="eyebrow-center">ABOUT NEXORA</div>
 
-      <div class="about-card">
-        <h3>Our Mission</h3>
-        <p>
-          Our mission is to make technology more accessible through
-          creative thinking, reliable digital solutions and continuous
-          innovation.
-        </p>
-      </div>
+      <h2 class="section-heading">
+        Technology With A <span class="gradient">Purpose.</span>
+      </h2>
 
-      <div class="about-card">
-        <h3>Our Vision</h3>
-        <p>
-          To build a connected digital future where ideas become useful
-          products and technology creates new opportunities.
-        </p>
-      </div>
+      <p>
+        Nexora Technologies is a digital technology company
+        focused on developing modern solutions, software,
+        applications and innovative digital products.
+      </p>
+
+      <p>
+        Our vision is to build a connected digital ecosystem
+        that creates opportunities for businesses,
+        customers and technology innovators.
+      </p>
+
+      <a href="services.html" class="btn btn-primary">
+        Discover Nexora
+      </a>
     </div>
 
   </div>
 </section>
 
-<!-- LEADERSHIP -->
+<!-- CTA -->
 
-<section class="section" id="leadership">
+<section class="cta">
   <div class="container">
 
-    <div class="section-heading">
-      <h2 class="section-title">Leadership & Direction</h2>
-      <p>
-        Driven by innovation, creativity and a vision for the future.
-      </p>
-    </div>
+    <h2>Let's Build Something <span class="gradient">Great.</span></h2>
 
-    <div class="leadership-card">
-      <div class="leadership-icon">🚀</div>
-      <h3>Building Tomorrow's Technology</h3>
-      <p>
-        Nexora Technologies is focused on developing meaningful digital
-        experiences, exploring new ideas and creating technology that
-        helps businesses move forward.
-      </p>
-      <a href="#contact" class="btn btn-primary">Connect With Us</a>
-    </div>
+    <p>
+      Have a project, business idea or technology requirement?
+      Let's discuss it.
+    </p>
 
-  </div>
-</section>
-
-<!-- CLIENT PORTAL -->
-
-<section class="section" id="client-portal">
-  <div class="container">
-
-    <div class="section-heading">
-      <h2 class="section-title">Client Portal</h2>
-      <p>
-        A dedicated space for future client communication and project
-        collaboration.
-      </p>
-    </div>
-
-    <div class="portal-card">
-      <div class="portal-icon">💼</div>
-      <h3>Work With Nexora</h3>
-      <p>
-        Have a project idea? Contact our team to discuss your requirements,
-        project scope and possible solutions.
-      </p>
-      <a href="#contact" class="btn btn-primary">Start a Project</a>
-    </div>
+    <a href="#contact" class="btn btn-primary">
+      Start a Conversation →
+    </a>
 
   </div>
 </section>
 
 <!-- CONTACT -->
 
-<section class="section contact" id="contact">
+<section class="section" id="contact">
   <div class="container">
 
     <div class="section-heading">
-      <h2 class="section-title">Let's Build Something Great</h2>
+      <div class="eyebrow-center">GET IN TOUCH</div>
+      <h2>Contact <span class="gradient">Nexora</span></h2>
       <p>
-        Have an idea, project or business requirement? Let's connect.
+        Connect with our team for projects and business inquiries.
       </p>
     </div>
 
     <div class="contact-grid">
 
-      <div class="contact-card">
-        <div class="contact-icon">📧</div>
-        <h3>Email Us</h3>
-        <p>For business inquiries and project discussions.</p>
-        <a href="mailto:nexoratechnology139@gmail.com">
-          nexoratechnology139@gmail.com
+      <div class="contact-box">
+        <h3>Business Inquiries</h3>
+        <p>Discuss your website, application or software project.</p>
+        <a href="mailto:hello@nexoratechnologies.com"
+           class="text-link">
+          Email Our Team →
         </a>
       </div>
 
-      <div class="contact-card">
-        <div class="contact-icon">✈️</div>
-        <h3>Telegram</h3>
-        <p>Connect with Nexora Technologies on Telegram.</p>
-        <a
-          href="https://t.me/NexoraHubX"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Message Us on Telegram
+      <div class="contact-box">
+        <h3>Company Information</h3>
+        <p>Learn about our company, services and digital ecosystem.</p>
+        <a href="services.html" class="text-link">
+          Explore Company →
         </a>
       </div>
 
-      <div class="contact-card">
-        <div class="contact-icon">🌍</div>
-        <h3>Worldwide</h3>
-        <p>
-          Exploring digital opportunities and serving businesses
-          around the world.
-        </p>
-        <span>Worldwide Market</span>
-      </div>
-
     </div>
-
-    <div class="contact-form-card">
-      <h3>Send a Project Inquiry</h3>
-      <p>Tell us briefly what you want to build.</p>
-
-      <form id="inquiryForm">
-        <input
-          type="text"
-          id="contactName"
-          placeholder="Your Name"
-          required
-        >
-
-        <input
-          type="email"
-          id="contactEmail"
-          placeholder="Your Email"
-          required
-        >
-
-        <select id="projectType" required>
-          <option value="">Select a Service</option>
-          <option value="Website Development">Website Development</option>
-          <option value="Android Applications">Android Applications</option>
-          <option value="E-Commerce">E-Commerce</option>
-          <option value="Custom Software">Custom Software</option>
-          <option value="AI & Automation">AI & Automation</option>
-          <option value="Technology Products">Technology Products</option>
-          <option value="Other">Other</option>
-        </select>
-
-        <textarea
-          id="projectMessage"
-          rows="5"
-          placeholder="Describe your project..."
-          required
-        ></textarea>
-
-        <button type="submit" class="btn btn-primary">
-          Send Inquiry
-        </button>
-      </form>
-
-      <p class="form-note">
-        This demo form opens your email app to prepare an inquiry.
-      </p>
-    </div>
-
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 
-<footer class="footer">
+<footer>
   <div class="container">
 
-    <div class="footer-content">
+    <div class="footer-grid">
 
       <div class="footer-brand">
-        <h2>NEXORA <span>TECHNOLOGIES</span></h2>
+        <a href="index.html" class="logo">
+          NEXORA
+          <span>TECHNOLOGIES</span>
+        </a>
+
         <p>
-          Technology Flows. Innovation Never Stops.
+          Building innovative digital solutions
+          and technology products for the future.
         </p>
       </div>
 
-      <div class="footer-links">
-        <h3>Quick Links</h3>
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#divisions">Divisions</a>
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
+      <div class="footer-column">
+        <h4>Company</h4>
+        <a href="#about">About Us</a>
+        <a href="#divisions">Our Divisions</a>
+        <a href="#portfolio">Portfolio</a>
         <a href="#contact">Contact</a>
       </div>
 
-      <div class="footer-links">
-        <h3>Explore</h3>
-        <a href="website-development.html">Website Development</a>
-        <a href="android-preview.html">Android Preview</a>
+      <div class="footer-column">
+        <h4>Resources</h4>
+        <a href="services.html">Services</a>
         <a href="app-showcase.html">App Showcase</a>
-        <a href="corporate-demo.html">Corporate Demo</a>
-        <a href="app-development.html">App Development</a>
-      </div>
-
-      <div class="footer-links">
-        <h3>Connect</h3>
-        <a href="mailto:nexoratechnology139@gmail.com">Email</a>
-        <a
-          href="https://t.me/NexoraHubX"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Telegram
-        </a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms & Conditions</a>
       </div>
 
     </div>
 
     <div class="footer-bottom">
-      <p>
-        © <span id="currentYear"></span> Nexora Technologies.
-        All Rights Reserved.
-      </p>
-      <p>Built with Innovation 💜</p>
+      © <span id="currentYear"></span> Nexora Technologies.
+      All rights reserved.
+      <br>
+      Digital Innovation • Technology • Future
     </div>
 
   </div>
 </footer>
 
-<!-- JAVASCRIPT -->
-
 <script>
-  // Mobile Navigation
-  const menuToggle = document.getElementById("menuToggle");
-  const mainNav = document.getElementById("mainNav");
 
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener("click", function () {
-      mainNav.classList.toggle("active");
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
 
-      const isOpen = mainNav.classList.contains("active");
+menuToggle.addEventListener("click",function() {
 
-      menuToggle.setAttribute("aria-expanded", isOpen);
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-      );
+  const isOpen = mainNav.classList.toggle("active");
 
-      menuToggle.textContent = isOpen ? "✕" : "☰";
-    });
+  menuToggle.setAttribute("aria-expanded",isOp
+                          
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation" : "Open navigation"
+  );
 
-    mainNav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        mainNav.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation");
-        menuToggle.textContent = "☰";
-      });
-    });
-  }
+  menuToggle.textContent = isOpen ? "×" : "☰";
 
-  // Dynamic Copyright Year
-  const currentYear = document.getElementById("currentYear");
+});
 
-  if (currentYear) {
-    currentYear.textContent = new Date().getFullYear();
-  }
+document.querySelectorAll("#mainNav a").forEach(function(link) {
 
-  // Contact Form: Prepare an Email
-  const inquiryForm = document.getElementById("inquiryForm");
+  link.addEventListener("click",function() {
 
-  if (inquiryForm) {
-    inquiryForm.addEventListener("submit", function (event) {
-      event.preventDefault();
+    mainNav.classList.remove("active");
 
-      const name = document.getElementById("contactName").value.trim();
-      const email = document.getElementById("contactEmail").value.trim();
-      const project = document.getElementById("projectType").value;
-      const message = document.getElementById("projectMessage").value.trim();
+    menuToggle.setAttribute("aria-expanded","false");
+    menuToggle.setAttribute("aria-label","Open navigation");
+    menuToggle.textContent = "☰";
 
-      const subject = encodeURIComponent(
-        "New Project Inquiry - " + project
-      );
+  });
 
-      const body = encodeURIComponent(
-        "Name: " + name +
-        "\nEmail: " + email +
-        "\nProject: " + project +
-        "\n\nMessage:\n" + message
-      );
+});
 
-      window.location.href =
-        "mailto:nexoratechnology139@gmail.com?subject=" +
-        subject + "&body=" + body;
-    });
-  }
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
 </script>
 
-<!-- NEXORA FLOATING TELEGRAM BUTTON -->
-<a href="https://t.me/NexoraHubX"
-   class="nexora-telegram"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Contact Nexora on Telegram">
-
-   <span class="telegram-icon">➤</span>
-   <span class="telegram-label">Chat with us</span>
-
-</a>
-
-<style>
-.nexora-telegram {
-  position: fixed;
-  right: 20px;
-  bottom: 25px;
-  z-index: 99999;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
-  border-radius: 50px;
-  background: linear-gradient(135deg, #29b6f6, #0077b5);
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  font-family: Arial, sans-serif;
-  box-shadow: 0 5px 20px rgba(0,136,204,.35);
-  transition: .3s ease;
-}
-
-.nexora-telegram:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0,136,204,.5);
-}
-
-.telegram-icon {
-  font-size: 22px;
-}
-
-@media (max-width: 600px) {
-  .nexora-telegram {
-    right: 14px;
-    bottom: 18px;
-    padding: 13px 17px;
-  }
-}
-</style>
- 
-<section id="services" style="padding:70px 7%;">
-
-  <div style="text-align:center;margin-bottom:40px;">
-    <h2 style="font-size:36px;">Explore Our <span style="color:#00d9ff;">Store Experience</span></h2>
-    <p style="color:#aab6ca;margin-top:12px;">
-      Smart shopping experiences for modern businesses.
-    </p>
-  </div>
-
-  <div class="product-grid">
-
-    <div class="product-card">
-      <div class="product-image">👟</div>
-      <h3>Fashion Store</h3>
-      <p>Modern clothing and footwear shopping.</p>
-      <button onclick="showDemo('Fashion Store')">Explore Store →</button>
-    </div>
-
-    <div class="product-card">
-      <div class="product-image">📱</div>
-      <h3>Electronics Store</h3>
-      <p>Smartphones, gadgets and accessories.</p>
-      <button onclick="showDemo('Electronics Store')">Explore Store →</button>
-    </div>
-
-    <div class="product-card">
-      <div class="product-image">⌚</div>
-      <h3>Luxury Products</h3>
-      <p>Premium products with elegant presentation.</p>
-      <button onclick="showDemo('Luxury Products')">Explore Store →</button>
-    </div>
-
-    <div class="product-card">
-      <div class="product-image">🛋️</div>
-      <h3>Home & Living</h3>
-      <p>Furniture and lifestyle shopping experiences.</p>
-      <button onclick="showDemo('Home & Living')">Explore Store →</button>
-    </div>
-
-  </div>
-
-  <div id="demo-message" style="text-align:center;margin-top:30px;color:#00d9ff;font-weight:bold;"></div>
-
-</section>
-
-<style>
-.product-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:22px;
-}
-
-.product-card {
-  background:linear-gradient(145deg,#14233b,#101827);
-  border:1px solid #293c59;
-  border-radius:20px;
-  padding:28px 20px;
-  text-align:center;
-  transition:.3s;
-}
-
-.product-card:hover {
-  transform:translateY(-8px);
-  border-color:#00d9ff;
-}
-
-.product-image {
-  font-size:65px;
-  padding:20px;
-}
-
-.product-card h3 {
-  margin-bottom:12px;
-}
-
-.product-card p {
-  color:#aab6ca;
-  line-height:1.6;
-  margin-bottom:20px;
-}
-
-.product-card button {
-  background:linear-gradient(90deg,#00bfff,#8755ff);
-  color:white;
-  border:none;
-  padding:12px 20px;
-  border-radius:25px;
-  cursor:pointer;
-  font-weight:bold;
-}
-</style>
-
-<script>
-function showDemo(name) {
-  document.getElementById("demo-message").textContent =
-    name + " preview selected! More shopping features coming soon.";
-}
-</script>
-  
 </body>
 </html>
