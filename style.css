@@ -1517,3 +1517,33 @@ grid-template-columns: repeat(2, 1fr);
     70% { transform: translate(-50%, -75px) rotate(10deg); }
     100% { transform: translate(-50%, -45px); }
 }
+/* NEXORA FUTURISTIC BUTTERFLY */
+
+.intro-butterfly {
+    background: transparent;
+    border: none;
+    font-size: 55px;
+    cursor: pointer;
+
+    filter:
+        hue-rotate(150deg)
+        saturate(1.8)
+        drop-shadow(0 0 8px #00d9ff)
+        drop-shadow(0 0 18px #245bff);
+
+    animation: butterflyGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes butterflyGlow {
+    from {
+        transform: scale(1);
+        filter: drop-shadow(0 0 6px #00d9ff);
+    }
+
+    to {
+        transform: scale(1.12);
+        filter:
+            drop-shadow(0 0 12px #00d9ff)
+            drop-shadow(0 0 25px #315bff);
+    }
+}
