@@ -203,12 +203,31 @@ header {
   margin-bottom: 24px;
 }
 
+
 .gradient {
-  background: linear-gradient(90deg,#00e5ff,#9270ff,#f15bda);
+  background: linear-gradient(
+    90deg,
+    #00e5ff,
+    #9270ff,
+    #f15bda,
+    #00e5ff
+  );
+  background-size: 300% auto;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+  animation: gradientMove 5s linear infinite;
 }
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 300% center;
+  }
+}
+  
 
 .hero p {
   color: var(--muted);
