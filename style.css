@@ -951,3 +951,40 @@ grid-template-columns: repeat(2, 1fr);
     transform: scale(1.3);
     pointer-events: none;
 }
+/* ===== NEXORA BOOM EFFECT ===== */
+
+.intro-screen.intro-boom {
+    animation: nexoraBoom 0.8s ease-out;
+}
+
+@keyframes nexoraBoom {
+    0% {
+        filter: brightness(1);
+        transform: scale(1);
+    }
+
+    40% {
+        filter: brightness(2.5);
+        transform: scale(1.04);
+    }
+
+    100% {
+        filter: brightness(1);
+        transform: scale(1);
+    }
+}
+
+.intro-boom .intro-logo {
+    animation: logoBurst 0.8s ease-out;
+}
+
+@keyframes logoBurst {
+    50% {
+        transform: scale(1.5) rotate(180deg);
+        box-shadow: 0 0 100px #00c6ff;
+    }
+
+    100% {
+        transform: scale(1) rotate(360deg);
+    }
+}
