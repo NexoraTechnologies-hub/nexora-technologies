@@ -11,6 +11,27 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    const progress = document.querySelector(".loader-progress");
+    const percent = document.querySelector("#loading-percent");
+
+    let loading = 0;
+
+    const loader = setInterval(() => {
+        loading++;
+
+        if (progress) {
+            progress.style.width = loading + "%";
+        }
+
+        if (percent) {
+            percent.textContent = loading + "%";
+        }
+
+        if (loading >= 100) {
+            clearInterval(loader);
+        }
+    }, 40);
+
     setTimeout(() => {
         intro.classList.add("intro-boom");
 
