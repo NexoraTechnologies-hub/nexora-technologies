@@ -71,3 +71,18 @@ document.addEventListener("DOMContentLoaded", () => {
     menuClose.addEventListener("click", closeMenu);
     menuOverlay.addEventListener("click", closeMenu);
 });
+/* INTRO BUTTERFLY */
+.intro-content {
+    position: relative;
+}
+
+.intro-butterfly {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    font-size: 32px;
+    opacity: 0;
+    z-index: 20;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
