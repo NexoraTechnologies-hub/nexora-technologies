@@ -651,6 +651,284 @@ function animatedClear() {
   updateAnimatedCart();
 }
 </script>
+ 
+<!-- NEXORA CHECKOUT EXPERIENCE -->
+
+<section class="nexora-checkout" id="checkout">
+
+  <div class="checkout-heading">
+    <span>SECURE SHOPPING EXPERIENCE</span>
+    <h2>Complete Your <b>Order</b></h2>
+    <p>A modern and smooth checkout experience.</p>
+  </div>
+
+  <div class="checkout-container">
+
+    <form id="nexoraCheckout">
+
+      <div class="checkout-panel">
+        <h3>01. Customer Details</h3>
+
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <textarea placeholder="Delivery Address" required></textarea>
+      </div>
+
+      <div class="checkout-panel">
+        <h3>02. Payment Method</h3>
+
+        <label class="payment-option">
+          <input type="radio" name="payment" value="Cash on Delivery" checked>
+          Cash on Delivery
+        </label>
+
+        <label class="payment-option">
+          <input type="radio" name="payment" value="Bank Transfer">
+          Bank Transfer
+        </label>
+
+        <label class="payment-option">
+          <input type="radio" name="payment" value="Digital Wallet">
+          Digital Wallet
+        </label>
+      </div>
+
+      <div class="checkout-panel">
+        <h3>03. Order Summary</h3>
+
+        <div class="order-row">
+          <span>Shopping Items</span>
+          <strong id="checkout-count">0</strong>
+        </div>
+
+        <div class="order-row">
+          <span>Subtotal</span>
+          <strong>Rs. <span id="checkout-total">0</span></strong>
+        </div>
+
+        <div class="order-row">
+          <span>Delivery</span>
+          <strong>Free</strong>
+        </div>
+
+        <button type="submit" class="checkout-button">
+          Place Demo Order →
+        </button>
+
+        <p class="checkout-note">
+          Demonstration only. No real payment or order will be processed.
+        </p>
+
+      </div>
+
+    </form>
+
+    <div id="checkout-success" class="checkout-success">
+      <div class="success-icon">✓</div>
+      <h3>Order Preview Complete!</h3>
+      <p>Your checkout demonstration was successful.</p>
+      <button type="button" onclick="closeCheckoutSuccess()">
+        Continue Shopping
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.nexora-checkout {
+  padding: 80px 7%;
+  background: linear-gradient(135deg,#10152a,#171b39,#102d42);
+  color: white;
+}
+
+.checkout-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.checkout-heading span {
+  color: #00e5ff;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.checkout-heading h2 {
+  font-size: clamp(30px,5vw,48px);
+  margin: 15px 0;
+}
+
+.checkout-heading b {
+  color: #00d9ff;
+}
+
+.checkout-heading p,
+.checkout-note {
+  color: #aab6ca;
+}
+
+.checkout-container {
+  max-width: 850px;
+  margin: auto;
+}
+
+#nexoraCheckout {
+  display: grid;
+  gap: 22px;
+}
+
+.checkout-panel {
+  padding: 25px;
+  background: #182541;
+  border: 1px solid #354766;
+  border-radius: 18px;
+  transition: .3s;
+}
+
+.checkout-panel:hover {
+  border-color: #00d9ff;
+  transform: translateY(-3px);
+}
+
+.checkout-panel h3 {
+  margin-bottom: 20px;
+  color: #00e5ff;
+}
+
+.checkout-panel input:not([type="radio"]),
+.checkout-panel textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 14px;
+  border: 1px solid #40516e;
+  background: #0e1930;
+  color: white;
+  border-radius: 10px;
+  outline: none;
+}
+
+.checkout-panel textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #223252;
+  border-radius: 10px;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+.payment-option input {
+  accent-color: #00d9ff;
+}
+
+.order-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #354766;
+}
+
+.checkout-button,
+.checkout-success button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 22px;
+  background: linear-gradient(90deg,#00c6ff,#8755ff,#ff4fa3);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.checkout-button:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 25px #00c6ff66;
+}
+
+.checkout-note {
+  font-size: 12px;
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+.checkout-success {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+  background: #182541;
+  border-radius: 20px;
+  animation: checkoutAppear .5s ease;
+}
+
+.success-icon {
+  margin: auto auto 20px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #00b894;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+}
+
+.checkout-success p {
+  color: #aab6ca;
+  margin: 12px 0;
+}
+
+@keyframes checkoutAppear {
+  from {opacity:0;transform:translateY(20px);}
+  to {opacity:1;transform:translateY(0);}
+}
+</style>
+
+<script>
+const checkoutForm = document.getElementById("nexoraCheckout");
+
+checkoutForm.addEventListener("submit",function(event) {
+  event.preventDefault();
+
+  if(typeof animatedCart !== "undefined") {
+    const count = animatedCart.reduce(
+      (sum,item) => sum + item.quantity,0
+    );
+
+    const total = animatedCart.reduce(
+      (sum,item) => sum + item.price * item.quantity,0
+    );
+
+    if(count === 0) {
+      alert("Please add a product to your shopping cart first.");
+      return;
+    }
+
+    document.getElementById("checkout-count").textContent = count;
+    document.getElementById("checkout-total").textContent =
+      total.toLocaleString();
+  } else {
+    alert("Shopping cart is not available.");
+    return;
+  }
+
+  checkoutForm.style.display = "none";
+  document.getElementById("checkout-success").style.display = "block";
+});
+
+function closeCheckoutSuccess() {
+  document.getElementById("checkout-success").style.display = "none";
+  checkoutForm.reset();
+  checkoutForm.style.display = "grid";
+}
+</script>
   
 </body>
   </html>
