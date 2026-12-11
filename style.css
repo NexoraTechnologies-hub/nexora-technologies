@@ -68,15 +68,14 @@ section {
     font-size: 21px;
     color: #ffffff;
 }
-
 /* ===== MOBILE RESPONSIVE NAVIGATION ===== */
 
 @media (max-width: 768px) {
 
     .navbar {
         flex-direction: column;
-        gap: 20px;
-        padding: 18px 5%;
+        gap: 16px;
+        padding: 16px 5%;
     }
 
     .logo h2 {
@@ -87,7 +86,7 @@ section {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 16px;
+        gap: 14px;
     }
 
     .nav-links a {
@@ -97,6 +96,7 @@ section {
     .nav-btn {
         padding: 10px 16px;
     }
+
 }
 /* ===== NEXORA HERO SECTION ===== */
 
