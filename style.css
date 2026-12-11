@@ -340,11 +340,9 @@ section {
     50% {
         transform: translateY(-25px) scale(1.08);
     }
-}
-/* ===== HERO MOBILE RESPONSIVE ===== */
+}/* ===== HERO MOBILE RESPONSIVE ===== */
 
 @media (max-width: 768px) {
-
     .hero {
         flex-direction: column;
         text-align: center;
@@ -364,12 +362,12 @@ section {
         font-size: 15px;
     }
 
-    .hero-buttons {
+    .hero-buttons,
+    .hero-stats {
         justify-content: center;
     }
 
     .hero-stats {
-        justify-content: center;
         gap: 25px;
     }
 
@@ -384,7 +382,6 @@ section {
 }
 
 @media (max-width: 380px) {
-
     .hero h1 {
         font-size: 33px;
     }
