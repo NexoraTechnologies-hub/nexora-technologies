@@ -261,11 +261,29 @@ section {
     width: 70%;
     margin: 22px auto;
     border-radius: 10px;
+.hero-card h2 {
+    font-size: 28px;
+    letter-spacing: 5px;
+    color: #ffffff;
+}
+
+.hero-card p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #b88cff;
+    margin-top: 8px;
+}
+
+.hero-card-line {
+    height: 3px;
+    width: 70%;
+    margin: 22px auto;
+    border-radius: 10px;
     background: linear-gradient(90deg, #00c6ff, #7b2ff7, #ff4ecd);
 }
 
 .hero-card span {
-    color: #667085;
+    color: #cbd5e1;
     font-size: 11px;
 }
 
@@ -279,7 +297,7 @@ section {
 .orb-one {
     width: 180px;
     height: 180px;
-    background: #00c6ff55;
+    background: #00c6c655;
     top: 15px;
     right: 20px;
 }
