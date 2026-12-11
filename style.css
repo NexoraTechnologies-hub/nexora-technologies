@@ -399,4 +399,183 @@ button,
         font-size: 14px;
     }
 }
+/* =================================
+   PART 8 - PREMIUM NAVBAR
+================================= */
+
+.navbar {
+    position: relative;
+    z-index: 1000;
+
+    background: rgba(3, 27, 32, 0.82);
+    border-bottom: 1px solid rgba(138, 245, 223, 0.15);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.navbar .logo {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.navbar a {
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #12c9c2;
+}
+/* =================================
+   PART 9 - PREMIUM SIDE MENU
+================================= */
+
+.side-menu {
+    background: rgba(3, 27, 32, 0.97);
+    border-left: 1px solid rgba(18, 201, 194, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.side-menu-links a {
+    color: #ffffff;
+    transition: 0.3s ease;
+}
+
+.side-menu-links a:hover {
+    color: #12c9c2;
+    padding-left: 8px;
+}
+
+.menu-title {
+    color: #12c9c2;
+}
+
+.menu-overlay {
+    background: rgba(0, 0, 0, 0.65);
+}
+/* =================================
+   PART 10 - PREMIUM FOOTER
+================================= */
+
+.site-footer {
+    position: relative;
+    background: linear-gradient(
+        135deg,
+        #031719,
+        #063b40,
+        #031b20
+    );
+
+    border-top: 1px solid rgba(138, 245, 223, 0.18);
+}
+
+.site-footer a {
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.3s ease;
+}
+
+.site-footer a:hover {
+    color: #12c9c2;
+}
+
+.site-footer h3,
+.site-footer h4 {
+    color: #8af5df;
+}
+/* =================================
+   PART 11 - PREMIUM SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #031719;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        #12c9c2,
+        #087d75
+    );
+
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #8af5df;
+}
+
+/* TEXT SELECTION */
+
+::selection {
+    background: #12c9c2;
+    color: #031719;
+}
+/* =================================
+   PART 12 - SECTION SEPARATION
+================================= */
+
+.about-section,
+.services-section,
+.portfolio-section,
+.why-section,
+.technology-section,
+.process-section,
+.contact-section {
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+.about-section::after,
+.services-section::after,
+.portfolio-section::after,
+.why-section::after,
+.technology-section::after,
+.process-section::after {
+    content: "";
+    display: block;
+
+    width: 65%;
+    height: 1px;
+
+    margin: 70px auto 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(18, 201, 194, 0.35),
+        transparent
+    );
+}
+
+@media (max-width: 768px) {
+    .about-section,
+    .services-section,
+    .portfolio-section,
+    .why-section,
+    .technology-section,
+    .process-section,
+    .contact-section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+}
+/* =================================
+   PART 13 - REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
 
