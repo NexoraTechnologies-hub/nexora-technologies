@@ -340,7 +340,7 @@ section {
     50% {
         transform: translateY(-25px) scale(1.08);
     }
-    }
+}
 /* ===== HERO MOBILE RESPONSIVE ===== */
 
 @media (max-width: 768px) {
