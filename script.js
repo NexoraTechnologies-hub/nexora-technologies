@@ -1,10 +1,8 @@
-
 // ===== NEXORA INTRO CONTROLLER =====
 
 document.addEventListener("DOMContentLoaded", () => {
 
     const intro = document.querySelector(".intro-screen");
-    const butterfly = document.getElementById("introButterfly");
 
     if (!intro) return;
 
@@ -52,10 +50,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
     }, 40);
-
-    if (butterfly) {
-        butterfly.addEventListener("click", openWebsite);
-    }
 
     setTimeout(openWebsite, 8000);
 
