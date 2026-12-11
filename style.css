@@ -696,19 +696,32 @@ section {
 .contact-content {
     max-width: 1200px;
     margin: auto;
+/* ===== NEXORA CONTACT - DARK THEME ===== */
+
+.contact-section {
+    padding: 100px 7%;
+    background:
+        radial-gradient(circle at 10% 10%, #102b43, transparent 35%),
+        radial-gradient(circle at 90% 90%, #301b45, transparent 35%),
+        #020b19;
+}
+
+.contact-content {
+    max-width: 1200px;
+    margin: auto;
     text-align: center;
 }
 
 .contact-content h2 {
     font-size: clamp(34px, 5vw, 50px);
     line-height: 1.2;
-    color: #172033;
+    color: #ffffff;
     margin: 22px 0;
 }
 
 .contact-content h2 span {
     display: block;
-    background: linear-gradient(90deg, #00bce8, #7539e8, #ed45b9);
+    background: linear-gradient(90deg, #00c6ff, #7539e8, #ed45b9);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -717,29 +730,30 @@ section {
 .contact-content > p {
     max-width: 650px;
     margin: 0 auto 55px;
-    color: #788195;
+    color: #a7b3c8;
     font-size: 16px;
     line-height: 1.8;
 }
 
 .contact-options {
     display: grid;
-grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 25px;
 }
 
 .contact-card {
     padding: 38px 25px;
-    background: #ffffff;
-    border: 1px solid #eee8ff;
+    background: linear-gradient(145deg, #101b30, #0a1426);
+    border: 1px solid #243653;
     border-radius: 25px;
-    box-shadow: 0 15px 40px #49317a0d;
+    box-shadow: 0 15px 40px #00000033;
     transition: 0.4s;
 }
 
 .contact-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 20px 45px #7539e822;
+    box-shadow: 0 20px 45px #7539e833;
+    border-color: #7539e8;
 }
 
 .contact-icon {
@@ -749,12 +763,12 @@ grid-template-columns: repeat(2, 1fr);
 
 .contact-card h3 {
     font-size: 22px;
-    color: #172033;
+    color: #ffffff;
     margin-bottom: 12px;
 }
 
 .contact-card p {
-    color: #788195;
+    color: #a7b3c8;
     font-size: 14px;
     margin-bottom: 22px;
 }
@@ -763,8 +777,8 @@ grid-template-columns: repeat(2, 1fr);
     display: inline-block;
     padding: 12px 20px;
     border-radius: 30px;
-    color: white;
-    background: linear-gradient(90deg, #00bce8, #7539e8, #ed45b9);
+    color: #ffffff;
+    background: linear-gradient(90deg, #00c6ff, #7539e8, #ed45b9);
     font-size: 13px;
     font-weight: bold;
     transition: 0.3s;
@@ -772,18 +786,6 @@ grid-template-columns: repeat(2, 1fr);
 
 .contact-link:hover {
     transform: translateY(-3px);
-}
-
-/* CONTACT MOBILE DESIGN */
-
-@media (max-width: 768px) {
-    .contact-section {
-        padding: 75px 6%;
-    }
-
-    .contact-options {
-        grid-template-columns: 1fr;
-    }
 }
 /* ===== NEXORA FOOTER ===== */
 
@@ -801,6 +803,23 @@ grid-template-columns: repeat(2, 1fr);
     gap: 50px;
 }
 
+/* ===== NEXORA DARK FOOTER ===== */
+
+.site-footer {
+    background: #010713;
+    color: #ffffff;
+    padding: 70px 7% 25px;
+    border-top: 1px solid #243653;
+}
+
+.footer-content {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+}
+
 .footer-brand .logo-mark {
     margin-bottom: 18px;
 }
@@ -808,11 +827,12 @@ grid-template-columns: repeat(2, 1fr);
 .footer-brand h2 {
     font-size: 23px;
     margin-bottom: 15px;
+    color: #ffffff;
 }
 
 .footer-brand p {
     max-width: 350px;
-    color: #aeb8ca;
+    color: #a7b3c8;
     line-height: 1.8;
     font-size: 14px;
 }
@@ -830,7 +850,7 @@ grid-template-columns: repeat(2, 1fr);
 }
 
 .footer-links a {
-    color: #aeb8ca;
+    color: #a7b3c8;
     font-size: 14px;
     transition: 0.3s;
 }
@@ -852,23 +872,8 @@ grid-template-columns: repeat(2, 1fr);
 }
 
 .footer-bottom p {
-    color: #aeb8ca;
+    color: #a7b3c8;
     font-size: 13px;
-}
-
-/* FOOTER MOBILE DESIGN */
-
-@media (max-width: 768px) {
-
-    .footer-content {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        text-align: center;
-    }
 }
 /* ===== NEXORA CINEMATIC INTRO ===== */
 
