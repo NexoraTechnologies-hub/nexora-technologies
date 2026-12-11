@@ -1663,8 +1663,23 @@ body {
 }
 
 .ocean-world {
-    z-index: 0;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
     pointer-events: none;
+    z-index: 0;
+    display: block;
+}
+
+.ocean-dolphin {
+    display: block;
+    width: 220px;
+    height: auto;
+    opacity: 1;
+    position: relative;
+    z-index: 2;
 }
 
 #header,
