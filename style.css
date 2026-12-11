@@ -1,1 +1,144 @@
 
+/* =================================
+   NEXORA - RIVER FLOW BACKGROUND
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --river-dark: #031b20;
+    --river-deep: #063b40;
+    --river-green: #087d75;
+    --river-cyan: #12c9c2;
+    --river-light: #8af5df;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(17, 155, 139, 0.35),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #031719,
+            #063a3b,
+            #031b25,
+            #062e2c
+        );
+
+    background-size: 100% 100%;
+}
+
+/* FLOWING WATER LIGHT */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -50%;
+
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 30% 40%,
+            rgba(0, 255, 213, 0.22),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 70% 60%,
+            rgba(0, 150, 190, 0.25),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 50% 80%,
+            rgba(120, 255, 210, 0.12),
+            transparent 35%
+        );
+
+    filter: blur(35px);
+
+    animation: riverFlow 18s ease-in-out infinite alternate;
+}
+
+@keyframes riverFlow {
+    0% {
+        transform: translate(-4%, -2%) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(3%, 3%) rotate(8deg);
+    }
+
+    100% {
+        transform: translate(-2%, 5%) rotate(-6deg);
+    }
+}
+
+/* WATER REFLECTIONS */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    z-index: -1;
+    pointer-events: none;
+
+    opacity: 0.45;
+
+    background:
+        repeating-linear-gradient(
+            170deg,
+            transparent 0px,
+            transparent 35px,
+            rgba(130, 255, 230, 0.08) 38px,
+            transparent 42px
+        );
+
+    background-size: 100% 180px;
+
+    animation: waterReflection 12s linear infinite;
+}
+
+@keyframes waterReflection {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 0 180px;
+    }
+}
+
+/* SMOOTH SECTION BACKGROUNDS */
+
+section {
+    position: relative;
+    background: transparent;
+}
+
+/* REMOVE DEFAULT LINK UNDERLINES */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
