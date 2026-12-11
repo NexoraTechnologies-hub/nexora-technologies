@@ -58,6 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ===== NEXORA MENU CONTROLLER =====
 
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const menuToggle = document.getElementById("menuToggle");
@@ -70,15 +71,33 @@ document.addEventListener("DOMContentLoaded", () => {
     function openMenu() {
         sideMenu.classList.add("active");
         menuOverlay.classList.add("active");
+
+        menuToggle.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
     }
 
     function closeMenu() {
         sideMenu.classList.remove("active");
         menuOverlay.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
     }
 
     menuToggle.addEventListener("click", openMenu);
     menuClose.addEventListener("click", closeMenu);
     menuOverlay.addEventListener("click", closeMenu);
+
+    // Close menu after clicking any navigation link
+    sideMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+    });
+
+    // Close menu with Escape key
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeMenu();
+        }
+    });
 
 });
