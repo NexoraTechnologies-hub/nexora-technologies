@@ -537,27 +537,11 @@ section {
         padding: 30px 22px;
     }
 }
-/* ABOUT MOBILE DESIGN */
-
-@media (max-width: 768px) {
-    .about-section {
-        padding: 75px 6%;
-    }
-
-    .about-cards {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .about-card {
-        padding: 30px 22px;
-    }
-}
-/* ===== NEXORA SERVICES DESIGN ===== */
+/* ===== NEXORA SERVICES - DARK THEME ===== */
 
 .services-section {
     padding: 100px 7%;
-    background: linear-gradient(180deg, #f8f7ff, #ffffff);
+    background: #020b19;
 }
 
 .services-heading {
@@ -569,18 +553,18 @@ section {
 .services-heading h2 {
     font-size: clamp(35px, 5vw, 50px);
     margin: 20px 0;
-    color: #172033;
+    color: #ffffff;
 }
 
 .services-heading h2 span {
-    background: linear-gradient(90deg, #00bce8, #7539e8, #ed45b9);
+    background: linear-gradient(90deg, #00c6ff, #7539e8, #ed45b9);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
 }
 
 .services-heading p {
-    color: #788195;
+    color: #a7b3c8;
     font-size: 16px;
     line-height: 1.8;
 }
@@ -596,9 +580,9 @@ section {
 .service-card {
     padding: 35px 28px;
     border-radius: 25px;
-    background: #ffffff;
-    border: 1px solid #eeeeff;
-    box-shadow: 0 15px 40px #49317a0d;
+    background: linear-gradient(145deg, #101b30, #0a1426);
+    border: 1px solid #243653;
+    box-shadow: 0 15px 40px #00000033;
     transition: 0.4s ease;
     position: relative;
     overflow: hidden;
@@ -616,7 +600,8 @@ section {
 
 .service-card:hover {
     transform: translateY(-12px);
-    box-shadow: 0 25px 45px #49317a20;
+    box-shadow: 0 25px 45px #7539e833;
+    border-color: var(--service-color);
 }
 
 .service-icon {
@@ -633,12 +618,12 @@ section {
 
 .service-card h3 {
     font-size: 21px;
-    color: #172033;
+    color: #ffffff;
     margin-bottom: 15px;
 }
 
 .service-card p {
-    color: #788195;
+    color: #a7b3c8;
     font-size: 14px;
     line-height: 1.8;
     margin-bottom: 25px;
@@ -652,28 +637,28 @@ section {
 }
 
 .web-card {
-    --service-color: #00a9df;
-    --service-bg: #e1f8ff;
+    --service-color: #00c6ff;
+    --service-bg: #12334a;
 }
 
 .android-card {
-    --service-color: #13a86b;
-    --service-bg: #e1f9ed;
+    --service-color: #13d68b;
+    --service-bg: #123b32;
 }
 
 .trading-card {
-    --service-color: #7539e8;
-    --service-bg: #eee6ff;
+    --service-color: #a77bff;
+    --service-bg: #30204e;
 }
 
 .crypto-card {
-    --service-color: #e39b12;
-    --service-bg: #fff3d9;
+    --service-color: #ffc04d;
+    --service-bg: #493719;
 }
 
 .ecommerce-card {
-    --service-color: #ed45b9;
-    --service-bg: #ffe5f5;
+    --service-color: #ff65c5;
+    --service-bg: #48213e;
 }
 
 /* SERVICES MOBILE DESIGN */
