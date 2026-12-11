@@ -220,3 +220,47 @@ main::after {
     position: relative;
     z-index: 1;
 }
+/* =================================
+   PART 3 - WATER SURFACE GLOW
+================================= */
+
+.hero {
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+
+    width: 600px;
+    height: 300px;
+
+    top: 10%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+        ellipse,
+        rgba(20, 220, 190, 0.18),
+        transparent 70%
+    );
+
+    filter: blur(45px);
+    pointer-events: none;
+    z-index: -1;
+
+    animation: waterGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes waterGlow {
+    from {
+        opacity: 0.4;
+        transform: translateX(-55%) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-45%) scale(1.15);
+    }
+}
