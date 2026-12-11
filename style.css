@@ -1689,3 +1689,22 @@ main,
     z-index: 1;
 }
 
+/* ===== NEXORA FULL OCEAN BACKGROUND ===== */
+
+html,
+body,
+#header,
+main,
+#home,
+#about,
+#services,
+#portfolio,
+#why-nexora,
+#technology,
+#process,
+#contact,
+#footer {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
