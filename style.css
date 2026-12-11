@@ -436,6 +436,48 @@ section {
 .about-heading > p {
     color: #788195;
     font-size: 16px;
+/* ===== ABOUT US - DARK THEME ===== */
+
+.about-section {
+    padding: 100px 7%;
+    background: #020b19;
+    text-align: center;
+}
+
+.about-heading {
+    max-width: 780px;
+    margin: 0 auto 60px;
+}
+
+.section-tag {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 30px;
+    background: #17213a;
+    color: #b88cff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.about-heading h2 {
+    margin: 22px 0;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+.about-heading h2 span {
+    display: block;
+    background: linear-gradient(90deg, #00c6ff, #7539e8, #ed45b9);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.about-heading > p {
+    color: #a7b3c8;
+    font-size: 16px;
     line-height: 1.8;
 }
 
@@ -450,16 +492,16 @@ section {
 .about-card {
     padding: 38px 25px;
     border-radius: 24px;
-    background: linear-gradient(145deg, #ffffff, #f7f4ff);
-    border: 1px solid #eee8ff;
-    box-shadow: 0 15px 40px #49317a0d;
+    background: linear-gradient(145deg, #101b30, #0a1426);
+    border: 1px solid #243653;
+    box-shadow: 0 15px 40px #00000033;
     transition: 0.4s;
 }
 
 .about-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 20px 45px #7539e822;
-    border-color: #c5aaff;
+    box-shadow: 0 20px 45px #7539e833;
+    border-color: #7539e8;
 }
 
 .about-icon {
@@ -468,17 +510,33 @@ section {
 }
 
 .about-card h3 {
-    color: #7539e8;
+    color: #b88cff;
     font-size: 22px;
     margin-bottom: 15px;
 }
 
 .about-card p {
-    color: #788195;
+    color: #a7b3c8;
     font-size: 14px;
     line-height: 1.8;
 }
 
+/* ABOUT MOBILE DESIGN */
+
+@media (max-width: 768px) {
+    .about-section {
+        padding: 75px 6%;
+    }
+
+    .about-cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .about-card {
+        padding: 30px 22px;
+    }
+}
 /* ABOUT MOBILE DESIGN */
 
 @media (max-width: 768px) {
