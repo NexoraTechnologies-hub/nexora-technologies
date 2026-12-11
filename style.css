@@ -142,3 +142,81 @@ a {
     color: inherit;
 }
 
+/* =================================
+   NEXORA - NATURAL RIVER LIGHTING
+================================= */
+
+body {
+    background-color: #031b20;
+}
+
+/* EMERALD WATER GLOW */
+
+main {
+    position: relative;
+    isolation: isolate;
+}
+
+main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 25%,
+            rgba(13, 130, 95, 0.20),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 85% 45%,
+            rgba(0, 190, 180, 0.16),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 50% 90%,
+            rgba(100, 210, 150, 0.10),
+            transparent 40%
+        );
+}
+
+/* GOLDEN SUNLIGHT */
+
+main::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    width: 70%;
+    height: 100%;
+
+    transform: translateX(-50%);
+
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255, 220, 140, 0.10),
+            transparent 45%
+        );
+}
+
+/* NATURAL DEPTH */
+
+.hero,
+.about-section,
+.services-section,
+.portfolio-section,
+.why-section,
+.technology-section,
+.process-section,
+.contact-section {
+    position: relative;
+    z-index: 1;
+}
