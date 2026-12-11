@@ -70,29 +70,7 @@ section {
 }
 
 .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    list-style: none;
-}
 
-.nav-links a {
-    color: #30394b;
-    font-size: 15px;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-.nav-links a:hover {
-    color: #7b2ff7;
-}
-
-.nav-btn {
-    padding: 13px 22px;
-    border-radius: 30px;
-    background: linear-gradient(90deg, #00c6ff, #7b2ff7, #ff4ecd);
-    color: white !important;
-}
 /* ===== MOBILE RESPONSIVE NAVIGATION ===== */
 
 @media (max-width: 768px) {
