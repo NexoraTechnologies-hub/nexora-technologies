@@ -431,28 +431,89 @@ button,
 ================================= */
 
 .side-menu {
-    background: rgba(3, 27, 32, 0.97);
-    border-left: 1px solid rgba(18, 201, 194, 0.2);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: linear-gradient(
+        145deg,
+        rgba(5, 18, 32, 0.99),
+        rgba(3, 35, 42, 0.98)
+    );
+
+    border-left: 1px solid rgba(18, 201, 194, 0.35);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow: -15px 0 50px rgba(0, 0, 0, 0.45);
 }
 
-.side-menu-links a {
-    color: #ffffff;
-    transition: 0.3s ease;
-}
-
-.side-menu-links a:hover {
-    color: #12c9c2;
-    padding-left: 8px;
-}
+/* MENU TITLE */
 
 .menu-title {
     color: #12c9c2;
 }
 
+.menu-title span {
+    color: #12c9c2;
+    text-shadow: 0 0 20px rgba(18, 201, 194, 0.6);
+}
+
+.menu-title h2 {
+    color: #ffffff;
+    letter-spacing: 4px;
+}
+
+.menu-title p {
+    color: #9bbfc3;
+}
+
+/* MENU LINKS */
+
+.side-menu-links a {
+    display: block;
+    color: #e8fafa;
+    padding: 14px 18px;
+    margin: 5px 0;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.side-menu-links a:hover {
+    color: #12c9c2;
+    background: rgba(18, 201, 194, 0.10);
+
+    border-color: rgba(18, 201, 194, 0.25);
+
+    padding-left: 26px;
+}
+
+/* CLOSE BUTTON */
+
+.menu-close {
+    color: #ffffff;
+    transition: 0.3s ease;
+}
+
+.menu-close:hover {
+    color: #12c9c2;
+    transform: rotate(90deg);
+}
+
+/* MENU FOOTER */
+
+.menu-footer {
+    color: #12c9c2;
+    letter-spacing: 2px;
+    border-top: 1px solid rgba(18, 201, 194, 0.2);
+}
+
+/* OVERLAY */
+
 .menu-overlay {
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(0, 5, 12, 0.78);
+    backdrop-filter: blur(5px);
 }
 /* =================================
    PART 10 - PREMIUM FOOTER
