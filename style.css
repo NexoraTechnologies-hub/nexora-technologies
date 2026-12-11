@@ -1654,3 +1654,23 @@ grid-template-columns: repeat(2, 1fr);
     50% { transform: translateY(-35px); }
     100% { left: 110%; transform: translateY(0); }
 }
+
+/* ===== OCEAN LAYER VISIBILITY FIX ===== */
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+.ocean-world {
+    z-index: 0;
+    pointer-events: none;
+}
+
+#header,
+main,
+#footer {
+    position: relative;
+    z-index: 1;
+}
+
