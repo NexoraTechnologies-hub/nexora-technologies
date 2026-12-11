@@ -79,7 +79,31 @@ header {
   text-decoration: none;
   font-weight: bold;
 }
+.solution-card {
+  background: linear-gradient(145deg, #17243a, #101a2d);
+  border: 1px solid #263c58;
+  border-radius: 18px;
+  padding: 35px 22px;
+  transition: 0.3s ease;
+  text-align: center;
+}
 
+.solution-card:hover {
+  transform: translateY(-8px);
+  border-color: #00d9ff;
+  box-shadow: 0 12px 35px rgba(0,217,255,0.12);
+}
+
+.solution-card h3 {
+  color: #00d9ff;
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.solution-card p {
+  color: #b7c3d8;
+  line-height: 1.7;
+  }
 @media(max-width:600px) {
   header {
     padding: 18px 5%;
@@ -92,6 +116,7 @@ header {
 
 <header>
   <div class="logo">NEXORA<span>.</span></div>
+  <a href="index.html" class="btn">Home</a>
 </header>
 
 <section class="hero">
@@ -105,6 +130,70 @@ header {
 
   <a href="#services" class="btn">Explore Solutions →</a>
 </section>
+<section id="services" style="
+padding:80px 8%;
+background:#0d1525;
+text-align:center;
+">
 
+<h2 style="font-size:38px;margin-bottom:15px;">
+Our <span style="color:#00d9ff;">E-commerce Solutions</span>
+</h2>
+
+<p style="color:#b7c3d8;margin-bottom:40px;">
+Everything your business needs to sell online.
+</p>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:22px;
+">
+
+<div class="solution-card">
+<h3>🛍️ Online Store</h3>
+<p>Professional online shopping websites.</p>
+</div>
+
+<div class="solution-card">
+<h3>📦 Product Management</h3>
+<p>Organize and manage your products.</p>
+</div>
+
+<div class="solution-card">
+<h3>💳 Payment Integration</h3>
+<p>Payment options based on your business needs.</p>
+</div>
+
+<div class="solution-card">
+<h3>📱 Mobile Shopping</h3>
+<p>Shopping experiences optimized for mobile devices.</p>
+</div>
+
+</div>
+  <div style="margin-top:45px;">
+  <a href="https://t.me/NexoraHubX"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="btn">
+    Discuss Your Project →
+  </a>
+  </div>
+</section>
+  <footer style="
+padding:30px 20px;
+text-align:center;
+background:#080d19;
+border-top:1px solid #26334b;
+color:#9eacc2;
+">
+  <h3 style="color:#00d9ff;margin-bottom:10px;">
+    NEXORA TECHNOLOGIES
+  </h3>
+  <p>Technology Flows. Innovation Never Stops.</p>
+  <p style="margin-top:15px;font-size:13px;">
+    © 2026 Nexora Technologies. All Rights Reserved.
+  </p>
+  </footer>
 </body>
 </html>
