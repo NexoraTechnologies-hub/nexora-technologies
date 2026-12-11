@@ -264,3 +264,139 @@ main::after {
         transform: translateX(-45%) scale(1.15);
     }
 }
+/* =================================
+   PART 4 - PREMIUM GLASS CARDS
+================================= */
+
+.service-card,
+.portfolio-card,
+.why-card,
+.process-card {
+    background: rgba(5, 35, 38, 0.55);
+    border: 1px solid rgba(100, 255, 220, 0.16);
+    border-radius: 18px;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22);
+
+    transition: 0.35s ease;
+}
+
+.service-card:hover,
+.portfolio-card:hover,
+.why-card:hover,
+.process-card:hover {
+    transform: translateY(-7px);
+
+    border-color: rgba(100, 255, 220, 0.45);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.3),
+        0 0 22px rgba(0, 220, 190, 0.12);
+}
+/* =================================
+   PART 5 - PREMIUM TYPOGRAPHY
+================================= */
+
+h1,
+h2,
+h3 {
+    letter-spacing: 0.5px;
+}
+
+.hero h1 {
+    color: #ffffff;
+    text-shadow: 0 0 25px rgba(18, 201, 194, 0.18);
+}
+
+section h2 {
+    color: #ffffff;
+    text-shadow: 0 0 18px rgba(18, 201, 194, 0.12);
+}
+
+section h2 span,
+.hero h1 span {
+    color: #12c9c2;
+}
+
+p {
+    line-height: 1.7;
+}
+/* =================================
+   PART 6 - PREMIUM BUTTONS
+================================= */
+
+button,
+.btn,
+.primary-btn,
+.secondary-btn {
+    transition: all 0.3s ease;
+}
+
+.btn,
+.primary-btn {
+    background: linear-gradient(
+        135deg,
+        #087d75,
+        #12c9c2
+    );
+
+    color: #ffffff;
+    border: 1px solid rgba(138, 245, 223, 0.35);
+    border-radius: 8px;
+
+    box-shadow: 0 5px 20px rgba(18, 201, 194, 0.15);
+}
+
+.btn:hover,
+.primary-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 25px rgba(18, 201, 194, 0.3);
+}
+/* =================================
+   PART 7 - MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 100px 20px 60px;
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 9vw, 46px);
+    }
+
+    section {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .service-card,
+    .portfolio-card,
+    .why-card,
+    .process-card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .site-footer {
+        padding: 45px 20px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+}
+
